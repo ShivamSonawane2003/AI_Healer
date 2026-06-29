@@ -1,0 +1,6 @@
+{
+  "selector_count": 8,
+  "retry_context": null,
+  "url": "https://console-uat.timespro.com/login",
+  "framework": "playwright"
+}

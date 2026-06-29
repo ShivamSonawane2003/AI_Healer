@@ -1,0 +1,8 @@
+{
+  "broken_count": 1,
+  "selectors": [
+    "input[type=\"email\"]"
+  ],
+  "prev_html_len": 187,
+  "curr_html_len": 200
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "a6452b034d0148bbaa44ac67e457320e",
+    "url": "https://example.com/",
+    "source_type": "url",
+    "dom_hash": "431808a4199f1cb02fad640db05436e9d31b56c4a28dc91a5d780c534b823384",
+    "raw_html_path": "",
+    "metadata_json": "{\"title\": \"Example Domain\", \"screenshot_base64\": null}",
+    "created_at": "2026-05-30 06:59:26.907640",
+    "raw_html": "<body><div><h1>Example Domain</h1><p>This domain is for use in documentation examples without needing permission. Avoid use in operations.</p><p><a href=\"https://iana.org/domains/example\">Learn more</a></p></div>\n</body>"
+  }
+]

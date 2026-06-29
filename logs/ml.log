@@ -1,0 +1,1223 @@
+2026-05-30T12:29:23 [INFO    ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Loaded model from D:\CombatSolutions\AI-Healer\models\noise_node_detector.joblib
+2026-05-30T12:29:24 [INFO    ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Loaded model from D:\CombatSolutions\AI-Healer\models\dynamic_id_detector.joblib
+2026-05-30T12:29:24 [INFO    ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Loaded model from D:\CombatSolutions\AI-Healer\models\html_cleaner_scorer.joblib
+2026-05-30T12:29:24 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=True id=True cleaner=True
+2026-05-30T12:29:26 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=528 chars -> output=220 chars (58.3% reduction)
+2026-05-30T12:29:26 [INFO    ] src.core.chunking.hybrid_chunker: Using DOMChunker for HTML
+2026-05-30T12:29:26 [INFO    ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Loaded model from D:\CombatSolutions\AI-Healer\models\noise_node_detector.joblib
+2026-05-30T12:29:26 [INFO    ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Loaded model from D:\CombatSolutions\AI-Healer\models\dynamic_id_detector.joblib
+2026-05-30T12:29:26 [INFO    ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Loaded model from D:\CombatSolutions\AI-Healer\models\html_cleaner_scorer.joblib
+2026-05-30T12:29:26 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=True id=True cleaner=True
+2026-05-30T12:29:26 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=220 chars -> output=220 chars (0.0% reduction)
+2026-05-30T12:29:33 [INFO    ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Loaded model from D:\CombatSolutions\AI-Healer\models\noise_node_detector.joblib
+2026-05-30T12:29:33 [INFO    ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Loaded model from D:\CombatSolutions\AI-Healer\models\dynamic_id_detector.joblib
+2026-05-30T12:29:33 [INFO    ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Loaded model from D:\CombatSolutions\AI-Healer\models\html_cleaner_scorer.joblib
+2026-05-30T12:29:33 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=True id=True cleaner=True
+2026-05-30T12:29:33 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=291 chars -> output=278 chars (4.5% reduction)
+2026-05-30T12:29:33 [INFO    ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Loaded model from D:\CombatSolutions\AI-Healer\models\noise_node_detector.joblib
+2026-05-30T12:29:33 [INFO    ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Loaded model from D:\CombatSolutions\AI-Healer\models\dynamic_id_detector.joblib
+2026-05-30T12:29:33 [INFO    ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Loaded model from D:\CombatSolutions\AI-Healer\models\html_cleaner_scorer.joblib
+2026-05-30T12:29:33 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=True id=True cleaner=True
+2026-05-30T12:29:33 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=278 chars -> output=278 chars (0.0% reduction)
+2026-05-30T12:29:33 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=278 chars -> output=278 chars (0.0% reduction)
+2026-05-30T12:29:33 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=278 chars -> output=278 chars (0.0% reduction)
+2026-06-12T05:23:13 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T05:23:13 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T05:23:13 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T05:23:13 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T05:23:13 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=382694 chars -> output=86 chars (100.0% reduction)
+2026-06-12T05:23:14 [INFO    ] src.core.chunking.hybrid_chunker: Using DOMChunker for HTML
+2026-06-12T05:23:14 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T05:23:14 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T05:23:14 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T05:23:14 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T05:23:14 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=86 chars -> output=75 chars (12.8% reduction)
+2026-06-12T05:40:42 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T05:40:42 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T05:40:42 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T05:40:42 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T05:40:42 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=382694 chars -> output=86 chars (100.0% reduction)
+2026-06-12T05:40:43 [INFO    ] src.core.chunking.hybrid_chunker: Using DOMChunker for HTML
+2026-06-12T05:40:43 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T05:40:43 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T05:40:43 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T05:40:43 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T05:40:43 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=86 chars -> output=75 chars (12.8% reduction)
+2026-06-12T05:44:45 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T05:44:45 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T05:44:45 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T05:44:45 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T05:44:45 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=393342 chars -> output=1014 chars (99.7% reduction)
+2026-06-12T05:44:46 [INFO    ] src.core.chunking.hybrid_chunker: Using DOMChunker for HTML
+2026-06-12T05:44:46 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T05:44:46 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T05:44:46 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T05:44:46 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T05:44:46 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=935 chars -> output=913 chars (2.4% reduction)
+2026-06-12T05:48:23 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T05:48:23 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T05:48:23 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T05:48:23 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T05:48:23 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=393342 chars -> output=1014 chars (99.7% reduction)
+2026-06-12T05:48:24 [INFO    ] src.core.chunking.hybrid_chunker: Using DOMChunker for HTML
+2026-06-12T05:48:24 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T05:48:24 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T05:48:24 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T05:48:24 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T05:48:24 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=935 chars -> output=913 chars (2.4% reduction)
+2026-06-12T05:48:26 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T05:48:26 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T05:48:26 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T05:48:26 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T05:48:26 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=935 chars -> output=913 chars (2.4% reduction)
+2026-06-12T08:42:57 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:42:57 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:42:57 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:42:57 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:42:57 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=153 chars -> output=76 chars (50.3% reduction)
+2026-06-12T08:42:57 [INFO    ] src.core.chunking.hybrid_chunker: Using DOMChunker for HTML
+2026-06-12T08:42:57 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:42:57 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:42:57 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:42:57 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:42:57 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=76 chars -> output=76 chars (0.0% reduction)
+2026-06-12T08:42:59 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:42:59 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:42:59 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:42:59 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:42:59 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=76 chars -> output=76 chars (0.0% reduction)
+2026-06-12T08:43:01 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:43:01 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:43:01 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:43:01 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:43:01 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=86 chars -> output=75 chars (12.8% reduction)
+2026-06-12T08:43:03 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:43:03 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:43:03 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:43:03 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:43:03 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=1210 chars -> output=519 chars (57.1% reduction)
+2026-06-12T08:43:03 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-12T08:43:03 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:43:03 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:43:03 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:43:03 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:43:03 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:43:03 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:43:03 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:43:03 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:43:03 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:43:03 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:43:03 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:43:03 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=1210 chars -> output=519 chars (57.1% reduction)
+2026-06-12T08:43:03 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-12T08:43:03 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:43:03 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:43:03 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:43:03 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:43:03 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:43:03 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=518.68 error=All connection attempts failed
+2026-06-12T08:43:09 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=5732.28 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-12T08:43:09 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.02 error=OPENAI_API_KEY is not configured
+2026-06-12T08:43:09 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:43:09 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=40.11 error=All connection attempts failed
+2026-06-12T08:43:10 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=271.86 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-12T08:43:10 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.02 error=OPENAI_API_KEY is not configured
+2026-06-12T08:43:10 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:43:10 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:43:10 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:43:10 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:43:10 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:43:10 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:43:10 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=43.03 error=All connection attempts failed
+2026-06-12T08:43:10 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=430.86 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-12T08:43:10 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.02 error=OPENAI_API_KEY is not configured
+2026-06-12T08:43:10 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:43:10 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=39.62 error=All connection attempts failed
+2026-06-12T08:43:11 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=484.25 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-12T08:43:11 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.02 error=OPENAI_API_KEY is not configured
+2026-06-12T08:43:11 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:43:11 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:43:11 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:43:11 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:43:11 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:43:43 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:43:43 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:43:43 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:43:43 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:43:43 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:43:43 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:43:43 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:43:43 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:43:43 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=575 chars -> output=164 chars (71.5% reduction)
+2026-06-12T08:43:43 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=575 chars -> output=164 chars (71.5% reduction)
+2026-06-12T08:43:43 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-12T08:43:43 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-12T08:43:43 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:43:43 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:43:43 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:43:43 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:43:43 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:43:43 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:43:43 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:43:43 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:43:43 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=162 chars -> output=162 chars (0.0% reduction)
+2026-06-12T08:43:43 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=162 chars -> output=162 chars (0.0% reduction)
+2026-06-12T08:43:43 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=162 chars -> output=162 chars (0.0% reduction)
+2026-06-12T08:43:43 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=162 chars -> output=162 chars (0.0% reduction)
+2026-06-12T08:51:22 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:51:22 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:51:22 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:51:22 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:51:22 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=153 chars -> output=76 chars (50.3% reduction)
+2026-06-12T08:51:22 [INFO    ] src.core.chunking.hybrid_chunker: Using DOMChunker for HTML
+2026-06-12T08:51:22 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:51:22 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:51:22 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:51:22 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:51:22 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=76 chars -> output=76 chars (0.0% reduction)
+2026-06-12T08:51:23 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:51:23 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:51:23 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:51:23 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:51:23 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=76 chars -> output=76 chars (0.0% reduction)
+2026-06-12T08:51:25 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:51:25 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:51:25 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:51:25 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:51:25 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=76 chars -> output=76 chars (0.0% reduction)
+2026-06-12T08:51:26 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:51:26 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:51:26 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:51:26 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:51:26 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=1210 chars -> output=519 chars (57.1% reduction)
+2026-06-12T08:51:26 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-12T08:51:26 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:51:26 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:51:26 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:51:26 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:51:26 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:51:26 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:51:26 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:51:26 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:51:26 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:51:26 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:51:26 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:51:26 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=1210 chars -> output=519 chars (57.1% reduction)
+2026-06-12T08:51:26 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-12T08:51:26 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:51:26 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:51:26 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:51:26 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:51:26 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:51:26 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=67.42 error=All connection attempts failed
+2026-06-12T08:51:27 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=1240.05 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-12T08:51:27 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.02 error=OPENAI_API_KEY is not configured
+2026-06-12T08:51:27 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:51:27 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=19.6 error=All connection attempts failed
+2026-06-12T08:51:28 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=600.74 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-12T08:51:28 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.02 error=OPENAI_API_KEY is not configured
+2026-06-12T08:51:28 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:51:28 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:51:28 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:51:28 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:51:28 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:51:28 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:51:28 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=18.47 error=All connection attempts failed
+2026-06-12T08:51:29 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=1254.17 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-12T08:51:29 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.01 error=OPENAI_API_KEY is not configured
+2026-06-12T08:51:29 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:51:29 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=16.9 error=All connection attempts failed
+2026-06-12T08:51:29 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=400.65 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-12T08:51:29 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.01 error=OPENAI_API_KEY is not configured
+2026-06-12T08:51:29 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:51:29 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:51:29 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:51:29 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:51:30 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:53:03 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:53:03 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:53:03 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:53:03 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:53:03 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=575 chars -> output=164 chars (71.5% reduction)
+2026-06-12T08:53:03 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-12T08:53:03 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:53:03 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:53:03 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:53:03 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:53:03 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=162 chars -> output=162 chars (0.0% reduction)
+2026-06-12T08:53:03 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=162 chars -> output=162 chars (0.0% reduction)
+2026-06-12T08:59:34 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:59:34 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:59:34 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:59:34 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:59:34 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=153 chars -> output=76 chars (50.3% reduction)
+2026-06-12T08:59:35 [INFO    ] src.core.chunking.hybrid_chunker: Using DOMChunker for HTML
+2026-06-12T08:59:35 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:59:35 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:59:35 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:59:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:59:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=76 chars -> output=76 chars (0.0% reduction)
+2026-06-12T08:59:36 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:59:36 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:59:36 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:59:36 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:59:36 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=76 chars -> output=76 chars (0.0% reduction)
+2026-06-12T08:59:37 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:59:37 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:59:37 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:59:37 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:59:37 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=76 chars -> output=76 chars (0.0% reduction)
+2026-06-12T08:59:38 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:59:38 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:59:38 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:59:38 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:59:38 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=1210 chars -> output=519 chars (57.1% reduction)
+2026-06-12T08:59:38 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-12T08:59:38 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:59:38 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:59:38 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:59:38 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:59:38 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:59:38 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:59:38 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:59:38 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:59:38 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:59:39 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:59:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:59:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=1210 chars -> output=519 chars (57.1% reduction)
+2026-06-12T08:59:39 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-12T08:59:39 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:59:39 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:59:39 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:59:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:59:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:59:39 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=58.61 error=All connection attempts failed
+2026-06-12T08:59:40 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=1141.98 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-12T08:59:40 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.03 error=OPENAI_API_KEY is not configured
+2026-06-12T08:59:40 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:59:40 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=17.91 error=All connection attempts failed
+2026-06-12T08:59:40 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=241.25 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-12T08:59:40 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.01 error=OPENAI_API_KEY is not configured
+2026-06-12T08:59:40 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:59:40 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:59:40 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:59:40 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:59:40 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:59:40 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:59:40 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=28.24 error=All connection attempts failed
+2026-06-12T08:59:41 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=568.99 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-12T08:59:41 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.02 error=OPENAI_API_KEY is not configured
+2026-06-12T08:59:41 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T08:59:41 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=19.23 error=All connection attempts failed
+2026-06-12T08:59:41 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=439.28 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-12T08:59:41 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.02 error=OPENAI_API_KEY is not configured
+2026-06-12T08:59:41 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T08:59:41 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T08:59:41 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T08:59:41 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T08:59:41 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T09:00:30 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T09:00:30 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T09:00:30 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T09:00:30 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T09:00:30 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3683 chars -> output=3640 chars (1.2% reduction)
+2026-06-12T09:00:30 [INFO    ] src.core.chunking.hybrid_chunker: Using DOMChunker for HTML
+2026-06-12T09:00:30 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T09:00:30 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T09:00:30 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T09:00:30 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T09:00:30 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3640 chars -> output=3640 chars (0.0% reduction)
+2026-06-12T09:00:32 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T09:00:32 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T09:00:32 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T09:00:32 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T09:00:32 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3640 chars -> output=3640 chars (0.0% reduction)
+2026-06-12T09:00:34 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T09:00:34 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T09:00:34 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T09:00:34 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T09:00:34 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3640 chars -> output=3640 chars (0.0% reduction)
+2026-06-12T09:00:35 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T09:00:35 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T09:00:35 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T09:00:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T09:00:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=1210 chars -> output=519 chars (57.1% reduction)
+2026-06-12T09:00:35 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-12T09:00:35 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T09:00:35 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T09:00:35 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T09:00:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T09:00:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T09:00:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T09:00:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T09:00:35 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T09:00:35 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T09:00:35 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T09:00:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T09:00:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=1210 chars -> output=519 chars (57.1% reduction)
+2026-06-12T09:00:35 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-12T09:00:35 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T09:00:35 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T09:00:35 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T09:00:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T09:00:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T09:00:35 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=20.64 error=All connection attempts failed
+2026-06-12T09:00:35 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=278.12 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-12T09:00:35 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.02 error=OPENAI_API_KEY is not configured
+2026-06-12T09:00:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T09:00:35 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=16.21 error=All connection attempts failed
+2026-06-12T09:00:36 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=256.58 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-12T09:00:36 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.02 error=OPENAI_API_KEY is not configured
+2026-06-12T09:00:36 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T09:00:36 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T09:00:36 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T09:00:36 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T09:00:36 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T09:00:36 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T09:00:36 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=24.1 error=All connection attempts failed
+2026-06-12T09:00:36 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=403.01 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-12T09:00:36 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.01 error=OPENAI_API_KEY is not configured
+2026-06-12T09:00:36 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T09:00:36 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=29.51 error=All connection attempts failed
+2026-06-12T09:00:37 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=251.18 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-12T09:00:37 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.01 error=OPENAI_API_KEY is not configured
+2026-06-12T09:00:37 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T09:00:37 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T09:00:37 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T09:00:37 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T09:00:37 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-12T09:00:37 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T09:00:37 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T09:00:37 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T09:00:37 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T09:00:37 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=575 chars -> output=164 chars (71.5% reduction)
+2026-06-12T09:00:37 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-12T09:00:37 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-12T09:00:37 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-12T09:00:37 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-12T09:00:37 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-12T09:00:38 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=162 chars -> output=162 chars (0.0% reduction)
+2026-06-12T09:00:38 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=162 chars -> output=162 chars (0.0% reduction)
+2026-06-15T04:47:34 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=408.56 error=All connection attempts failed
+2026-06-15T04:47:41 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=6731.93 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-15T04:47:41 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.01 error=OPENAI_API_KEY is not configured
+2026-06-15T04:47:46 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=32.95 error=All connection attempts failed
+2026-06-15T04:47:47 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=293.38 error=404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-15T04:47:47 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.01 error=OPENAI_API_KEY is not configured
+2026-06-15T04:50:33 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=88.0 error=All connection attempts failed
+2026-06-15T04:50:35 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=2270.39 error=429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash
+Please retry in 23.392683839s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 23
+}
+]
+2026-06-15T04:50:35 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.04 error=OPENAI_API_KEY is not configured
+2026-06-15T04:51:25 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=22.37 error=All connection attempts failed
+2026-06-15T04:51:25 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=275.35 error=429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash
+Please retry in 33.385060897s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 33
+}
+]
+2026-06-15T04:51:25 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.01 error=OPENAI_API_KEY is not configured
+2026-06-15T04:53:06 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=59.4 error=All connection attempts failed
+2026-06-15T04:53:08 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=1471.13 error=429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+Please retry in 50.912197842s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 50
+}
+]
+2026-06-15T04:53:08 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.02 error=OPENAI_API_KEY is not configured
+2026-06-15T04:53:08 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=17.89 error=All connection attempts failed
+2026-06-15T04:53:09 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=272.02 error=429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash
+Please retry in 50.020992688s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 50
+}
+]
+2026-06-15T04:53:09 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.01 error=OPENAI_API_KEY is not configured
+2026-06-15T04:53:53 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T04:53:53 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T04:53:53 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T04:53:53 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T04:53:53 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=102 chars -> output=73 chars (28.4% reduction)
+2026-06-15T04:53:53 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-15T04:53:53 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T04:53:53 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T04:53:53 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T04:53:53 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T04:53:53 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=73 chars -> output=73 chars (0.0% reduction)
+2026-06-15T04:54:32 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T04:54:32 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T04:54:32 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T04:54:32 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T04:54:32 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3683 chars -> output=3640 chars (1.2% reduction)
+2026-06-15T04:54:33 [INFO    ] src.core.chunking.hybrid_chunker: Using DOMChunker for HTML
+2026-06-15T04:54:33 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T04:54:33 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T04:54:33 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T04:54:33 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T04:54:33 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3640 chars -> output=3640 chars (0.0% reduction)
+2026-06-15T04:54:35 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T04:54:35 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T04:54:35 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T04:54:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T04:54:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3640 chars -> output=3640 chars (0.0% reduction)
+2026-06-15T04:54:37 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T04:54:37 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T04:54:37 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T04:54:37 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T04:54:37 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3640 chars -> output=3640 chars (0.0% reduction)
+2026-06-15T04:54:38 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T04:54:38 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T04:54:38 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T04:54:38 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T04:54:38 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=1210 chars -> output=519 chars (57.1% reduction)
+2026-06-15T04:54:39 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-15T04:54:39 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T04:54:39 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T04:54:39 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T04:54:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T04:54:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-15T04:54:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-15T04:54:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-15T04:54:39 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T04:54:39 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T04:54:39 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T04:54:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T04:54:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=1210 chars -> output=519 chars (57.1% reduction)
+2026-06-15T04:54:39 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-15T04:54:39 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T04:54:39 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T04:54:39 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T04:54:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T04:54:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-15T04:54:39 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=63.55 error=All connection attempts failed
+2026-06-15T04:54:40 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=486.62 error=429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+Please retry in 19.138871126s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 19
+}
+]
+2026-06-15T04:54:40 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.02 error=OPENAI_API_KEY is not configured
+2026-06-15T04:54:40 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-15T04:54:40 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=21.13 error=All connection attempts failed
+2026-06-15T04:54:40 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=441.28 error=429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash
+Please retry in 18.626618115s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 18
+}
+]
+2026-06-15T04:54:40 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.02 error=OPENAI_API_KEY is not configured
+2026-06-15T04:54:40 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T04:54:40 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T04:54:40 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T04:54:40 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T04:54:40 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-15T04:54:40 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-15T04:54:40 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=21.29 error=All connection attempts failed
+2026-06-15T04:54:40 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=271.41 error=429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+Please retry in 18.253213236s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 18
+}
+]
+2026-06-15T04:54:40 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.02 error=OPENAI_API_KEY is not configured
+2026-06-15T04:54:40 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-15T04:54:40 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=21.2 error=All connection attempts failed
+2026-06-15T04:54:41 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=255.43 error=429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+Please retry in 17.932412417s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 17
+}
+]
+2026-06-15T04:54:41 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.04 error=OPENAI_API_KEY is not configured
+2026-06-15T04:54:41 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T04:54:41 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T04:54:41 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T04:54:41 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T04:54:41 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=517 chars -> output=517 chars (0.0% reduction)
+2026-06-15T04:54:42 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T04:54:42 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T04:54:42 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T04:54:42 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T04:54:42 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=575 chars -> output=164 chars (71.5% reduction)
+2026-06-15T04:54:42 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-15T04:54:42 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T04:54:42 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T04:54:42 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T04:54:42 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T04:54:42 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=162 chars -> output=162 chars (0.0% reduction)
+2026-06-15T04:54:42 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=162 chars -> output=162 chars (0.0% reduction)
+2026-06-15T05:42:34 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T05:42:34 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T05:42:34 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T05:42:34 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T05:42:34 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=629 chars -> output=349 chars (44.5% reduction)
+2026-06-15T05:42:34 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-15T05:42:34 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T05:42:34 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T05:42:34 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T05:42:34 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T05:42:34 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:34 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=68.69 error=All connection attempts failed
+2026-06-15T05:42:36 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=2735.84 confidence=0.950
+2026-06-15T05:42:36 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T05:42:36 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T05:42:36 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T05:42:36 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T05:42:36 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:36 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:36 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:36 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:36 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:36 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:36 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:37 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=31.69 error=All connection attempts failed
+2026-06-15T05:42:39 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=2404.67 confidence=0.950
+2026-06-15T05:42:39 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T05:42:39 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T05:42:39 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T05:42:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T05:42:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:39 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=23.75 error=All connection attempts failed
+2026-06-15T05:42:42 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=2495.04 confidence=1.000
+2026-06-15T05:42:42 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T05:42:42 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T05:42:42 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T05:42:42 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T05:42:42 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:42 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:42 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:42 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:42 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:42 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:42 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:42 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=50.41 error=All connection attempts failed
+2026-06-15T05:42:44 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=2429.18 confidence=1.000
+2026-06-15T05:42:44 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T05:42:44 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T05:42:44 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T05:42:44 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T05:42:44 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:44 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:44 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:44 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:44 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:42:44 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=325 chars -> output=325 chars (0.0% reduction)
+2026-06-15T05:43:06 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=32.95 error=All connection attempts failed
+2026-06-15T05:43:08 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=2437.94 confidence=0.600
+2026-06-15T05:43:20 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=16.92 error=All connection attempts failed
+2026-06-15T05:43:24 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=3551.3 confidence=0.600
+2026-06-15T05:44:11 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=16.92 error=All connection attempts failed
+2026-06-15T05:44:15 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=3361.75 confidence=0.600
+2026-06-15T08:23:11 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T08:23:11 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T08:23:11 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T08:23:11 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T08:23:11 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=145 chars -> output=142 chars (2.1% reduction)
+2026-06-15T08:23:11 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-15T08:23:11 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T08:23:11 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T08:23:11 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T08:23:11 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T08:23:11 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=142 chars -> output=142 chars (0.0% reduction)
+2026-06-15T08:23:11 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=459.11 error=All connection attempts failed
+2026-06-15T08:23:18 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=6856.85 confidence=1.000
+2026-06-15T08:23:18 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T08:23:18 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T08:23:18 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T08:23:18 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T08:23:18 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=142 chars -> output=142 chars (0.0% reduction)
+2026-06-15T08:23:18 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=142 chars -> output=142 chars (0.0% reduction)
+2026-06-15T08:23:18 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=142 chars -> output=142 chars (0.0% reduction)
+2026-06-15T08:23:18 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=142 chars -> output=142 chars (0.0% reduction)
+2026-06-15T08:23:18 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=142 chars -> output=142 chars (0.0% reduction)
+2026-06-15T08:23:44 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=50.88 error=All connection attempts failed
+2026-06-15T08:23:48 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=3233.66 confidence=0.600
+2026-06-15T09:22:11 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T09:22:11 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T09:22:11 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T09:22:11 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T09:22:11 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=145 chars -> output=142 chars (2.1% reduction)
+2026-06-15T09:22:11 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-15T09:22:11 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T09:22:11 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T09:22:11 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T09:22:11 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T09:22:11 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=142 chars -> output=142 chars (0.0% reduction)
+2026-06-15T09:22:12 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=386.78 error=All connection attempts failed
+2026-06-15T09:22:19 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=7565.96 confidence=1.000
+2026-06-15T09:22:19 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T09:22:19 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T09:22:19 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T09:22:19 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T09:22:19 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=142 chars -> output=142 chars (0.0% reduction)
+2026-06-15T09:22:19 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=142 chars -> output=142 chars (0.0% reduction)
+2026-06-15T09:22:19 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=142 chars -> output=142 chars (0.0% reduction)
+2026-06-15T09:22:19 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=142 chars -> output=142 chars (0.0% reduction)
+2026-06-15T09:22:19 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=142 chars -> output=142 chars (0.0% reduction)
+2026-06-15T09:22:30 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=40.34 error=All connection attempts failed
+2026-06-15T09:22:34 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=3796.14 confidence=0.600
+2026-06-15T10:19:41 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T10:19:41 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T10:19:41 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T10:19:41 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T10:19:41 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=505 chars -> output=370 chars (26.7% reduction)
+2026-06-15T10:19:41 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T10:19:41 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T10:19:41 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T10:19:41 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T10:19:41 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=568 chars -> output=496 chars (12.7% reduction)
+2026-06-15T10:19:41 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=70.48 error=All connection attempts failed
+2026-06-15T10:19:43 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=1203.7 error=GenerativeModel.generate_content_async() got an unexpected keyword argument 'temperature'
+2026-06-15T10:19:43 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.03 error=OPENAI_API_KEY is not configured
+2026-06-15T10:21:05 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T10:21:05 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T10:21:05 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T10:21:05 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T10:21:05 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=568 chars -> output=496 chars (12.7% reduction)
+2026-06-15T10:21:05 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T10:21:05 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T10:21:05 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T10:21:05 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T10:21:05 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=505 chars -> output=370 chars (26.7% reduction)
+2026-06-15T10:21:05 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=50.63 error=All connection attempts failed
+2026-06-15T10:21:07 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=1189.64 error=GenerativeModel.generate_content_async() got an unexpected keyword argument 'temperature'
+2026-06-15T10:21:07 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.03 error=OPENAI_API_KEY is not configured
+2026-06-15T10:29:55 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T10:29:55 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T10:29:55 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T10:29:55 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T10:29:55 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=620 chars -> output=533 chars (14.0% reduction)
+2026-06-15T10:29:55 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T10:29:55 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T10:29:55 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T10:29:55 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T10:29:55 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=533 chars -> output=533 chars (0.0% reduction)
+2026-06-15T10:29:55 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T10:29:55 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T10:29:55 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T10:29:56 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T10:29:56 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=558 chars -> output=370 chars (33.7% reduction)
+2026-06-15T10:29:56 [WARNING ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Model not found at models/noise_node_detector.joblib. Using rule-based fallback until model is trained.
+2026-06-15T10:29:56 [WARNING ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Model not found at models/dynamic_id_detector.joblib. Using regex fallback.
+2026-06-15T10:29:56 [WARNING ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Model not found at models/html_cleaner_scorer.joblib. Using heuristic fallback.
+2026-06-15T10:29:56 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=False cleaner=False
+2026-06-15T10:29:56 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=370 chars -> output=370 chars (0.0% reduction)
+2026-06-15T10:29:56 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=50.63 error=All connection attempts failed
+2026-06-15T10:29:57 [WARNING ] src.llm.router: [LLMRouter] provider=gemini failed latency_ms=782.48 error=GenerativeModel.generate_content_async() got an unexpected keyword argument 'temperature'
+2026-06-15T10:29:57 [WARNING ] src.llm.router: [LLMRouter] provider=openai failed latency_ms=0.02 error=OPENAI_API_KEY is not configured
+2026-06-15T10:33:58 [ERROR   ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-15T10:34:00 [INFO    ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Loaded model from models/dynamic_id_detector.joblib
+2026-06-15T10:34:00 [ERROR   ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-15T10:34:00 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=True cleaner=False
+2026-06-15T10:34:00 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=571 chars -> output=530 chars (7.2% reduction)
+2026-06-15T10:34:00 [ERROR   ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-15T10:34:00 [INFO    ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Loaded model from models/dynamic_id_detector.joblib
+2026-06-15T10:34:00 [ERROR   ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-15T10:34:00 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=True cleaner=False
+2026-06-15T10:34:00 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=501 chars -> output=501 chars (0.0% reduction)
+2026-06-15T10:34:00 [ERROR   ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-15T10:34:00 [INFO    ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Loaded model from models/dynamic_id_detector.joblib
+2026-06-15T10:34:00 [ERROR   ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-15T10:34:00 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=True cleaner=False
+2026-06-15T10:34:00 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=509 chars -> output=445 chars (12.6% reduction)
+2026-06-15T10:34:00 [ERROR   ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-15T10:34:00 [INFO    ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Loaded model from models/dynamic_id_detector.joblib
+2026-06-15T10:34:00 [ERROR   ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-15T10:34:00 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=True cleaner=False
+2026-06-15T10:34:00 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=338 chars -> output=338 chars (0.0% reduction)
+2026-06-15T10:34:00 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=52.49 error=All connection attempts failed
+2026-06-15T10:34:06 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=5574.01 confidence=0.600
+2026-06-17T05:59:31 [ERROR   ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-17T05:59:33 [INFO    ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Loaded model from models/dynamic_id_detector.joblib
+2026-06-17T05:59:33 [ERROR   ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-17T05:59:33 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=True cleaner=False
+2026-06-17T05:59:33 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=409076 chars -> output=368 chars (99.9% reduction)
+2026-06-17T05:59:33 [ERROR   ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-17T05:59:33 [INFO    ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Loaded model from models/dynamic_id_detector.joblib
+2026-06-17T05:59:33 [ERROR   ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-17T05:59:33 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=True cleaner=False
+2026-06-17T05:59:33 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=314 chars -> output=314 chars (0.0% reduction)
+2026-06-17T05:59:33 [ERROR   ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-17T05:59:33 [INFO    ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Loaded model from models/dynamic_id_detector.joblib
+2026-06-17T05:59:33 [ERROR   ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-17T05:59:33 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=True cleaner=False
+2026-06-17T05:59:33 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=404947 chars -> output=2114 chars (99.5% reduction)
+2026-06-17T05:59:33 [ERROR   ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-17T05:59:33 [INFO    ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Loaded model from models/dynamic_id_detector.joblib
+2026-06-17T05:59:33 [ERROR   ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-17T05:59:34 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=True cleaner=False
+2026-06-17T05:59:34 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=1503 chars -> output=1503 chars (0.0% reduction)
+2026-06-17T05:59:35 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=295.46 error=All connection attempts failed
+2026-06-17T05:59:44 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=9008.82 confidence=0.600
+2026-06-17T06:26:20 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=54.13 error=All connection attempts failed
+2026-06-17T06:26:27 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=7048.0 confidence=0.600
+2026-06-17T06:41:02 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=59.56 error=All connection attempts failed
+2026-06-17T06:42:12 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=70606.26 confidence=0.600
+2026-06-17T06:54:59 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=55.01 error=All connection attempts failed
+2026-06-17T06:55:28 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=29629.94 confidence=0.600
+2026-06-17T09:04:38 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=133.34 error=All connection attempts failed
+2026-06-17T09:04:51 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=13225.81 confidence=0.600
+2026-06-17T09:09:24 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=17.2 error=All connection attempts failed
+2026-06-17T09:10:38 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=74382.37 confidence=0.600
+2026-06-19T05:14:41 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=33.97 error=All connection attempts failed
+2026-06-19T05:14:53 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=11942.06 confidence=0.600
+2026-06-19T05:51:51 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=25.9 error=All connection attempts failed
+2026-06-19T05:51:59 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=7982.24 confidence=0.600
+2026-06-19T05:52:13 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=56.25 error=All connection attempts failed
+2026-06-19T05:52:16 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=3854.58 confidence=0.600
+2026-06-19T05:53:49 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=36.13 error=All connection attempts failed
+2026-06-19T05:53:52 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=3549.15 confidence=0.600
+2026-06-19T06:09:37 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=16.92 error=All connection attempts failed
+2026-06-19T06:09:42 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=4434.32 confidence=0.600
+2026-06-19T06:10:03 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=30.31 error=All connection attempts failed
+2026-06-19T06:10:06 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=3086.03 confidence=0.600
+2026-06-19T06:10:07 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=25.28 error=All connection attempts failed
+2026-06-19T06:10:09 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=2702.16 confidence=0.600
+2026-06-19T06:10:33 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=25.16 error=All connection attempts failed
+2026-06-19T06:10:39 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=6009.89 confidence=0.600
+2026-06-19T06:10:40 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=62.63 error=All connection attempts failed
+2026-06-19T06:10:44 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=3767.66 confidence=0.600
+2026-06-20T06:10:03 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=102.52 error=All connection attempts failed
+2026-06-20T06:10:24 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=21236.5 confidence=0.600
+2026-06-20T06:20:11 [ERROR   ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-20T06:20:14 [INFO    ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Loaded model from models/dynamic_id_detector.joblib
+2026-06-20T06:20:14 [ERROR   ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-20T06:20:14 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=True cleaner=False
+2026-06-20T06:20:14 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=8273 chars -> output=3939 chars (52.4% reduction)
+2026-06-20T06:20:15 [INFO    ] src.core.chunking.hybrid_chunker: Using DOMChunker for HTML
+2026-06-20T06:20:15 [ERROR   ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-20T06:20:15 [INFO    ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Loaded model from models/dynamic_id_detector.joblib
+2026-06-20T06:20:15 [ERROR   ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-20T06:20:15 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=True cleaner=False
+2026-06-20T06:20:16 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:17 [ERROR   ] src.ml.models.noise_node_detector: [NoiseNodeDetector] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-20T06:20:17 [INFO    ] src.ml.models.dynamic_id_detector: [DynamicIdDetector] Loaded model from models/dynamic_id_detector.joblib
+2026-06-20T06:20:17 [ERROR   ] src.ml.models.html_cleaner_scorer: [HtmlCleanerScorer] Failed to load model: libgomp.so.1: cannot open shared object file: No such file or directory
+2026-06-20T06:20:17 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Models loaded — noise=False id=True cleaner=False
+2026-06-20T06:20:17 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:17 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:18 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:18 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:19 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:19 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:19 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:20 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:21 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:21 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:22 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:22 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:23 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:23 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:24 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:24 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:25 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:26 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:26 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:27 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:27 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:28 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:28 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:29 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:29 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:29 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:30 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:31 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:31 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:32 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:32 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:32 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:33 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:33 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:34 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:34 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:35 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:36 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:36 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:37 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:37 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:38 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:39 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:40 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:41 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:41 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:42 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:43 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:43 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:44 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:44 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:45 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:45 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:46 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:46 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:47 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:47 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:48 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:48 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:49 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:49 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:20:50 [INFO    ] src.ml.ml_html_cleaner: [MLHtmlCleaner] Cleaning done — input=3897 chars -> output=3897 chars (0.0% reduction)
+2026-06-20T06:26:02 [WARNING ] src.llm.router: [LLMRouter] provider=ollama failed latency_ms=39.0 error=All connection attempts failed
+2026-06-20T06:26:40 [INFO    ] src.llm.router: [LLMRouter] provider=gemini latency_ms=37547.47 confidence=0.600
+2026-06-25T04:35:13 [INFO    ] src.llm.router: [LLMRouter] provider=openrouter latency_ms=14833.79 confidence=0.600
+2026-06-25T04:35:19 [INFO    ] src.llm.router: [LLMRouter] provider=openrouter latency_ms=20979.72 confidence=0.600
+2026-06-25T04:36:41 [INFO    ] src.llm.router: [LLMRouter] provider=openrouter latency_ms=53965.09 confidence=0.600
+2026-06-25T04:36:44 [INFO    ] src.llm.router: [LLMRouter] provider=openrouter latency_ms=56786.81 confidence=0.600
+2026-06-25T04:41:52 [INFO    ] src.llm.router: [LLMRouter] provider=openrouter latency_ms=12282.13 confidence=0.600
+2026-06-25T04:41:57 [INFO    ] src.llm.router: [LLMRouter] provider=openrouter latency_ms=16642.0 confidence=0.600
+2026-06-25T11:55:27 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-25T12:21:44 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-26T05:05:42 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-26T05:28:39 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-26T05:31:35 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-26T05:33:21 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback
+2026-06-26T06:13:21 [WARNING ] src.ml.ranker: [SelectorRanker] Ranking model missing; using rule-based fallback

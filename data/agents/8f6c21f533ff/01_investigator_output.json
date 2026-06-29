@@ -1,0 +1,103 @@
+{
+  "selector_contexts": [
+    {
+      "original_selector": "input[type=\"email\"]",
+      "name": "email-input",
+      "prev_element": null,
+      "prev_parent_chain": "",
+      "prev_form_context": null,
+      "prev_siblings": "",
+      "curr_candidates": [],
+      "engine_hint_selector": null,
+      "engine_hint_html": "",
+      "dom_observations": "WARNING: 'input[type=\"email\"]' was NOT found in previous HTML — may be an auto-discovered selector.\nConfirmed: 'input[type=\"email\"]' NOT found in current HTML.\nNo candidates in current HTML — element likely removed entirely."
+    },
+    {
+      "original_selector": "input[type=\"password\"]",
+      "name": "password-input",
+      "prev_element": null,
+      "prev_parent_chain": "",
+      "prev_form_context": null,
+      "prev_siblings": "",
+      "curr_candidates": [],
+      "engine_hint_selector": null,
+      "engine_hint_html": "",
+      "dom_observations": "WARNING: 'input[type=\"password\"]' was NOT found in previous HTML — may be an auto-discovered selector.\nConfirmed: 'input[type=\"password\"]' NOT found in current HTML.\nNo candidates in current HTML — element likely removed entirely."
+    },
+    {
+      "original_selector": "button[type=\"submit\"]",
+      "name": "submit-button",
+      "prev_element": "<button class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary Mui-disabled MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary flex btn-continue form_action_submit\" disabled=\"\" tabindex=\"-1\" type=\"submit\"><span class=\"cta-content flexbox-center\">Continue<span class=\"arrow-icon flexbox-center\"><svg fill=\"none\" height=\"20\" viewbox=\"0 0 25 25\" width=\"20\"><path d=\"M13.5 19.5L20.5 12.5L13.5 5.5M20.5 12.5H4.5\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></span></button>",
+      "prev_parent_chain": "<div class=\"login-popup-container-right grid-contain\"> > <div class=\"start-login-container flex flex-col jc-c\"> > <form id=\"start-login\" class=\"start-login-container-form-box flex flex\" data-testid=\"form\">",
+      "prev_form_context": "<form class=\"start-login-container-form-box flex flex-col\" data-testid=\"form\" id=\"start-login\" style=\"margin: 34px 0px 0px; width: 100%;\"><div class=\"textfield-v2 field-username mb-36 full-width focused\"><label class=\"textfield-v2--label\" for=\"username_welcome_page\">Your Email id or Phone no *</label><div class=\"textfield-v2--input-main flex al-center focused\"><input class=\"textfield-v2--input undefined\" id=\"username_welcome_page\" name=\"username_welcome_page\" value=\"\"/></div></div><button class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary Mui-disabled MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary flex btn-continue form_action_submit\" disabled=\"\" tabindex=\"-1\" type=\"submit\"><span class=\"cta-content flexbox-center\">Continue<span class=\"arrow-icon flexbox-center\"><svg fill=\"none\" height=\"20\" viewbox=\"0 0 25 25\" width=\"20\"><path d=\"M13.5 19.5L20.5 12.5L13.5 5.5M20.5 12.5H4.5\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></span></button></form>",
+      "prev_siblings": "<div class=\"textfield-v2 field-username mb-36 full-width focused\"><label class=\"textfield-v2--label\" for=\"username_welcome_page\">Your Email id or Phon\n<<THIS: <button class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary Mui-disabled MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton>>",
+      "curr_candidates": [],
+      "engine_hint_selector": null,
+      "engine_hint_html": "",
+      "dom_observations": "Found in previous HTML: <button>  type='submit'  text='Continue'\nConfirmed: 'button[type=\"submit\"]' NOT found in current HTML.\nNo candidates in current HTML — element likely removed entirely."
+    },
+    {
+      "original_selector": "form",
+      "name": "login-form",
+      "prev_element": "<form class=\"start-login-container-form-box flex flex-col\" data-testid=\"form\" id=\"start-login\" style=\"margin: 34px 0px 0px; width: 100%;\"><div class=\"textfield-v2 field-username mb-36 full-width focused\"><label class=\"textfield-v2--label\" for=\"username_welcome_page\">Your Email id or Phone no *</label><div class=\"textfield-v2--input-main flex al-center focused\"><input class=\"textfield-v2--input undefined\" id=\"username_welcome_page\" name=\"username_welcome_page\" value=\"\"/></div></div><button class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary Mui-disabled MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary flex btn-continue form_action_submit\" disabled=\"\" tabindex=\"-1\" type=\"submit\"><span class=\"cta-content flexbox-center\">Continue<span class=\"arrow-icon flexbox-center\"><svg fill=\"none\" height=\"20\" viewbox=\"0 0 25 25\" width=\"20\"><path d=\"M13.5 19.5L20.5 12.5L13.5 5.5M20.5 12.5H4.5\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></span></button></form>",
+      "prev_parent_chain": "<div class=\"login-popup-container flex\"> > <div class=\"login-popup-container-right grid-contain\"> > <div class=\"start-login-container flex flex-col jc-c\">",
+      "prev_form_context": null,
+      "prev_siblings": "<div class=\"start-login-container-title\">Welcome to TimesPro</div>\n<<THIS: <form class=\"start-login-container-form-box flex flex-col\" data-testid=\"form\" id=\"start-login\" style=\"margin: 34px 0px 0px; width: 100%;\"><div class=\"textfield-v2 field-username mb-36 full-width focused\"><label class=\"textfield-v2--label\" for=\"userna>>\n<div class=\"start-login-container-disclaimer flex jc-center\"><span>By Proceeding, I agree to </span><a class=\"MuiTypography-root MuiTypography-inherit",
+      "curr_candidates": [],
+      "engine_hint_selector": null,
+      "engine_hint_html": "",
+      "dom_observations": "Found in previous HTML: <form>  id='start-login'  data-testid='form'  text='Your Email id or Phone no *Continue'\nConfirmed: 'form' NOT found in current HTML.\nNo candidates in current HTML — element likely removed entirely."
+    },
+    {
+      "original_selector": "[data-testid=\"form\"]",
+      "name": "form-testid",
+      "prev_element": "<form class=\"start-login-container-form-box flex flex-col\" data-testid=\"form\" id=\"start-login\" style=\"margin: 34px 0px 0px; width: 100%;\"><div class=\"textfield-v2 field-username mb-36 full-width focused\"><label class=\"textfield-v2--label\" for=\"username_welcome_page\">Your Email id or Phone no *</label><div class=\"textfield-v2--input-main flex al-center focused\"><input class=\"textfield-v2--input undefined\" id=\"username_welcome_page\" name=\"username_welcome_page\" value=\"\"/></div></div><button class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary Mui-disabled MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary flex btn-continue form_action_submit\" disabled=\"\" tabindex=\"-1\" type=\"submit\"><span class=\"cta-content flexbox-center\">Continue<span class=\"arrow-icon flexbox-center\"><svg fill=\"none\" height=\"20\" viewbox=\"0 0 25 25\" width=\"20\"><path d=\"M13.5 19.5L20.5 12.5L13.5 5.5M20.5 12.5H4.5\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></span></button></form>",
+      "prev_parent_chain": "<div class=\"login-popup-container flex\"> > <div class=\"login-popup-container-right grid-contain\"> > <div class=\"start-login-container flex flex-col jc-c\">",
+      "prev_form_context": null,
+      "prev_siblings": "<div class=\"start-login-container-title\">Welcome to TimesPro</div>\n<<THIS: <form class=\"start-login-container-form-box flex flex-col\" data-testid=\"form\" id=\"start-login\" style=\"margin: 34px 0px 0px; width: 100%;\"><div class=\"textfield-v2 field-username mb-36 full-width focused\"><label class=\"textfield-v2--label\" for=\"userna>>\n<div class=\"start-login-container-disclaimer flex jc-center\"><span>By Proceeding, I agree to </span><a class=\"MuiTypography-root MuiTypography-inherit",
+      "curr_candidates": [],
+      "engine_hint_selector": null,
+      "engine_hint_html": "",
+      "dom_observations": "Found in previous HTML: <form>  id='start-login'  data-testid='form'  text='Your Email id or Phone no *Continue'\nConfirmed: '[data-testid=\"form\"]' NOT found in current HTML.\nNo candidates in current HTML — element likely removed entirely."
+    },
+    {
+      "original_selector": "#username_welcome_page",
+      "name": "username-id",
+      "prev_element": "<input class=\"textfield-v2--input undefined\" id=\"username_welcome_page\" name=\"username_welcome_page\" value=\"\"/>",
+      "prev_parent_chain": "<form id=\"start-login\" class=\"start-login-container-form-box flex flex\" data-testid=\"form\"> > <div class=\"textfield-v2 field-username mb-36 full-w\"> > <div class=\"textfield-v2--input-main flex al-center \">",
+      "prev_form_context": "<form class=\"start-login-container-form-box flex flex-col\" data-testid=\"form\" id=\"start-login\" style=\"margin: 34px 0px 0px; width: 100%;\"><div class=\"textfield-v2 field-username mb-36 full-width focused\"><label class=\"textfield-v2--label\" for=\"username_welcome_page\">Your Email id or Phone no *</label><div class=\"textfield-v2--input-main flex al-center focused\"><input class=\"textfield-v2--input undefined\" id=\"username_welcome_page\" name=\"username_welcome_page\" value=\"\"/></div></div><button class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary Mui-disabled MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary flex btn-continue form_action_submit\" disabled=\"\" tabindex=\"-1\" type=\"submit\"><span class=\"cta-content flexbox-center\">Continue<span class=\"arrow-icon flexbox-center\"><svg fill=\"none\" height=\"20\" viewbox=\"0 0 25 25\" width=\"20\"><path d=\"M13.5 19.5L20.5 12.5L13.5 5.5M20.5 12.5H4.5\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></span></span></button></form>",
+      "prev_siblings": "<<THIS: <input class=\"textfield-v2--input undefined\" id=\"username_welcome_page\" name=\"username_welcome_page\" value=\"\"/>>>",
+      "curr_candidates": [],
+      "engine_hint_selector": null,
+      "engine_hint_html": "",
+      "dom_observations": "Found in previous HTML: <input>  id='username_welcome_page'  name='username_welcome_page'\nConfirmed: '#username_welcome_page' NOT found in current HTML.\nNo candidates in current HTML — element likely removed entirely."
+    },
+    {
+      "original_selector": "[data-testid=\"login-home\"]",
+      "name": "login-home",
+      "prev_element": "<div class=\"login-popup\" data-testid=\"login-home\"><div class=\"login-popup-container flex\"><div class=\"login-popup-container-left flex flex-col jc-bw\"><img alt=\"bg-image\" class=\"login-popup-container-left--bg-image\" src=\"https://learner-uat.timespro.com/images/login-bg-v2.png\"/><img alt=\"bg-image\" class=\"login-popup-container-left--bg-image--mobile\" src=\"https://learner-uat.timespro.com/images/login-bg-mweb-v2.png\"/><div class=\"login-popup-container-left-desktop flex flex-col jc-bw\"><div class=\"login-popup-container-left--title bold\"><h1>Get the future you dream.</h1></div></div><div class=\"start-login-container-mobile\"><div class=\"start-login-container-mobile-left flex flex-col al-center jc-end\"><span class=\"start-login-container-mobile-left--title bold flex flex-col\"><span>Get the future </span><span>you dream.</span></span></div></div></div><div class=\"login-popup-container-right grid-container flex flex-col jc-bw\"><div class=\"start-login-container flex flex-col jc-center\"><div class=\"start-login-container-title\">Welcome to TimesPro</div><form class=\"start-login-container-form-box flex flex-col\" data-testid=\"form\" id=\"start-login\" style=\"margin: 34px 0px 0px; width: 100%;\"><div class=\"textfield-v2 field-username mb-36 full-width focused\"><label class=\"textfield-v2--label\" for=\"username_welcome_page\">Your Email id or Phone no *</label><div class=\"textfield-v2--input-main flex al-center focused\"><input class=\"textfield-v2--input undefined\" id=\"username_welcome_page\" name=\"use",
+      "prev_parent_chain": "<div id=\"login-register-closeicon\" class=\"flex al-center jc-center MuiModal-root\" role=\"presentation\"> > <div class=\"modal-box MuiBox-root css-0\">",
+      "prev_form_context": null,
+      "prev_siblings": "<<THIS: <div class=\"login-popup\" data-testid=\"login-home\"><div class=\"login-popup-container flex\"><div class=\"login-popup-container-left flex flex-col jc-bw\"><img alt=\"bg-image\" class=\"login-popup-container-left--bg-image\" src=\"https://learner-uat.timespro.c>>\n<div class=\"start-login-container-mobile\"><div class=\"start-login-container-mobile-left flex flex-col al-center jc-end\"><span class=\"start-login-conta",
+      "curr_candidates": [],
+      "engine_hint_selector": null,
+      "engine_hint_html": "",
+      "dom_observations": "Found in previous HTML: <div>  data-testid='login-home'  text='Get the future you dream.Get the futureyou dream.W'\nConfirmed: '[data-testid=\"login-home\"]' NOT found in current HTML.\nNo candidates in current HTML — element likely removed entirely."
+    },
+    {
+      "original_selector": "h1",
+      "name": "h1-heading",
+      "prev_element": "<h1>Get the future you dream.</h1>",
+      "prev_parent_chain": "<div class=\"login-popup-container-left flex flex-col\"> > <div class=\"login-popup-container-left-desktop flex \"> > <div class=\"login-popup-container-left--title bold\">",
+      "prev_form_context": null,
+      "prev_siblings": "<<THIS: <h1>Get the future you dream.</h1>>>",
+      "curr_candidates": [],
+      "engine_hint_selector": null,
+      "engine_hint_html": "",
+      "dom_observations": "Found in previous HTML: <h1>  text='Get the future you dream.'\nConfirmed: 'h1' NOT found in current HTML.\nNo candidates in current HTML — element likely removed entirely."
+    }
+  ],
+  "page_diff_observations": "Tag count changes: <form>: 1→0, <input>: 1→3, <button>: 3→2, <a>: 2→0, <h1>: 1→0",
+  "artifacts_dir": "data\\agents\\8f6c21f533ff",
+  "elapsed_s": 0.09
+}

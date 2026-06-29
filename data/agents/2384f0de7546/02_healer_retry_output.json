@@ -1,0 +1,18 @@
+{
+  "healed_selectors": [
+    {
+      "original_selector": "#old-btn",
+      "suggested_selector": "[data-testid=\"final-btn\"]",
+      "suggested_code": "<button data-testid=\"final-btn\">Click</button>",
+      "root_cause": "id renamed",
+      "confidence": 0.97,
+      "fix_explanation": "Button now has data-testid.",
+      "test_diagnostic": "Button updated to use data-testid. Use [data-testid=\"final-btn\"].",
+      "model_used": "mistral:7b",
+      "llm_failed": false
+    }
+  ],
+  "ai_summary": "Agent healed 1 selector(s), 0 element(s) removed. Model: mistral:7b.",
+  "model_used": "mistral:7b",
+  "elapsed_s": 0.0
+}

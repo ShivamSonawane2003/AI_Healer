@@ -1,0 +1,15 @@
+{
+  "broken_count": 8,
+  "selectors": [
+    "input[type=\"email\"]",
+    "input[type=\"password\"]",
+    "button[type=\"submit\"]",
+    "form",
+    "[data-testid=\"form\"]",
+    "#username_welcome_page",
+    "[data-testid=\"login-home\"]",
+    "h1"
+  ],
+  "prev_html_len": 5704,
+  "curr_html_len": 12865
+}

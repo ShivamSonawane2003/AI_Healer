@@ -1,0 +1,18 @@
+{
+  "healed_selectors": [
+    {
+      "original_selector": "#old-btn",
+      "suggested_selector": null,
+      "suggested_code": null,
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "fix_explanation": "LLM unavailable (module 'asyncio' has no attribute 'coroutine'); using rule-engine hint.",
+      "test_diagnostic": null,
+      "model_used": null,
+      "llm_failed": true
+    }
+  ],
+  "ai_summary": "Agent healed 0 selector(s), 1 element(s) removed. (LLM unavailable — engine fallback used.)",
+  "model_used": null,
+  "elapsed_s": 0.0
+}

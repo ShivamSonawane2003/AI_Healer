@@ -1,0 +1,95 @@
+{
+  "healed_selectors": [
+    {
+      "original_selector": "input[type=\"email\"]",
+      "suggested_selector": null,
+      "suggested_code": null,
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "fix_explanation": "LLM unavailable (No local model loaded yet. Model download/loading may still be in progress. Check data/agent_model_state.json for status.); using rule-engine hint.",
+      "test_diagnostic": null,
+      "model_used": null,
+      "llm_failed": true
+    },
+    {
+      "original_selector": "input[type=\"password\"]",
+      "suggested_selector": null,
+      "suggested_code": null,
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "fix_explanation": "LLM unavailable (No local model loaded yet. Model download/loading may still be in progress. Check data/agent_model_state.json for status.); using rule-engine hint.",
+      "test_diagnostic": null,
+      "model_used": null,
+      "llm_failed": true
+    },
+    {
+      "original_selector": "button[type=\"submit\"]",
+      "suggested_selector": null,
+      "suggested_code": null,
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "fix_explanation": "LLM unavailable (No local model loaded yet. Model download/loading may still be in progress. Check data/agent_model_state.json for status.); using rule-engine hint.",
+      "test_diagnostic": null,
+      "model_used": null,
+      "llm_failed": true
+    },
+    {
+      "original_selector": "form",
+      "suggested_selector": null,
+      "suggested_code": null,
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "fix_explanation": "LLM unavailable (No local model loaded yet. Model download/loading may still be in progress. Check data/agent_model_state.json for status.); using rule-engine hint.",
+      "test_diagnostic": null,
+      "model_used": null,
+      "llm_failed": true
+    },
+    {
+      "original_selector": "[data-testid=\"form\"]",
+      "suggested_selector": null,
+      "suggested_code": null,
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "fix_explanation": "LLM unavailable (No local model loaded yet. Model download/loading may still be in progress. Check data/agent_model_state.json for status.); using rule-engine hint.",
+      "test_diagnostic": null,
+      "model_used": null,
+      "llm_failed": true
+    },
+    {
+      "original_selector": "#username_welcome_page",
+      "suggested_selector": null,
+      "suggested_code": null,
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "fix_explanation": "LLM unavailable (No local model loaded yet. Model download/loading may still be in progress. Check data/agent_model_state.json for status.); using rule-engine hint.",
+      "test_diagnostic": null,
+      "model_used": null,
+      "llm_failed": true
+    },
+    {
+      "original_selector": "[data-testid=\"login-home\"]",
+      "suggested_selector": null,
+      "suggested_code": null,
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "fix_explanation": "LLM unavailable (No local model loaded yet. Model download/loading may still be in progress. Check data/agent_model_state.json for status.); using rule-engine hint.",
+      "test_diagnostic": null,
+      "model_used": null,
+      "llm_failed": true
+    },
+    {
+      "original_selector": "h1",
+      "suggested_selector": null,
+      "suggested_code": null,
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "fix_explanation": "LLM unavailable (No local model loaded yet. Model download/loading may still be in progress. Check data/agent_model_state.json for status.); using rule-engine hint.",
+      "test_diagnostic": null,
+      "model_used": null,
+      "llm_failed": true
+    }
+  ],
+  "ai_summary": "Agent healed 0 selector(s), 8 element(s) removed. (LLM unavailable — engine fallback used.)",
+  "model_used": null,
+  "elapsed_s": 0.05
+}

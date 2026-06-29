@@ -1,0 +1,87 @@
+{
+  "result_updates": [
+    {
+      "original_selector": "input[type=\"email\"]",
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "reason": "LLM unavailable (No local model loaded yet. Model download/loading may still be in progress. Check data/agent_model_state.json for status.); using rule-engine hint.",
+      "validation_status": "removed",
+      "agent_match_count": 0,
+      "agent_retries": 0
+    },
+    {
+      "original_selector": "input[type=\"password\"]",
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "reason": "LLM unavailable (No local model loaded yet. Model download/loading may still be in progress. Check data/agent_model_state.json for status.); using rule-engine hint.",
+      "validation_status": "removed",
+      "agent_match_count": 0,
+      "agent_retries": 0
+    },
+    {
+      "original_selector": "button[type=\"submit\"]",
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "reason": "LLM unavailable (No local model loaded yet. Model download/loading may still be in progress. Check data/agent_model_state.json for status.); using rule-engine hint.",
+      "validation_status": "removed",
+      "agent_match_count": 0,
+      "agent_retries": 0
+    },
+    {
+      "original_selector": "form",
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "reason": "LLM unavailable (No local model loaded yet. Model download/loading may still be in progress. Check data/agent_model_state.json for status.); using rule-engine hint.",
+      "validation_status": "removed",
+      "agent_match_count": 0,
+      "agent_retries": 0
+    },
+    {
+      "original_selector": "[data-testid=\"form\"]",
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "reason": "LLM unavailable (No local model loaded yet. Model download/loading may still be in progress. Check data/agent_model_state.json for status.); using rule-engine hint.",
+      "validation_status": "removed",
+      "agent_match_count": 0,
+      "agent_retries": 0
+    },
+    {
+      "original_selector": "#username_welcome_page",
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "reason": "LLM unavailable (No local model loaded yet. Model download/loading may still be in progress. Check data/agent_model_state.json for status.); using rule-engine hint.",
+      "validation_status": "removed",
+      "agent_match_count": 0,
+      "agent_retries": 0
+    },
+    {
+      "original_selector": "[data-testid=\"login-home\"]",
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "reason": "LLM unavailable (No local model loaded yet. Model download/loading may still be in progress. Check data/agent_model_state.json for status.); using rule-engine hint.",
+      "validation_status": "removed",
+      "agent_match_count": 0,
+      "agent_retries": 0
+    },
+    {
+      "original_selector": "h1",
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "reason": "LLM unavailable (No local model loaded yet. Model download/loading may still be in progress. Check data/agent_model_state.json for status.); using rule-engine hint.",
+      "validation_status": "removed",
+      "agent_match_count": 0,
+      "agent_retries": 0
+    }
+  ],
+  "ai_summary": "Agent healed 0 selector(s), 8 element(s) removed. (LLM unavailable — engine fallback used.) Validation: 0 verified, 8 removed, 0 unresolvable.",
+  "run_id": "86c050b02a80",
+  "artifacts_dir": "data\\agents\\86c050b02a80",
+  "elapsed_s": 1.94,
+  "model_used": null,
+  "validation_summary": {
+    "valid": 0,
+    "removed": 8,
+    "retry_succeeded": 0,
+    "retry_failed": 0
+  }
+}

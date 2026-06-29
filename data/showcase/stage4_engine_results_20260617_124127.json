@@ -1,0 +1,90 @@
+[
+  {
+    "name": "email-field",
+    "original_selector": "input[type=\"email\"]",
+    "is_broken": true,
+    "reason": "Selector 'input[type=\"email\"]' found no matching element in current HTML.",
+    "suggested_selector": null,
+    "confidence": 0.0,
+    "previous_element_html": null,
+    "current_best_match_html": null,
+    "source": "explicit"
+  },
+  {
+    "name": "username-field",
+    "original_selector": "#username_welcome_page",
+    "is_broken": true,
+    "reason": "Selector '#username_welcome_page' broken and no similar element found in current HTML. Element may have been removed.",
+    "suggested_selector": null,
+    "confidence": 0.0,
+    "previous_element_html": "<input class=\"textfield-v2--input undefined css-122hg17\" id=\"username_welcome_page\" name=\"username_welcome_page\" value=\"\"/>",
+    "current_best_match_html": null,
+    "source": "explicit"
+  },
+  {
+    "name": "continue-button",
+    "original_selector": "button[type=\"submit\"]",
+    "is_broken": true,
+    "reason": "Selector 'button[type=\"submit\"]' broken and no similar element found in current HTML. Element may have been removed.",
+    "suggested_selector": null,
+    "confidence": 0.0,
+    "previous_element_html": "<button class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary Mui-disabled MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary flex btn-continue form_action_submit css-kxxiz7\" disabled=\"\" tabindex=\"-1\" type=\"submit\"><span class=\"cta-conte",
+    "current_best_match_html": null,
+    "source": "explicit"
+  },
+  {
+    "name": "login-form",
+    "original_selector": "form[data-testid=\"form\"]",
+    "is_broken": true,
+    "reason": "Selector 'form[data-testid=\"form\"]' broken and no similar element found in current HTML. Element may have been removed.",
+    "suggested_selector": null,
+    "confidence": 0.0,
+    "previous_element_html": "<form class=\"start-login-container-form-box flex flex-col\" data-testid=\"form\" id=\"start-login\" style=\"margin: 34px 0px 0px; width: 100%;\"><div class=\"textfield-v2 field-username mb-36 full-width focused css-1e4uso5\"><label class=\"textfield-v2--label css-1kgnb4v\" for=\"username_welcome_page\">Your Email id or Phone no *</label><div class=\"textfield-v2--input-main flex al-center focused\"><input class=",
+    "current_best_match_html": null,
+    "source": "explicit"
+  },
+  {
+    "name": "login-home",
+    "original_selector": "[data-testid=\"login-home\"]",
+    "is_broken": true,
+    "reason": "Selector '[data-testid=\"login-home\"]' broken and no similar element found in current HTML. Element may have been removed.",
+    "suggested_selector": null,
+    "confidence": 0.0,
+    "previous_element_html": "<div class=\"login-popup\" data-testid=\"login-home\"><div class=\"login-popup-container flex\"><div class=\"login-popup-container-left flex flex-col jc-bw\"><img alt=\"bg-image\" class=\"login-popup-container-left--bg-image\" src=\"https://learner-uat.timespro.com/images/login-bg-v2.png\"/><img alt=\"bg-image\" class=\"login-popup-container-left--bg-image--mobile\" src=\"https://learner-uat.timespro.com/images/logi",
+    "current_best_match_html": null,
+    "source": "explicit"
+  },
+  {
+    "name": "role-radio",
+    "original_selector": "input[name=\"role\"]",
+    "is_broken": false,
+    "reason": "Selector still matches the DOM.",
+    "suggested_selector": null,
+    "confidence": 1.0,
+    "previous_element_html": null,
+    "current_best_match_html": null,
+    "source": "explicit"
+  },
+  {
+    "name": "page-heading",
+    "original_selector": "h1",
+    "is_broken": true,
+    "reason": "Selector 'h1' broken and no similar element found in current HTML. Element may have been removed.",
+    "suggested_selector": null,
+    "confidence": 0.0,
+    "previous_element_html": "<h1>Get the future you dream.</h1>",
+    "current_best_match_html": null,
+    "source": "explicit"
+  },
+  {
+    "name": "form[data-testid=form]",
+    "original_selector": "[data-testid=\"form\"]",
+    "is_broken": true,
+    "reason": "Selector '[data-testid=\"form\"]' broken and no similar element found in current HTML. Element may have been removed.",
+    "suggested_selector": null,
+    "confidence": 0.0,
+    "previous_element_html": "<form class=\"start-login-container-form-box flex flex-col\" data-testid=\"form\" id=\"start-login\" style=\"margin: 34px 0px 0px; width: 100%;\"><div class=\"textfield-v2 field-username mb-36 full-width focused css-1e4uso5\"><label class=\"textfield-v2--label css-1kgnb4v\" for=\"username_welcome_page\">Your Email id or Phone no *</label><div class=\"textfield-v2--input-main flex al-center focused\"><input class=",
+    "current_best_match_html": null,
+    "source": "auto_discovered"
+  }
+]

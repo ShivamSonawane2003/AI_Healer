@@ -1,0 +1,10 @@
+{
+  "broken_count": 3,
+  "selectors": [
+    "input[type=\"email\"]",
+    "button[type=\"submit\"]",
+    "h1"
+  ],
+  "prev_html_len": 265,
+  "curr_html_len": 239
+}

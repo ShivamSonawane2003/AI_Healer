@@ -1,0 +1,6 @@
+{
+  "selector_count": 1,
+  "retry_context": null,
+  "url": "http://test.example.com",
+  "framework": "playwright"
+}

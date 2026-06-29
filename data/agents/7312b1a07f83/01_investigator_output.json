@@ -1,0 +1,26 @@
+{
+  "selector_contexts": [
+    {
+      "original_selector": "input[type=\"email\"]",
+      "name": "email",
+      "prev_element": "<input id=\"email-field\" name=\"email\" type=\"email\"/>",
+      "prev_parent_chain": "<form data-testid=\"login-form\">",
+      "prev_form_context": "<form data-testid=\"login-form\">\n<input id=\"email-field\" name=\"email\" type=\"email\"/>\n<button data-testid=\"submit-btn\" type=\"submit\">Continue</button>\n</form>",
+      "prev_siblings": "<<THIS: <input id=\"email-field\" name=\"email\" type=\"email\"/>>>\n<button data-testid=\"submit-btn\" type=\"submit\">Continue</button>",
+      "curr_candidates": [
+        {
+          "selector": "input[type=\"email\"]",
+          "html": "<input aria-label=\"Email address\" name=\"email_addr\" type=\"email\"/>",
+          "confidence": 0.55,
+          "reason": "Same input type=email"
+        }
+      ],
+      "engine_hint_selector": null,
+      "engine_hint_html": "",
+      "dom_observations": "Found in previous HTML: <input>  id='email-field'  name='email'  type='email'\nANOMALY: 'input[type=\"email\"]' IS found in current HTML — double-check breakage.\nBest candidate in current HTML: 'input[type=\"email\"]' (conf=55%, Same input type=email)"
+    }
+  ],
+  "page_diff_observations": "No significant tag-count changes between pages.",
+  "artifacts_dir": "data\\agents\\7312b1a07f83",
+  "elapsed_s": 0.34
+}

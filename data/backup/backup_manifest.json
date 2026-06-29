@@ -1,0 +1,34 @@
+{
+  "backed_up_at": "2026-06-15T07:04:25.330396",
+  "source": "data\\ai_healer.db",
+  "tables": {
+    "snapshots": {
+      "rows": 1,
+      "file": "data\\backup\\snapshots.json"
+    },
+    "selectors": {
+      "rows": 0,
+      "file": "data\\backup\\selectors.json"
+    },
+    "selector_states": {
+      "rows": 0,
+      "file": "data\\backup\\selector_states.json"
+    },
+    "chunks": {
+      "rows": 0,
+      "file": "data\\backup\\chunks.json"
+    },
+    "jobs": {
+      "rows": 1,
+      "file": "data\\backup\\jobs.json"
+    },
+    "patches": {
+      "rows": 0,
+      "file": "data\\backup\\patches.json"
+    },
+    "model_registry": {
+      "rows": 0,
+      "file": "data\\backup\\model_registry.json"
+    }
+  }
+}

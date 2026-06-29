@@ -1,0 +1,9 @@
+Imported before stop: 101 / 109
+src.core.ingestion.extractor: ImportError: cannot import name 'hash_string' from 'src.utils.hash_utils' (D:\AI-Healer\src\utils\hash_utils.py)
+src.core.ingestion.file_loader: ImportError: cannot import name 'hash_string' from 'src.utils.hash_utils' (D:\AI-Healer\src\utils\hash_utils.py)
+src.core.ingestion.repo_loader: ImportError: cannot import name 'hash_string' from 'src.utils.hash_utils' (D:\AI-Healer\src\utils\hash_utils.py)
+src.workers.analysis_tasks: ValueError: I/O operation on closed file
+src.workers.celery_app: ValueError: I/O operation on closed file
+src.workers.healing_tasks: ValueError: I/O operation on closed file
+src.workers.ingestion_tasks: ValueError: I/O operation on closed file
+src.workers.tasks: ValueError: I/O operation on closed file

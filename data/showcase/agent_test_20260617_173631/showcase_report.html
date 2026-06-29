@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>AI-Healer Agent Test — 20260617_173631</title>
+<style>
+  body {font-family:monospace;background:#0d1117;color:#e6edf3;padding:32px;margin:0}
+  h1 {color:#58a6ff;border-bottom:1px solid #30363d;padding-bottom:8px}
+  h2 {color:#79c0ff;margin-top:32px}
+  .stat-grid {display:flex;gap:24px;flex-wrap:wrap;margin:16px 0}
+  .stat {background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px 24px;min-width:120px}
+  .stat .val {font-size:2rem;font-weight:700;color:#58a6ff}
+  .stat .lbl {color:#8b949e;font-size:.85rem;margin-top:4px}
+  table {width:100%;border-collapse:collapse;margin-top:16px}
+  th {background:#161b22;color:#8b949e;padding:8px 12px;text-align:left;border-bottom:1px solid #30363d}
+  td {padding:8px 12px;border-bottom:1px solid #21262d;vertical-align:top}
+  tr.broken td:first-child {border-left:3px solid #f85149}
+  tr.ok td:first-child {border-left:3px solid #3fb950}
+  .badge {padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700}
+  .badge.broken {background:#3d1f20;color:#f85149}
+  .badge.ok {background:#1b2f1e;color:#3fb950}
+  .mono {font-family:monospace;font-size:.85rem;color:#79c0ff}
+  .small {font-size:.8rem;color:#8b949e}
+  .detail {background:#161b22;font-size:.8rem;color:#c9d1d9;padding:8px 16px;border-bottom:1px solid #30363d}
+  .detail code {display:block;background:#0d1117;padding:8px;border-radius:4px;margin:4px 0;white-space:pre-wrap;word-break:break-all}
+  pre {background:#161b22;padding:16px;border-radius:8px;overflow-x:auto;font-size:.82rem;color:#e6edf3;border:1px solid #30363d}
+  .ts {color:#8b949e;font-size:.85rem}
+</style>
+</head>
+<body>
+<h1>AI-Healer — Agent Pipeline Test Report</h1>
+<p class="ts">Timestamp: 20260617_173631  |  Elapsed: 2.2s  |  URL: console-uat.timespro.com/login → dashboard</p>
+
+<div class="stat-grid">
+  <div class="stat"><div class="val">8</div><div class="lbl">Total Selectors</div></div>
+  <div class="stat"><div class="val" style="color:#f85149">8</div><div class="lbl">Broken</div></div>
+  <div class="stat"><div class="val" style="color:#3fb950">0</div><div class="lbl">Healthy</div></div>
+  <div class="stat"><div class="val">0</div><div class="lbl">Fixes Suggested</div></div>
+  <div class="stat"><div class="val">0</div><div class="lbl">With Diagnostic</div></div>
+</div>
+
+<h2>AI Summary</h2>
+<pre>Agent healed 0 selector(s), 8 element(s) removed. (LLM unavailable — engine fallback used.) Validation: 0 verified, 8 removed, 0 unresolvable.</pre>
+
+<h2>HTML Change Summary</h2>
+<pre>Removed IDs: login-register-closeicon, start-login, username_welcome_page | Added IDs: account-menu, close_Button_Change_Role | Removed test attributes: data-testid=form, data-testid=login-home | Added test attributes: data-testid=KeyboardArrowDownIcon, data-testid=RadioButtonCheckedIcon, data-testid=RadioButtonUncheckedIcon | &lt;input&gt; count: 1 → 3 (+2) | &lt;button&gt; count: 3 → 2 (-1) | &lt;a&gt; count: 2 → 0 (-2) | &lt;form&gt; count: 1 → 0 (-1)</pre>
+
+<h2>Selector Results</h2>
+<table>
+  <tr>
+    <th>Status</th><th>Original Selector</th><th>Suggested Fix</th>
+    <th>Conf</th><th>Validation</th><th>Root Cause</th>
+  </tr>
+  
+        <tr class="broken">
+          <td><span class="badge broken">BROKEN</span></td>
+          <td class="mono">input[type="email"]</td>
+          <td class="mono">—</td>
+          <td>0%</td>
+          <td class="small">removed</td>
+          <td class="small">unknown</td>
+        </tr>
+        
+        
+        
+        
+        
+        
+
+        <tr class="broken">
+          <td><span class="badge broken">BROKEN</span></td>
+          <td class="mono">input[type="password"]</td>
+          <td class="mono">—</td>
+          <td>0%</td>
+          <td class="small">removed</td>
+          <td class="small">unknown</td>
+        </tr>
+        
+        
+        
+        
+        
+        
+
+        <tr class="broken">
+          <td><span class="badge broken">BROKEN</span></td>
+          <td class="mono">button[type="submit"]</td>
+          <td class="mono">—</td>
+          <td>0%</td>
+          <td class="small">removed</td>
+          <td class="small">unknown</td>
+        </tr>
+        <tr><td colspan='6' class='detail'>
+        
+        <b>Previous:</b> <code>&lt;button class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary Mui-disabled MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary flex btn-continue form_action_submit css-kxxiz7" disabled="" tabindex="-1" type="submit"&gt;&lt;span class="</code><br>
+        
+        </td></tr>
+        
+
+        <tr class="broken">
+          <td><span class="badge broken">BROKEN</span></td>
+          <td class="mono">form</td>
+          <td class="mono">—</td>
+          <td>0%</td>
+          <td class="small">removed</td>
+          <td class="small">unknown</td>
+        </tr>
+        <tr><td colspan='6' class='detail'>
+        
+        <b>Previous:</b> <code>&lt;form class="start-login-container-form-box flex flex-col" data-testid="form" id="start-login" style="margin: 34px 0px 0px; width: 100%;"&gt;&lt;div class="textfield-v2 field-username mb-36 full-width focused css-1e4uso5"&gt;&lt;label class="textfield-v2--label css-1kgnb4v" for="username_welcome_page"&gt;Your Email id or Phone no *&lt;/label&gt;&lt;div class="textfield-v2--input-main flex al-ce</code><br>
+        
+        </td></tr>
+        
+
+        <tr class="broken">
+          <td><span class="badge broken">BROKEN</span></td>
+          <td class="mono">[data-testid="form"]</td>
+          <td class="mono">—</td>
+          <td>0%</td>
+          <td class="small">removed</td>
+          <td class="small">unknown</td>
+        </tr>
+        <tr><td colspan='6' class='detail'>
+        
+        <b>Previous:</b> <code>&lt;form class="start-login-container-form-box flex flex-col" data-testid="form" id="start-login" style="margin: 34px 0px 0px; width: 100%;"&gt;&lt;div class="textfield-v2 field-username mb-36 full-width focused css-1e4uso5"&gt;&lt;label class="textfield-v2--label css-1kgnb4v" for="username_welcome_page"&gt;Your Email id or Phone no *&lt;/label&gt;&lt;div class="textfield-v2--input-main flex al-ce</code><br>
+        
+        </td></tr>
+        
+
+        <tr class="broken">
+          <td><span class="badge broken">BROKEN</span></td>
+          <td class="mono">#username_welcome_page</td>
+          <td class="mono">—</td>
+          <td>0%</td>
+          <td class="small">removed</td>
+          <td class="small">unknown</td>
+        </tr>
+        <tr><td colspan='6' class='detail'>
+        
+        <b>Previous:</b> <code>&lt;input class="textfield-v2--input undefined css-122hg17" id="username_welcome_page" name="username_welcome_page" value=""/&gt;</code><br>
+        
+        </td></tr>
+        
+
+        <tr class="broken">
+          <td><span class="badge broken">BROKEN</span></td>
+          <td class="mono">[data-testid="login-home"]</td>
+          <td class="mono">—</td>
+          <td>0%</td>
+          <td class="small">removed</td>
+          <td class="small">unknown</td>
+        </tr>
+        <tr><td colspan='6' class='detail'>
+        
+        <b>Previous:</b> <code>&lt;div class="login-popup" data-testid="login-home"&gt;&lt;div class="login-popup-container flex"&gt;&lt;div class="login-popup-container-left flex flex-col jc-bw"&gt;&lt;img alt="bg-image" class="login-popup-container-left--bg-image" src="https://learner-uat.timespro.com/images/login-bg-v2.png"/&gt;&lt;img alt="bg-image" class="login-popup-container-left--bg-image--mobile" src="https://learner-u</code><br>
+        
+        </td></tr>
+        
+
+        <tr class="broken">
+          <td><span class="badge broken">BROKEN</span></td>
+          <td class="mono">h1</td>
+          <td class="mono">—</td>
+          <td>0%</td>
+          <td class="small">removed</td>
+          <td class="small">unknown</td>
+        </tr>
+        <tr><td colspan='6' class='detail'>
+        
+        <b>Previous:</b> <code>&lt;h1&gt;Get the future you dream.&lt;/h1&gt;</code><br>
+        
+        </td></tr>
+        
+</table>
+
+<h2>Stage Artifacts</h2>
+<ul>
+  <li><a href='stage1_raw_current.html' style='color:#58a6ff'>stage1_raw_current.html</a> (413,648 bytes)</li><li><a href='stage1_raw_previous.html' style='color:#58a6ff'>stage1_raw_previous.html</a> (405,654 bytes)</li><li><a href='stage2_normalized_current.html' style='color:#58a6ff'>stage2_normalized_current.html</a> (12,865 bytes)</li><li><a href='stage2_normalized_previous.html' style='color:#58a6ff'>stage2_normalized_previous.html</a> (5,704 bytes)</li><li><a href='stage3_llm_context_current.txt' style='color:#58a6ff'>stage3_llm_context_current.txt</a> (7,655 bytes)</li><li><a href='stage3_llm_context_previous.txt' style='color:#58a6ff'>stage3_llm_context_previous.txt</a> (7,458 bytes)</li><li><a href='stage4_compare_result.json' style='color:#58a6ff'>stage4_compare_result.json</a> (7,294 bytes)</li><li><a href='stage5_agent_artifacts.json' style='color:#58a6ff'>stage5_agent_artifacts.json</a> (30,100 bytes)</li><li><a href='stage6_final_api_response.json' style='color:#58a6ff'>stage6_final_api_response.json</a> (7,514 bytes)</li>
+</ul>
+</body>
+</html>

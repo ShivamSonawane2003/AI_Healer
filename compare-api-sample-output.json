@@ -1,0 +1,15 @@
+{
+    "compare_id": "6b14a5ee-99be-40b7-8c45-149f4e804816",
+    "total_discovered": 10,
+    "broken_count": 10,
+    "broken_elements": [
+        {
+            "selector": "#mp-tfa-h2",
+            "selector_name": "Featured Article Heading",
+            "selector_unique_id": "sel_bba79aed00",
+            "reason": "The element's ID was changed from 'mp-tfa-h2' to 'featured-article-heading' while maintaining the same semantic role and visible text content.",
+            "confidence": 0.95,
+            "confidence_reason": "Visible text and tag matched in current HTML.",
+            "suggested_code": "<h2 class=\"mp-h2 mw-html-heading\" id=\"featured-article-heading\">From today's featured article</h2>",
+            "diagnostic": "1) The test was targeting the featured article heading via the stable ID '#mp-tfa-h2', which was used to verify the page's featured content section. 2) The ID was refactored to 'featured-article-heading' in the current HTML, breaking the direct ID-based selector. 3) Update the selector to '#featured-article-heading' for 95% confidence stability, as the new ID is semantically descriptive and unlikely to change frequently."
+        }

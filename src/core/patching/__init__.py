@@ -1,0 +1,1 @@
+"""AST-safe patching subsystem."""

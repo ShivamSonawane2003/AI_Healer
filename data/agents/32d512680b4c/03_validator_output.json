@@ -1,0 +1,26 @@
+{
+  "validated_results": [
+    {
+      "original_selector": "#old-btn",
+      "suggested_selector": null,
+      "suggested_code": null,
+      "root_cause": "unknown",
+      "confidence": 0.0,
+      "fix_explanation": "LLM unavailable (module 'asyncio' has no attribute 'coroutine'); using rule-engine hint.",
+      "test_diagnostic": null,
+      "model_used": null,
+      "llm_failed": true,
+      "retries": 0,
+      "match_count": 0,
+      "validation_status": "removed"
+    }
+  ],
+  "summary": {
+    "valid": 0,
+    "removed": 1,
+    "retry_succeeded": 0,
+    "retry_failed": 0
+  },
+  "ai_summary": "Agent healed 0 selector(s), 1 element(s) removed. (LLM unavailable — engine fallback used.) Validation: 0 verified, 1 removed, 0 unresolvable.",
+  "elapsed_s": 0.0
+}

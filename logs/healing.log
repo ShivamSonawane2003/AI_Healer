@@ -1,0 +1,187 @@
+2026-05-30T12:29:20 [INFO    ] src.core.ingestion.crawler: Navigating to https://example.com/
+2026-05-30T12:29:33 [INFO    ] src.core.healing.llm_healer: [LLMHealer] Generated 0 candidates for '#broken-selector-xyz'
+2026-06-11T10:53:40 [INFO    ] src.core.ingestion.crawler: Navigating to https://console-uat.timespro.com/login
+2026-06-11T10:53:49 [INFO    ] src.core.ingestion.crawler: Performing authenticated crawl login
+2026-06-12T05:21:54 [INFO    ] src.core.ingestion.crawler: [crawler]   5% [navigate] Navigating to https://console-uat.timespro.com/
+2026-06-12T05:22:05 [INFO    ] src.core.ingestion.crawler: [crawler]  15% [page_loaded] Initial page loaded
+2026-06-12T05:22:06 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_email: Filling username / email field
+2026-06-12T05:22:06 [INFO    ] src.core.ingestion.crawler: [crawler]  18% [login_email] Filling username / email field
+2026-06-12T05:22:27 [DEBUG   ] src.core.ingestion.crawler: [crawler] Filled username via: input[id*="user" i]
+2026-06-12T05:22:37 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_continue_email: Clicking Continue after email entry
+2026-06-12T05:22:37 [INFO    ] src.core.ingestion.crawler: [crawler]  25% [login_continue_email] Clicking Continue after email entry
+2026-06-12T05:22:37 [DEBUG   ] src.core.ingestion.crawler: [crawler] Clicked via: button[type="submit"]
+2026-06-12T05:22:37 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_wait_password: Waiting for password field to appear
+2026-06-12T05:22:37 [INFO    ] src.core.ingestion.crawler: [crawler]  32% [login_wait_password] Waiting for password field to appear
+2026-06-12T05:22:39 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_password: Filling password field
+2026-06-12T05:22:39 [INFO    ] src.core.ingestion.crawler: [crawler]  38% [login_password] Filling password field
+2026-06-12T05:22:42 [DEBUG   ] src.core.ingestion.crawler: [crawler] Filled password via: input[type="password"]
+2026-06-12T05:22:42 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_submit_password: Clicking Continue after password entry
+2026-06-12T05:22:42 [INFO    ] src.core.ingestion.crawler: [crawler]  45% [login_submit_password] Clicking Continue after password entry
+2026-06-12T05:22:44 [DEBUG   ] src.core.ingestion.crawler: [crawler] Clicked via: button[type="submit"]
+2026-06-12T05:22:44 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_role: Selecting role: Super Admin
+2026-06-12T05:22:44 [INFO    ] src.core.ingestion.crawler: [crawler]  55% [login_role] Selecting role: Super Admin
+2026-06-12T05:22:55 [DEBUG   ] src.core.ingestion.crawler: [crawler] Clicked text 'Super Admin' (exact=True)
+2026-06-12T05:22:57 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_system: Selecting system: LearnPro
+2026-06-12T05:22:57 [INFO    ] src.core.ingestion.crawler: [crawler]  65% [login_system] Selecting system: LearnPro
+2026-06-12T05:23:00 [DEBUG   ] src.core.ingestion.crawler: [crawler] Clicked text 'LearnPro' (exact=True)
+2026-06-12T05:23:02 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_finalizing: Waiting for authenticated page to load
+2026-06-12T05:23:02 [INFO    ] src.core.ingestion.crawler: [crawler]  75% [login_finalizing] Waiting for authenticated page to load
+2026-06-12T05:23:04 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_done: Login completed successfully
+2026-06-12T05:23:04 [INFO    ] src.core.ingestion.crawler: [crawler]  82% [login_done] Login completed successfully
+2026-06-12T05:23:04 [INFO    ] src.core.ingestion.crawler: [crawler]  92% [capture] Capturing page DOM
+2026-06-12T05:23:07 [INFO    ] src.core.ingestion.crawler: [crawler]  95% [screenshot] Taking screenshot
+2026-06-12T05:23:08 [INFO    ] src.core.ingestion.crawler: [crawler] 100% [done] DOM captured successfully
+2026-06-12T05:39:34 [INFO    ] src.core.ingestion.crawler: [crawler]   5% [navigate] Navigating to https://console-uat.timespro.com/
+2026-06-12T05:39:41 [INFO    ] src.core.ingestion.crawler: [crawler]  15% [page_loaded] Initial page loaded
+2026-06-12T05:39:41 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_email: Filling username / email field
+2026-06-12T05:39:41 [INFO    ] src.core.ingestion.crawler: [crawler]  18% [login_email] Filling username / email field
+2026-06-12T05:40:02 [DEBUG   ] src.core.ingestion.crawler: [crawler] Filled username via: input[id*="user" i]
+2026-06-12T05:40:12 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_continue_email: Clicking Continue after email entry
+2026-06-12T05:40:12 [INFO    ] src.core.ingestion.crawler: [crawler]  25% [login_continue_email] Clicking Continue after email entry
+2026-06-12T05:40:13 [DEBUG   ] src.core.ingestion.crawler: [crawler] Clicked via: button[type="submit"]
+2026-06-12T05:40:13 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_wait_password: Waiting for password field to appear
+2026-06-12T05:40:13 [INFO    ] src.core.ingestion.crawler: [crawler]  32% [login_wait_password] Waiting for password field to appear
+2026-06-12T05:40:14 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_password: Filling password field
+2026-06-12T05:40:14 [INFO    ] src.core.ingestion.crawler: [crawler]  38% [login_password] Filling password field
+2026-06-12T05:40:17 [DEBUG   ] src.core.ingestion.crawler: [crawler] Filled password via: input[type="password"]
+2026-06-12T05:40:17 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_submit_password: Clicking Continue after password entry
+2026-06-12T05:40:17 [INFO    ] src.core.ingestion.crawler: [crawler]  45% [login_submit_password] Clicking Continue after password entry
+2026-06-12T05:40:19 [DEBUG   ] src.core.ingestion.crawler: [crawler] Clicked via: button[type="submit"]
+2026-06-12T05:40:19 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_role: Selecting role: Super Admin
+2026-06-12T05:40:19 [INFO    ] src.core.ingestion.crawler: [crawler]  55% [login_role] Selecting role: Super Admin
+2026-06-12T05:40:27 [DEBUG   ] src.core.ingestion.crawler: [crawler] Clicked text 'Super Admin' (exact=True)
+2026-06-12T05:40:29 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_system: Selecting system: LearnPro
+2026-06-12T05:40:29 [INFO    ] src.core.ingestion.crawler: [crawler]  65% [login_system] Selecting system: LearnPro
+2026-06-12T05:40:31 [DEBUG   ] src.core.ingestion.crawler: [crawler] Clicked text 'LearnPro' (exact=True)
+2026-06-12T05:40:33 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_finalizing: Waiting for authenticated page to load
+2026-06-12T05:40:33 [INFO    ] src.core.ingestion.crawler: [crawler]  75% [login_finalizing] Waiting for authenticated page to load
+2026-06-12T05:40:35 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_done: Login completed successfully
+2026-06-12T05:40:35 [INFO    ] src.core.ingestion.crawler: [crawler]  82% [login_done] Login completed successfully
+2026-06-12T05:40:36 [INFO    ] src.core.ingestion.crawler: [crawler]  92% [capture] Capturing page DOM
+2026-06-12T05:40:38 [INFO    ] src.core.ingestion.crawler: [crawler]  95% [screenshot] Taking screenshot
+2026-06-12T05:40:40 [INFO    ] src.core.ingestion.crawler: [crawler] 100% [done] DOM captured successfully
+2026-06-12T05:43:42 [INFO    ] src.core.ingestion.crawler: [crawler]   5% [navigate] Navigating to https://console-uat.timespro.com/
+2026-06-12T05:43:48 [INFO    ] src.core.ingestion.crawler: [crawler]  15% [page_loaded] Initial page loaded
+2026-06-12T05:43:48 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_email: Filling username / email field
+2026-06-12T05:43:48 [INFO    ] src.core.ingestion.crawler: [crawler]  18% [login_email] Filling username / email field
+2026-06-12T05:44:09 [DEBUG   ] src.core.ingestion.crawler: [crawler] Filled username via: input[id*="user" i]
+2026-06-12T05:44:19 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_continue_email: Clicking Continue after email entry
+2026-06-12T05:44:19 [INFO    ] src.core.ingestion.crawler: [crawler]  25% [login_continue_email] Clicking Continue after email entry
+2026-06-12T05:44:20 [DEBUG   ] src.core.ingestion.crawler: [crawler] Clicked via: button[type="submit"]
+2026-06-12T05:44:20 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_wait_password: Waiting for password field to appear
+2026-06-12T05:44:20 [INFO    ] src.core.ingestion.crawler: [crawler]  32% [login_wait_password] Waiting for password field to appear
+2026-06-12T05:44:21 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_password: Filling password field
+2026-06-12T05:44:21 [INFO    ] src.core.ingestion.crawler: [crawler]  38% [login_password] Filling password field
+2026-06-12T05:44:23 [DEBUG   ] src.core.ingestion.crawler: [crawler] Filled password via: input[type="password"]
+2026-06-12T05:44:23 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_submit_password: Clicking Continue after password entry
+2026-06-12T05:44:23 [INFO    ] src.core.ingestion.crawler: [crawler]  45% [login_submit_password] Clicking Continue after password entry
+2026-06-12T05:44:24 [DEBUG   ] src.core.ingestion.crawler: [crawler] Clicked via: button[type="submit"]
+2026-06-12T05:44:24 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_role: Selecting role: Super Admin
+2026-06-12T05:44:24 [INFO    ] src.core.ingestion.crawler: [crawler]  55% [login_role] Selecting role: Super Admin
+2026-06-12T05:44:32 [DEBUG   ] src.core.ingestion.crawler: [crawler] Clicked text 'Super Admin' (exact=True)
+2026-06-12T05:44:34 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_system: Selecting system: LearnPro
+2026-06-12T05:44:34 [INFO    ] src.core.ingestion.crawler: [crawler]  65% [login_system] Selecting system: LearnPro
+2026-06-12T05:44:35 [DEBUG   ] src.core.ingestion.crawler: [crawler] Clicked text 'LearnPro' (exact=True)
+2026-06-12T05:44:36 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_finalizing: Waiting for authenticated page to load
+2026-06-12T05:44:36 [INFO    ] src.core.ingestion.crawler: [crawler]  75% [login_finalizing] Waiting for authenticated page to load
+2026-06-12T05:44:41 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_done: Login completed successfully
+2026-06-12T05:44:41 [INFO    ] src.core.ingestion.crawler: [crawler]  82% [login_done] Login completed successfully
+2026-06-12T05:44:41 [INFO    ] src.core.ingestion.crawler: [crawler]  92% [capture] Capturing page DOM
+2026-06-12T05:44:44 [INFO    ] src.core.ingestion.crawler: [crawler]  95% [screenshot] Taking screenshot
+2026-06-12T05:44:44 [INFO    ] src.core.ingestion.crawler: [crawler] 100% [done] DOM captured successfully
+2026-06-12T05:47:07 [INFO    ] src.core.ingestion.crawler: [crawler]   5% [navigate] Navigating to https://console-uat.timespro.com/
+2026-06-12T05:47:11 [INFO    ] src.core.ingestion.crawler: [crawler]  15% [page_loaded] Initial page loaded
+2026-06-12T05:47:12 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_email: Filling username / email field
+2026-06-12T05:47:12 [INFO    ] src.core.ingestion.crawler: [crawler]  18% [login_email] Filling username / email field
+2026-06-12T05:47:33 [DEBUG   ] src.core.ingestion.crawler: [crawler] Filled username via: input[id*="user" i]
+2026-06-12T05:47:43 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_continue_email: Clicking Continue after email entry
+2026-06-12T05:47:43 [INFO    ] src.core.ingestion.crawler: [crawler]  25% [login_continue_email] Clicking Continue after email entry
+2026-06-12T05:47:44 [DEBUG   ] src.core.ingestion.crawler: [crawler] Clicked via: button[type="submit"]
+2026-06-12T05:47:44 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_wait_password: Waiting for password field to appear
+2026-06-12T05:47:44 [INFO    ] src.core.ingestion.crawler: [crawler]  32% [login_wait_password] Waiting for password field to appear
+2026-06-12T05:47:45 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_password: Filling password field
+2026-06-12T05:47:45 [INFO    ] src.core.ingestion.crawler: [crawler]  38% [login_password] Filling password field
+2026-06-12T05:47:48 [DEBUG   ] src.core.ingestion.crawler: [crawler] Filled password via: input[type="password"]
+2026-06-12T05:47:48 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_submit_password: Clicking Continue after password entry
+2026-06-12T05:47:48 [INFO    ] src.core.ingestion.crawler: [crawler]  45% [login_submit_password] Clicking Continue after password entry
+2026-06-12T05:47:49 [DEBUG   ] src.core.ingestion.crawler: [crawler] Clicked via: button[type="submit"]
+2026-06-12T05:47:49 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_role: Selecting role: Super Admin
+2026-06-12T05:47:49 [INFO    ] src.core.ingestion.crawler: [crawler]  55% [login_role] Selecting role: Super Admin
+2026-06-12T05:47:56 [DEBUG   ] src.core.ingestion.crawler: [crawler] Clicked text 'Super Admin' (exact=True)
+2026-06-12T05:47:58 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_system: Selecting system: LearnPro
+2026-06-12T05:47:58 [INFO    ] src.core.ingestion.crawler: [crawler]  65% [login_system] Selecting system: LearnPro
+2026-06-12T05:48:01 [DEBUG   ] src.core.ingestion.crawler: [crawler] Clicked text 'LearnPro' (exact=True)
+2026-06-12T05:48:02 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_finalizing: Waiting for authenticated page to load
+2026-06-12T05:48:02 [INFO    ] src.core.ingestion.crawler: [crawler]  75% [login_finalizing] Waiting for authenticated page to load
+2026-06-12T05:48:05 [DEBUG   ] src.core.ingestion.crawler: [crawler:login] login_done: Login completed successfully
+2026-06-12T05:48:05 [INFO    ] src.core.ingestion.crawler: [crawler]  82% [login_done] Login completed successfully
+2026-06-12T05:48:05 [INFO    ] src.core.ingestion.crawler: [crawler]  92% [capture] Capturing page DOM
+2026-06-12T05:48:21 [INFO    ] src.core.ingestion.crawler: [crawler]  95% [screenshot] Taking screenshot
+2026-06-12T05:48:21 [INFO    ] src.core.ingestion.crawler: [crawler] 100% [done] DOM captured successfully
+2026-06-12T05:48:25 [INFO    ] src.core.selectors.extractor: [extractor] Extracted 1 selectors from https://learnpro-admin-uat.timespro.com/course-manager
+2026-06-12T08:42:45 [INFO    ] src.core.ingestion.crawler: [crawler]   5% [navigate] Navigating to https://httpbin.org/html
+2026-06-12T08:42:48 [INFO    ] src.core.ingestion.crawler: [crawler]  15% [page_loaded] Initial page loaded
+2026-06-12T08:42:48 [INFO    ] src.core.ingestion.crawler: [crawler]  92% [capture] Capturing page DOM
+2026-06-12T08:42:53 [INFO    ] src.core.ingestion.crawler: [crawler] 100% [done] DOM captured successfully
+2026-06-12T08:42:59 [INFO    ] src.core.selectors.extractor: [extractor] Extracted 0 selectors from https://httpbin.org/html
+2026-06-12T08:43:09 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for '#login-form': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-12T08:43:10 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for 'input.form-control.input-email': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-12T08:43:10 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for '#auth-section': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-12T08:43:11 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for '.btn.btn-primary.submit-btn': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-12T08:51:13 [INFO    ] src.core.ingestion.crawler: [crawler]   5% [navigate] Navigating to https://httpbin.org/html
+2026-06-12T08:51:15 [INFO    ] src.core.ingestion.crawler: [crawler]  15% [page_loaded] Initial page loaded
+2026-06-12T08:51:15 [INFO    ] src.core.ingestion.crawler: [crawler]  92% [capture] Capturing page DOM
+2026-06-12T08:51:20 [INFO    ] src.core.ingestion.crawler: [crawler] 100% [done] DOM captured successfully
+2026-06-12T08:51:23 [INFO    ] src.core.selectors.extractor: [extractor] Extracted 0 selectors from https://httpbin.org/html
+2026-06-12T08:51:27 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for '#login-form': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-12T08:51:28 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for 'input.form-control.input-email': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-12T08:51:29 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for '#auth-section': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-12T08:51:29 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for '.btn.btn-primary.submit-btn': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-12T08:59:25 [INFO    ] src.core.ingestion.crawler: [crawler]   5% [navigate] Navigating to https://httpbin.org/html
+2026-06-12T08:59:28 [INFO    ] src.core.ingestion.crawler: [crawler]  15% [page_loaded] Initial page loaded
+2026-06-12T08:59:28 [INFO    ] src.core.ingestion.crawler: [crawler]  92% [capture] Capturing page DOM
+2026-06-12T08:59:33 [INFO    ] src.core.ingestion.crawler: [crawler] 100% [done] DOM captured successfully
+2026-06-12T08:59:36 [INFO    ] src.core.selectors.extractor: [extractor] Extracted 0 selectors from https://httpbin.org/html
+2026-06-12T08:59:40 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for '#login-form': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-12T08:59:40 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for 'input.form-control.input-email': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-12T08:59:41 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for '#auth-section': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-12T08:59:41 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for '.btn.btn-primary.submit-btn': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-12T09:00:05 [INFO    ] src.core.ingestion.crawler: [crawler]   5% [navigate] Navigating to https://httpbin.org/html
+2026-06-12T09:00:24 [INFO    ] src.core.ingestion.crawler: [crawler]  15% [page_loaded] Initial page loaded
+2026-06-12T09:00:25 [INFO    ] src.core.ingestion.crawler: [crawler]  92% [capture] Capturing page DOM
+2026-06-12T09:00:29 [INFO    ] src.core.ingestion.crawler: [crawler] 100% [done] DOM captured successfully
+2026-06-12T09:00:32 [INFO    ] src.core.selectors.extractor: [extractor] Extracted 0 selectors from https://httpbin.org/html
+2026-06-12T09:00:35 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for '#login-form': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-12T09:00:36 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for 'input.form-control.input-email': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-12T09:00:36 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for '#auth-section': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-12T09:00:37 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for '.btn.btn-primary.submit-btn': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-15T04:54:23 [INFO    ] src.core.ingestion.crawler: [crawler]   5% [navigate] Navigating to https://httpbin.org/html
+2026-06-15T04:54:26 [INFO    ] src.core.ingestion.crawler: [crawler]  15% [page_loaded] Initial page loaded
+2026-06-15T04:54:27 [INFO    ] src.core.ingestion.crawler: [crawler]  92% [capture] Capturing page DOM
+2026-06-15T04:54:32 [INFO    ] src.core.ingestion.crawler: [crawler] 100% [done] DOM captured successfully
+2026-06-15T04:54:34 [INFO    ] src.core.selectors.extractor: [extractor] Extracted 0 selectors from https://httpbin.org/html
+2026-06-15T04:54:40 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for '#login-form': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-15T04:54:40 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for 'input.form-control.input-email': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-15T04:54:40 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for '#auth-section': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-15T04:54:41 [ERROR   ] src.core.healing.llm_healer: [LLMHealer] LLM call failed for '.btn.btn-primary.submit-btn': All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-15T05:42:36 [INFO    ] src.core.healing.llm_healer: [LLMHealer] Generated 5 candidates for '#login-form'
+2026-06-15T05:42:39 [INFO    ] src.core.healing.llm_healer: [LLMHealer] Generated 5 candidates for 'input.form-control.input-email'
+2026-06-15T05:42:42 [INFO    ] src.core.healing.llm_healer: [LLMHealer] Generated 5 candidates for '#auth-section'
+2026-06-15T05:42:44 [INFO    ] src.core.healing.llm_healer: [LLMHealer] Generated 4 candidates for '.btn.btn-primary.submit-btn'
+2026-06-15T08:23:18 [INFO    ] src.core.healing.llm_healer: [LLMHealer] Generated 4 candidates for '#login-form button.submit-btn'
+2026-06-15T09:22:19 [INFO    ] src.core.healing.llm_healer: [LLMHealer] Generated 4 candidates for '#login-form button.submit-btn'
+2026-06-20T06:19:08 [INFO    ] src.core.ingestion.crawler: [crawler]   5% [navigate] Navigating to https://books.toscrape.com/
+2026-06-20T06:19:38 [ERROR   ] src.core.ingestion.crawler: Playwright error crawling https://books.toscrape.com/: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://books.toscrape.com/", waiting until "networkidle"
+
+2026-06-20T06:19:46 [INFO    ] src.core.ingestion.crawler: [crawler]   5% [navigate] Navigating to https://quotes.toscrape.com/
+2026-06-20T06:19:48 [INFO    ] src.core.ingestion.crawler: [crawler]  15% [page_loaded] Initial page loaded
+2026-06-20T06:19:48 [INFO    ] src.core.ingestion.crawler: [crawler]  92% [capture] Capturing page DOM
+2026-06-20T06:19:53 [INFO    ] src.core.ingestion.crawler: [crawler] 100% [done] DOM captured successfully
+2026-06-20T06:20:16 [INFO    ] src.core.selectors.extractor: [extractor] Extracted 0 selectors from https://quotes.toscrape.com/
+2026-06-20T06:24:47 [INFO    ] src.core.ingestion.crawler: [crawler]   5% [navigate] Navigating to https://en.wikipedia.org/wiki/Python_(programming_language)
+2026-06-20T06:25:18 [ERROR   ] src.core.ingestion.crawler: Playwright error crawling https://en.wikipedia.org/wiki/Python_(programming_language): Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://en.wikipedia.org/wiki/Python_(programming_language)", waiting until "networkidle"
+

@@ -1,0 +1,39 @@
+{
+  "_comment": "API 1 - Compare & Heal. HTML loaded from files by run_tests.py. Selectors taken from real GitHub 2022 layout.",
+  "previous_html": "__FILE__:tests/data/github_old.html",
+  "current_html":  "__FILE__:tests/data/github_new.html",
+  "framework": "playwright",
+  "auto_discover": true,
+  "selectors": [
+    {
+      "name": "Search Input (name attr)",
+      "selector": "input[name='q']",
+      "_note": "Old GitHub search input had name='q'. New layout changed it to name='query-builder-test'."
+    },
+    {
+      "name": "Search Input (class)",
+      "selector": "input.header-search-input",
+      "_note": "Old CSS class. New layout uses FormControl-input + QueryBuilder-Input classes."
+    },
+    {
+      "name": "Search Form",
+      "selector": ".js-site-search-form",
+      "_note": "Old GitHub search form wrapper. Completely removed in new layout."
+    },
+    {
+      "name": "Jump-to Field",
+      "selector": ".jump-to-field",
+      "_note": "Old CSS class for search jump-to shortcut. Removed in new layout."
+    },
+    {
+      "name": "Enterprise Nav Link",
+      "selector": "a.HeaderMenu-link[href*='enterprise']",
+      "_note": "Old nav link to /enterprise using HeaderMenu-link class. New nav uses different component."
+    },
+    {
+      "name": "Any Header Nav Link",
+      "selector": "a.HeaderMenu-link",
+      "_note": "Generic header nav class. Still exists in new layout (used only for Sign in / Sign up)."
+    }
+  ]
+}

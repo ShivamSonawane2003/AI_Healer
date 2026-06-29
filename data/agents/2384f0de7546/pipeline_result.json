@@ -1,0 +1,27 @@
+{
+  "result_updates": [
+    {
+      "original_selector": "#old-btn",
+      "suggested_selector": "[data-testid=\"final-btn\"]",
+      "suggested_code": "<button data-testid=\"final-btn\">Click</button>",
+      "root_cause": "id renamed",
+      "confidence": 0.97,
+      "reason": "Button now has data-testid.",
+      "test_diagnostic": "Button updated to use data-testid. Use [data-testid=\"final-btn\"].",
+      "validation_status": "retry_succeeded",
+      "agent_match_count": 1,
+      "agent_retries": 1
+    }
+  ],
+  "ai_summary": "Agent healed 1 selector(s), 0 element(s) removed. Model: mistral:7b. Validation: 1 verified, 0 removed, 0 unresolvable.",
+  "run_id": "2384f0de7546",
+  "artifacts_dir": "data\\agents\\2384f0de7546",
+  "elapsed_s": 0.31,
+  "model_used": "mistral:7b",
+  "validation_summary": {
+    "valid": 0,
+    "removed": 0,
+    "retry_succeeded": 1,
+    "retry_failed": 0
+  }
+}

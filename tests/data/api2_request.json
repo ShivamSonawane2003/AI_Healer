@@ -1,0 +1,75 @@
+{
+  "batch_id": "github-ci-failure-batch-001",
+  "test_cases": [
+
+    {
+      "test_case_id": "TC-001",
+      "test_name": "test_github_search_by_name_attr",
+      "framework": "playwright",
+      "traceback": "FAILED tests/e2e/github/test_search.py::test_github_search_by_name_attr\nE  playwright._impl._errors.TimeoutError: Timeout 30000ms exceeded.\nE  =========================== logs ===========================\nE  waiting for locator('input[name=\"q\"]')\nE    locator resolved to <input class=\"form-control input-sm header-search-input...\">\nE    element is not visible\nE  ============================================================\n  File \"tests/e2e/github/test_search.py\", line 14, in test_github_search_by_name_attr\n    page.fill('input[name=\"q\"]', 'fastapi')\nplaywright._impl._errors.TimeoutError: Timeout 30000ms exceeded.",
+      "test_code": "import pytest\nfrom playwright.sync_api import Page\n\ndef test_github_search_by_name_attr(page: Page):\n    \"\"\"Search GitHub using the old search input (name='q').\"\"\"\n    page.goto('https://github.com')\n    page.wait_for_load_state('networkidle')\n    page.fill('input[name=\"q\"]', 'fastapi')\n    page.keyboard.press('Enter')\n    page.wait_for_selector('.repo-list-item')\n    results = page.locator('.repo-list-item').all()\n    assert len(results) > 0, f'Expected search results, got {len(results)}'",
+      "artifacts": {
+        "playwright_log": "waiting for locator('input[name=\"q\"]') -- not found after 30000ms\nSelector 'input[name=\"q\"]' did not match any elements.\nPage has: input[name='query-builder-test']#query-builder-test.FormControl-input\nAvailable inputs: input[name='query-builder-test'], input[name='authenticity_token'], input[name='type']",
+        "console_log": "[INFO]  Page: https://github.com loaded in 1243ms\n[ERROR] Uncaught TypeError: Cannot read properties of null (reading 'fill')\n[WARN]  input[name=\"q\"] not found. GitHub renamed the search input.",
+        "network_log": "GET  https://github.com  200  1243ms\nGET  https://github.githubassets.com/assets/app-abc123.js  200  342ms\nGET  https://github.com/search/suggestions?q=  404  12ms"
+      }
+    },
+
+    {
+      "test_case_id": "TC-002",
+      "test_name": "test_github_search_by_class",
+      "framework": "playwright",
+      "traceback": "FAILED tests/e2e/github/test_search.py::test_github_search_by_class\nE  playwright._impl._errors.TimeoutError: Timeout 30000ms exceeded.\nE  =========================== logs ===========================\nE  waiting for locator('input.header-search-input')\nE    locator resolved to 0 elements\nE  ============================================================\n  File \"tests/e2e/github/test_search.py\", line 28, in test_github_search_by_class\n    page.click('input.header-search-input')\nplaywright._impl._errors.TimeoutError: Timeout 30000ms exceeded.",
+      "test_code": "import pytest\nfrom playwright.sync_api import Page\n\ndef test_github_search_by_class(page: Page):\n    \"\"\"Focus search box by class name.\"\"\"\n    page.goto('https://github.com')\n    page.wait_for_load_state('networkidle')\n    page.click('input.header-search-input')\n    page.type('input.header-search-input', 'playwright')\n    page.keyboard.press('Enter')\n    page.wait_for_url('**/search**')\n    assert 'playwright' in page.url",
+      "artifacts": {
+        "playwright_log": "waiting for locator('input.header-search-input') -- 0 elements found\nClass 'header-search-input' was removed. New class is 'FormControl-input QueryBuilder-Input QueryBuilder-Input--hasTrailingAction'.\nAvailable search element: input#query-builder-test.FormControl-input",
+        "console_log": "[ERROR] Element not interactable: input.header-search-input\n[INFO]  Search input redesigned. Old class: header-search-input. New class: FormControl-input.",
+        "network_log": "GET  https://github.com  200  1098ms\nGET  https://github.com/search?q=playwright&type=repositories  200  654ms"
+      }
+    },
+
+    {
+      "test_case_id": "TC-003",
+      "test_name": "test_github_enterprise_nav",
+      "framework": "playwright",
+      "traceback": "FAILED tests/e2e/github/test_navigation.py::test_github_enterprise_nav\nE  playwright._impl._errors.TimeoutError: Timeout 30000ms exceeded.\nE  =========================== logs ===========================\nE  waiting for locator('a.HeaderMenu-link[href*=\"enterprise\"]')\nE    locator resolved to 0 elements\nE  ============================================================\n  File \"tests/e2e/github/test_navigation.py\", line 19, in test_github_enterprise_nav\n    page.click('a.HeaderMenu-link[href*=\"enterprise\"]')\nplaywright._impl._errors.TimeoutError: Timeout 30000ms exceeded.",
+      "test_code": "import pytest\nfrom playwright.sync_api import Page\n\ndef test_github_enterprise_nav(page: Page):\n    \"\"\"Click Enterprise link in main nav.\"\"\"\n    page.goto('https://github.com')\n    page.wait_for_load_state('networkidle')\n    page.click('a.HeaderMenu-link[href*=\"enterprise\"]')\n    page.wait_for_load_state('networkidle')\n    assert '/enterprise' in page.url\n    assert page.title() != '', 'Expected page title'",
+      "artifacts": {
+        "playwright_log": "waiting for locator('a.HeaderMenu-link[href*=\"enterprise\"]') -- not found\nHeaderMenu-link class is now only on auth links (Sign in, Sign up).\nEnterprise link now uses class: MarketingNavigation-module__navItem.\nAvailable: a[href='/enterprise'].MarketingNavigation-module__navLink",
+        "console_log": "[WARN]  Nav redesign: HeaderMenu-link no longer used for product links.\n[INFO]  Enterprise link now inside MarketingNavigation component.",
+        "network_log": "GET  https://github.com  200  1102ms"
+      }
+    },
+
+    {
+      "test_case_id": "TC-004",
+      "test_name": "test_github_jump_to_shortcut",
+      "framework": "playwright",
+      "traceback": "FAILED tests/e2e/github/test_search.py::test_github_jump_to_shortcut\nE  playwright._impl._errors.TimeoutError: Timeout 30000ms exceeded.\nE  =========================== logs ===========================\nE  waiting for locator('.jump-to-field')\nE    locator resolved to 0 elements\nE  ============================================================\n  File \"tests/e2e/github/test_search.py\", line 41, in test_github_jump_to_shortcut\n    field = page.locator('.jump-to-field')\nplaywright._impl._errors.TimeoutError: Timeout 30000ms exceeded.",
+      "test_code": "import pytest\nfrom playwright.sync_api import Page\n\ndef test_github_jump_to_shortcut(page: Page):\n    \"\"\"Test the jump-to keyboard shortcut field.\"\"\"\n    page.goto('https://github.com')\n    page.wait_for_load_state('networkidle')\n    page.keyboard.press('s')\n    field = page.locator('.jump-to-field')\n    assert field.is_visible(), 'Jump-to field should appear on pressing s'\n    field.fill('tiangolo/fastapi')\n    page.keyboard.press('Enter')",
+      "artifacts": {
+        "playwright_log": "waiting for locator('.jump-to-field') -- 0 elements found\nClass '.jump-to-field' removed. Search is now a QueryBuilder component.\nKeyboard shortcut 's' now activates: input#query-builder-test",
+        "console_log": "[INFO]  Hotkey 's' still works but activates different element now.\n[ERROR] .jump-to-field class removed from DOM entirely.",
+        "network_log": "GET  https://github.com  200  987ms\nGET  https://github.com/search/suggestions?q=tiangolo%2Ffastapi  200  234ms"
+      }
+    },
+
+    {
+      "test_case_id": "TC-005",
+      "test_name": "test_github_api_unauthenticated",
+      "framework": "pytest",
+      "traceback": "FAILED tests/api/test_github_api.py::test_github_api_unauthenticated\nE  requests.exceptions.HTTPError: 403 Client Error: rate limit exceeded\nE  for url: https://api.github.com/repos/tiangolo/fastapi\nE  Response: {\"message\": \"API rate limit exceeded for 1.2.3.4.\",\nE             \"documentation_url\": \"https://docs.github.com/rest/overview/rate-limiting\"}\n  File \"tests/api/test_github_api.py\", line 18, in test_github_api_unauthenticated\n    response.raise_for_status()\nrequests.exceptions.HTTPError: 403 Client Error: rate limit exceeded for url: https://api.github.com/repos/tiangolo/fastapi",
+      "test_code": "import requests\nimport pytest\n\ndef test_github_api_unauthenticated():\n    \"\"\"Verify GitHub repo API returns repo metadata.\"\"\"\n    response = requests.get(\n        'https://api.github.com/repos/tiangolo/fastapi',\n        headers={'Accept': 'application/vnd.github.v3+json'}\n    )\n    response.raise_for_status()\n    data = response.json()\n    assert data['stargazers_count'] > 70000\n    assert data['language'] == 'Python'\n    assert data['open_issues_count'] >= 0",
+      "artifacts": {
+        "network_log": "GET  https://api.github.com/repos/tiangolo/fastapi  403  89ms\nResponse headers:\n  X-RateLimit-Limit: 60\n  X-RateLimit-Remaining: 0\n  X-RateLimit-Reset: 1718123456\n  X-RateLimit-Used: 60",
+        "console_log": "[ERROR] GitHub API rate limit exceeded. Unauthenticated: 60 req/hour.\n[INFO]  Add header: Authorization: Bearer <your_github_pat> to get 5000 req/hour."
+      }
+    }
+
+  ],
+  "options": {
+    "generate_fix": true,
+    "heal_selectors": true,
+    "max_fix_attempts": 3
+  }
+}

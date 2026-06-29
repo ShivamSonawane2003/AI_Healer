@@ -1,0 +1,8 @@
+{
+  "attempt": 1,
+  "context": {
+    "selector": "#old-btn",
+    "validation_error": "selector contains auto-generated hash class tokens",
+    "last_attempt": ".css-abc123"
+  }
+}

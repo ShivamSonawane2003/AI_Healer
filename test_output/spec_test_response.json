@@ -1,0 +1,294 @@
+﻿{
+    "batch_id":  "spec-test-001",
+    "status":  "completed",
+    "processing_mode":  "synchronous",
+    "total_cases":  3,
+    "completed_cases":  3,
+    "failed_cases":  0,
+    "results":  [
+                    {
+                        "test_case_id":  "TC-NET-001",
+                        "test_name":  "test_checkout_api",
+                        "status":  "completed",
+                        "failure_classification":  {
+                                                       "primary_type":  "backend_api_failure",
+                                                       "confidence":  0.97,
+                                                       "is_flaky":  false,
+                                                       "secondary_types":  [
+
+                                                                           ],
+                                                       "rule_matched":  "RULE 1 â BACKEND_API_FAILURE",
+                                                       "rules_evaluated":  [
+                                                                               "RULE 1 â BACKEND_API_FAILURE"
+                                                                           ]
+                                                   },
+                        "evidence_chain":  [
+                                               {
+                                                   "step":  1,
+                                                   "source":  "network_log",
+                                                   "fact":  "POST /api/v1/checkout â HTTP 503",
+                                                   "significance":  "5xx = backend failure â test code is not the root cause"
+                                               },
+                                               {
+                                                   "step":  2,
+                                                   "source":  "artifact absent",
+                                                   "fact":  "playwright_log not provided",
+                                                   "significance":  "Cannot confirm exact browser action that failed"
+                                               },
+                                               {
+                                                   "step":  3,
+                                                   "source":  "artifact absent",
+                                                   "fact":  "console_log not provided",
+                                                   "significance":  "Cannot confirm browser-side JS errors"
+                                               },
+                                               {
+                                                   "step":  4,
+                                                   "source":  "traceback",
+                                                   "fact":  "AssertionError: assert 503 == 200",
+                                                   "significance":  "Terminal exception â classified as backend_api_failure via RULE 1 â BACKEND_API_FAILURE"
+                                               }
+                                           ],
+                        "root_cause":  {
+                                           "summary":  "Backend Api Failure: assert 503 == 200",
+                                           "detail":  "assert 503 == 200",
+                                           "failed_line_number":  null,
+                                           "failed_code_snippet":  null,
+                                           "artifacts_used":  [
+                                                                  "traceback",
+                                                                  "test_code",
+                                                                  "network_log"
+                                                              ],
+                                           "backend_involved":  true,
+                                           "selector_involved":  false
+                                       },
+                        "fix":  {
+                                    "status":  "not_applicable",
+                                    "fix_type":  null,
+                                    "framework_detected":  null,
+                                    "fixed_code_snippet":  null,
+                                    "full_fixed_test_code":  null,
+                                    "diff":  null,
+                                    "explanation":  "This failure type does not have an automatic code fix. See recommendations.",
+                                    "confidence":  0.0,
+                                    "requires_html_for_healing":  false,
+                                    "heal_result":  null,
+                                    "validation_checks_passed":  [
+
+                                                                 ]
+                                },
+                        "recommendations":  [
+                                                {
+                                                    "priority":  "high",
+                                                    "category":  "backend",
+                                                    "target":  "/api/v1/checkout",
+                                                    "message":  "The backend returned a 5xx error â this is a server-side failure. Do NOT change the test code. Investigate the backend service logs."
+                                                }
+                                            ],
+                        "metadata":  {
+                                         "processing_time_ms":  14,
+                                         "llm_provider_used":  null,
+                                         "analyzed_at":  "2026-06-25T07:40:54.340973+00:00"
+                                     },
+                        "error":  null
+                    },
+                    {
+                        "test_case_id":  "TC-SEL-002",
+                        "test_name":  "test_login_button",
+                        "status":  "completed",
+                        "failure_classification":  {
+                                                       "primary_type":  "selector_broken",
+                                                       "confidence":  0.92,
+                                                       "is_flaky":  false,
+                                                       "secondary_types":  [
+
+                                                                           ],
+                                                       "rule_matched":  "RULE 3 â SELECTOR_BROKEN",
+                                                       "rules_evaluated":  [
+                                                                               "RULE 1 â BACKEND_API_FAILURE",
+                                                                               "RULE 2 â AUTH_FAILURE",
+                                                                               "RULE 3 â SELECTOR_BROKEN"
+                                                                           ]
+                                                   },
+                        "evidence_chain":  [
+                                               {
+                                                   "step":  1,
+                                                   "source":  "network_log",
+                                                   "fact":  "Network log present â no failed (4xx/5xx) requests found",
+                                                   "significance":  "Backend responses were healthy; failure is client-side"
+                                               },
+                                               {
+                                                   "step":  2,
+                                                   "source":  "playwright_log",
+                                                   "fact":  "Selector timed out: \u0027#login-btn\u0027",
+                                                   "significance":  "Element not found in DOM within timeout â selector is broken or element removed"
+                                               },
+                                               {
+                                                   "step":  3,
+                                                   "source":  "playwright_log",
+                                                   "fact":  "ERROR: Waiting for selector \u0027#login-btn\u0027 - not found in DOM after 30000ms",
+                                                   "significance":  "Browser automation error preceding the traceback exception"
+                                               },
+                                               {
+                                                   "step":  4,
+                                                   "source":  "artifact absent",
+                                                   "fact":  "console_log not provided",
+                                                   "significance":  "Cannot confirm browser-side JS errors"
+                                               },
+                                               {
+                                                   "step":  5,
+                                                   "source":  "traceback",
+                                                   "fact":  "TimeoutError: Timeout 30000ms exceeded.",
+                                                   "significance":  "Terminal exception â classified as selector_broken via RULE 3 â SELECTOR_BROKEN"
+                                               }
+                                           ],
+                        "root_cause":  {
+                                           "summary":  "Selector Broken: Timeout 30000ms exceeded.",
+                                           "detail":  "Timeout 30000ms exceeded.",
+                                           "failed_line_number":  null,
+                                           "failed_code_snippet":  null,
+                                           "artifacts_used":  [
+                                                                  "traceback",
+                                                                  "test_code",
+                                                                  "playwright_log",
+                                                                  "network_log"
+                                                              ],
+                                           "backend_involved":  false,
+                                           "selector_involved":  true
+                                       },
+                        "fix":  {
+                                    "status":  "generated",
+                                    "fix_type":  "code",
+                                    "framework_detected":  "playwright",
+                                    "fixed_code_snippet":  "    page.wait_for_selector(\u0027#login-btn\u0027, timeout=10000)\n    page.click(\u0027#login-btn\u0027)",
+                                    "full_fixed_test_code":  null,
+                                    "diff":  "--- a/tests/e2e/test_auth.py\n+++ b/tests/e2e/test_auth.py\n@@ -1,5 +1,5 @@\n def test_login_button(page):\n     page.goto(\u0027https://example.com/login\u0027)\n-    page.click(\u0027#login-btn\u0027)\n+    page.wait_for_selector(\u0027#login-btn\u0027, timeout=10000)\n+    page.click(\u0027#login-btn\u0027)",
+                                    "explanation":  "Explicitly waits for the login button selector with a reduced timeout before clicking to handle dynamic content loading",
+                                    "confidence":  0.45,
+                                    "requires_html_for_healing":  false,
+                                    "heal_result":  null,
+                                    "validation_checks_passed":  [
+                                                                     false,
+                                                                     true
+                                                                 ]
+                                },
+                        "recommendations":  [
+                                                {
+                                                    "priority":  "high",
+                                                    "category":  "stability",
+                                                    "target":  "#login-btn",
+                                                    "message":  "Add data-testid attributes to UI elements â they survive visual refactoring. Call /api/v1/compare/html/ with the current page HTML to auto-heal the selector."
+                                                }
+                                            ],
+                        "metadata":  {
+                                         "processing_time_ms":  4358,
+                                         "llm_provider_used":  "openrouter",
+                                         "analyzed_at":  "2026-06-25T07:40:58.699700+00:00"
+                                     },
+                        "error":  null
+                    },
+                    {
+                        "test_case_id":  "TC-ASS-003",
+                        "test_name":  "test_product_title",
+                        "status":  "completed",
+                        "failure_classification":  {
+                                                       "primary_type":  "assertion_failure",
+                                                       "confidence":  0.88,
+                                                       "is_flaky":  false,
+                                                       "secondary_types":  [
+
+                                                                           ],
+                                                       "rule_matched":  "RULE 5 â ASSERTION_FAILURE",
+                                                       "rules_evaluated":  [
+                                                                               "RULE 1 â BACKEND_API_FAILURE",
+                                                                               "RULE 2 â AUTH_FAILURE",
+                                                                               "RULE 3 â SELECTOR_BROKEN",
+                                                                               "RULE 4 â TIMEOUT",
+                                                                               "RULE 5 â ASSERTION_FAILURE"
+                                                                           ]
+                                                   },
+                        "evidence_chain":  [
+                                               {
+                                                   "step":  1,
+                                                   "source":  "network_log",
+                                                   "fact":  "Network log present â no failed (4xx/5xx) requests found",
+                                                   "significance":  "Backend responses were healthy; failure is client-side"
+                                               },
+                                               {
+                                                   "step":  2,
+                                                   "source":  "artifact absent",
+                                                   "fact":  "playwright_log not provided",
+                                                   "significance":  "Cannot confirm exact browser action that failed"
+                                               },
+                                               {
+                                                   "step":  3,
+                                                   "source":  "artifact absent",
+                                                   "fact":  "console_log not provided",
+                                                   "significance":  "Cannot confirm browser-side JS errors"
+                                               },
+                                               {
+                                                   "step":  4,
+                                                   "source":  "traceback",
+                                                   "fact":  "AssertionError: assert \u0027Widget Pro 2.0\u0027 in \u0027Widget Pro 1.5\u0027",
+                                                   "significance":  "Terminal exception â classified as assertion_failure via RULE 5 â ASSERTION_FAILURE"
+                                               }
+                                           ],
+                        "root_cause":  {
+                                           "summary":  "Assertion Failure: assert \u0027Widget Pro 2.0\u0027 in \u0027Widget Pro 1.5\u0027",
+                                           "detail":  "assert \u0027Widget Pro 2.0\u0027 in \u0027Widget Pro 1.5\u0027",
+                                           "failed_line_number":  null,
+                                           "failed_code_snippet":  null,
+                                           "artifacts_used":  [
+                                                                  "traceback",
+                                                                  "test_code",
+                                                                  "network_log"
+                                                              ],
+                                           "backend_involved":  false,
+                                           "selector_involved":  false
+                                       },
+                        "fix":  {
+                                    "status":  "generated",
+                                    "fix_type":  "code",
+                                    "framework_detected":  "playwright",
+                                    "fixed_code_snippet":  "    assert \u0027Widget Pro 1.5\u0027 in title",
+                                    "full_fixed_test_code":  null,
+                                    "diff":  "--- a/tests/e2e/test_catalog.py\n+++ b/tests/e2e/test_catalog.py\n@@ -1,5 +1,5 @@\n def test_product_title(page):\n     page.goto(\u0027/products/widget-pro\u0027)\n     title = page.inner_text(\u0027h1.product-title\u0027)\n-    assert \u0027Widget Pro 2.0\u0027 in title\n+    assert \u0027Widget Pro 1.5\u0027 in title",
+                                    "explanation":  "Updates the assertion to match the actual product title displayed on the page (\u0027Widget Pro 1.5\u0027)",
+                                    "confidence":  0.5,
+                                    "requires_html_for_healing":  false,
+                                    "heal_result":  null,
+                                    "validation_checks_passed":  [
+                                                                     false,
+                                                                     true
+                                                                 ]
+                                },
+                        "recommendations":  [
+                                                {
+                                                    "priority":  "medium",
+                                                    "category":  "stability",
+                                                    "target":  null,
+                                                    "message":  "Verify whether the expected value still reflects production behaviour. If the UI text or API shape changed, update the assertion accordingly."
+                                                }
+                                            ],
+                        "metadata":  {
+                                         "processing_time_ms":  3908,
+                                         "llm_provider_used":  "openrouter",
+                                         "analyzed_at":  "2026-06-25T07:40:58.273319+00:00"
+                                     },
+                        "error":  null
+                    }
+                ],
+    "batch_summary":  {
+                          "total":  3,
+                          "by_failure_type":  {
+                                                  "backend_api_failure":  1,
+                                                  "selector_broken":  1,
+                                                  "assertion_failure":  1
+                                              },
+                          "common_root_cause":  "Backend Api Failure",
+                          "systemic_issues":  [
+
+                                              ],
+                          "priority_fix":  null
+                      },
+    "poll_url":  null
+}

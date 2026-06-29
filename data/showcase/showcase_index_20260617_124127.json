@@ -1,0 +1,26 @@
+{
+  "generated": "20260617_124127",
+  "previous_page": "timespro_login",
+  "current_page": "timespro_dashboard",
+  "url": "https://console-uat.timespro.com",
+  "files": {
+    "stage1_raw_previous": "stage1_raw_previous_20260617_124127.html",
+    "stage1_raw_current": "stage1_raw_current_20260617_124127.html",
+    "stage2_norm_previous": "stage2_normalized_previous_20260617_124127.html",
+    "stage2_norm_current": "stage2_normalized_current_20260617_124127.html",
+    "stage3_ctx_previous": "stage3_llm_context_previous_20260617_124127.html",
+    "stage3_ctx_current": "stage3_llm_context_current_20260617_124127.html",
+    "stage4_engine": "stage4_engine_results_20260617_124127.json",
+    "stage5_diff": "stage5_structural_diff_20260617_124127.txt",
+    "stage6_llm_prompt": "stage6_llm_prompt_20260617_124127.txt",
+    "stage7_llm_response": "stage7_llm_raw_response_20260617_124127.txt",
+    "stage8_final": "stage8_final_response_20260617_124127.json",
+    "showcase_report": "showcase_report_20260617_124127.html"
+  },
+  "summary": {
+    "total_selectors": 8,
+    "healthy": 1,
+    "broken": 7,
+    "llm_enriched": 7
+  }
+}

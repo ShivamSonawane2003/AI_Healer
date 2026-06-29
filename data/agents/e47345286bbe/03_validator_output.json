@@ -1,0 +1,26 @@
+{
+  "validated_results": [
+    {
+      "original_selector": "input[type=\"email\"]",
+      "suggested_selector": "[aria-label=\"Email address\"]",
+      "suggested_code": "<input aria-label=\"Email address\" name=\"email_address\" type=\"email\"/>",
+      "root_cause": "id renamed",
+      "confidence": 0.95,
+      "fix_explanation": "Email input now uses aria-label instead of id. Update selector to [aria-label=\"Email address\"].",
+      "test_diagnostic": "The test targeted an email input by CSS type selector. The id was removed and aria-label was added. Use [aria-label=\"Email address\"] which is stable and accessibility-friendly.",
+      "model_used": "mistral-nemo:latest",
+      "llm_failed": false,
+      "retries": 0,
+      "match_count": 1,
+      "validation_status": "valid"
+    }
+  ],
+  "summary": {
+    "valid": 1,
+    "removed": 0,
+    "retry_succeeded": 0,
+    "retry_failed": 0
+  },
+  "ai_summary": "Agent healed 1 selector(s), 0 element(s) removed. Model: mistral-nemo:latest. Validation: 1 verified, 0 removed, 0 unresolvable.",
+  "elapsed_s": 0.0
+}

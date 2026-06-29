@@ -1,0 +1,18 @@
+{
+  "healed_selectors": [
+    {
+      "original_selector": "input[type=\"email\"]",
+      "suggested_selector": "[aria-label=\"Email address\"]",
+      "suggested_code": "<input aria-label=\"Email address\" name=\"email_addr\" type=\"email\"/>",
+      "root_cause": "id renamed",
+      "confidence": 0.95,
+      "fix_explanation": "Email input now uses aria-label.",
+      "test_diagnostic": "3-sentence diagnostic here.",
+      "model_used": "mistralai/Mistral-7B-Instruct-v0.3",
+      "llm_failed": false
+    }
+  ],
+  "ai_summary": "Agent healed 1 selector(s), 0 element(s) removed. Model: mistralai/Mistral-7B-Instruct-v0.3.",
+  "model_used": "mistralai/Mistral-7B-Instruct-v0.3",
+  "elapsed_s": 11.76
+}

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Healer — Pipeline Showcase 20260617_124127</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+          background: #0F172A; color: #E2E8F0; padding: 32px; }
+  h1 { font-size: 2rem; font-weight: 700; color: #F1F5F9; margin-bottom: 4px; }
+  h2 { font-size: 1.25rem; font-weight: 600; color: #94A3B8; margin: 32px 0 16px; letter-spacing: .05em; text-transform: uppercase; }
+  h3 { font-size: 1rem; font-weight: 600; color: #F1F5F9; margin-bottom: 6px; }
+  .subtitle { color: #64748B; margin-bottom: 32px; font-size: .9rem; }
+  .kpi-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+  .kpi { background: #1E293B; border-radius: 12px; padding: 20px 28px; flex: 1; min-width: 140px; }
+  .kpi .val { font-size: 2.5rem; font-weight: 700; line-height: 1; }
+  .kpi .lbl { font-size: .8rem; color: #64748B; margin-top: 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .kpi.green .val { color: #34D399; }
+  .kpi.red   .val { color: #F87171; }
+  .kpi.blue  .val { color: #60A5FA; }
+  .kpi.purple .val { color: #A78BFA; }
+  .pipeline { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .stage-card { background: #1E293B; border-radius: 10px; padding: 18px 20px 18px 0;
+                 display: flex; gap: 16px; align-items: flex-start; }
+  .stage-num { min-width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center;
+               justify-content: center; font-weight: 700; font-size: .9rem; color: #fff;
+               margin-left: 20px; flex-shrink: 0; }
+  .stage-body { flex: 1; }
+  .stage-desc { color: #94A3B8; font-size: .85rem; margin-bottom: 6px; }
+  .ai-box { background: #1E293B; border-radius: 10px; padding: 20px; margin-bottom: 24px;
+             border-left: 4px solid #6366F1; }
+  .ai-box p { color: #CBD5E1; line-height: 1.6; font-size: .9rem; }
+  .diff-box { background: #1E293B; border-radius: 10px; padding: 16px; margin-bottom: 32px;
+               font-size: .8rem; color: #94A3B8; font-family: monospace; word-break: break-all; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 32px; font-size: .82rem; }
+  th { background: #1E293B; color: #94A3B8; padding: 10px 12px; text-align: left;
+        text-transform: uppercase; font-size: .72rem; letter-spacing: .05em; }
+  td { padding: 10px 12px; border-bottom: 1px solid #1E293B; vertical-align: top; }
+  tr.broken  { background: rgba(239,68,68,.06); }
+  tr.healthy { background: rgba(52,211,153,.04); }
+  .badge { padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 600; }
+  .badge.broken  { background: rgba(239,68,68,.2);  color: #F87171; }
+  .badge.healthy { background: rgba(52,211,153,.2); color: #34D399; }
+  .cause { background: #334155; color: #CBD5E1; padding: 1px 6px; border-radius: 4px; font-size: .75rem; }
+  code  { background: #334155; padding: 1px 5px; border-radius: 4px; font-size: .8rem; color: #7DD3FC; word-break: break-all; }
+  code.fix { color: #86EFAC; }
+  pre { background: #0F172A; padding: 8px; border-radius: 6px; font-size: .72rem; color: #94A3B8;
+         white-space: pre-wrap; word-break: break-all; max-height: 120px; overflow-y: auto; }
+  .code-cell { max-width: 240px; }
+  .honest-box { background: #1E293B; border-radius: 10px; padding: 20px; margin-bottom: 32px;
+                 border-left: 4px solid #F59E0B; }
+  .honest-box h3 { color: #FCD34D; margin-bottom: 10px; }
+  .honest-box li { color: #CBD5E1; font-size: .88rem; margin: 6px 0 6px 18px; line-height: 1.5; }
+  .honest-box li strong { color: #F1F5F9; }
+</style>
+</head>
+<body>
+
+<h1>AI-Healer Pipeline Showcase</h1>
+<p class="subtitle">Generated 20260617_124127 &nbsp;&bull;&nbsp; Previous: <strong>timespro_login</strong>
+ &nbsp;&rarr;&nbsp; Current: <strong>timespro_dashboard</strong> &nbsp;&bull;&nbsp; URL: https://console-uat.timespro.com</p>
+
+<div class="kpi-row">
+  <div class="kpi blue">  <div class="val">8</div><div class="lbl">Selectors Checked</div></div>
+  <div class="kpi green"> <div class="val">1</div><div class="lbl">Healthy</div></div>
+  <div class="kpi red">   <div class="val">7</div><div class="lbl">Broken</div></div>
+  <div class="kpi purple"><div class="val">7</div><div class="lbl">LLM Enriched</div></div>
+</div>
+
+<div class="honest-box">
+  <h3>Honest: What Each Component Actually Does</h3>
+  <ul>
+    <li><strong>Selector matching (HEALTHY/BROKEN)</strong> — 100% Python. BeautifulSoup <code>soup.select_one()</code> on the raw HTML. No AI involved.</li>
+    <li><strong>Closest-match finder</strong> — 100% Python heuristics: data-testid &rarr; aria-label &rarr; id &rarr; name attr &rarr; text content &rarr; type attr. No AI.</li>
+    <li><strong>Auto-discovery</strong> — Python scans previous HTML for stable selectors, checks each against current HTML. No AI.</li>
+    <li><strong>Structural diff</strong> — Set arithmetic on IDs and data-testid values. No AI.</li>
+    <li><strong>LLM contribution</strong> — Reads a structural skeleton of both HTMLs (max 6,172+6,634 chars) plus the pre-found element snippets. Provides: better fix explanations, smarter replacement selectors, root cause classification, previous/current code comparison.</li>
+    <li><strong>LLM does NOT</strong> — independently re-match selectors, read the full raw HTML, or override engine results unless its confidence is higher.</li>
+  </ul>
+</div>
+
+<h2>AI Summary</h2>
+<div class="ai-box"><p>The login form and its associated input fields and buttons have been completely removed from the current HTML structure. It appears the application has transitioned to a different authentication flow, possibly involving profile selection or a different login mechanism, as indicated by the presence of profile-related elements and radio buttons for role selection.</p></div>
+
+<h2>Structural Diff (Python, no LLM)</h2>
+<div class="diff-box">Removed IDs: login-register-closeicon, start-login, username_welcome_page | Added IDs: account-menu, close_Button_Change_Role | Removed test attributes: data-testid=form, data-testid=login-home | Added test attributes: data-testid=KeyboardArrowDownIcon, data-testid=RadioButtonCheckedIcon, data-testid=RadioButtonUncheckedIcon | <input> count: 1 → 3 (+2) | <button> count: 3 → 2 (-1) | <a> count: 2 → 0 (-2) | <form> count: 1 → 0 (-1)</div>
+
+<h2>8-Stage Pipeline</h2>
+<div class="pipeline">
+        <div class="stage-card" style="border-left:4px solid #3B82F6">
+          <div class="stage-num" style="background:#3B82F6">1</div>
+          <div class="stage-body">
+            <h3>1 - Raw HTML</h3>
+            <p class="stage-desc">Unmodified HTML captured from the browser. Contains scripts, styles, trackers.</p>
+            <p>Previous: <strong>406,222 chars</strong> | Current: <strong>413,336 chars</strong></p>
+          </div>
+        </div>
+        <div class="stage-card" style="border-left:4px solid #8B5CF6">
+          <div class="stage-num" style="background:#8B5CF6">2</div>
+          <div class="stage-body">
+            <h3>2 - Normalized HTML</h3>
+            <p class="stage-desc">After _normalize(): scripts/styles/trackers removed. Used for LLM context (not selector matching).</p>
+            <p>Previous: 406,222 &rarr; <strong>5,704 chars</strong> (-99%)<br>Current: 413,336 &rarr; <strong>12,865 chars</strong> (-97%)</p>
+          </div>
+        </div>
+        <div class="stage-card" style="border-left:4px solid #EC4899">
+          <div class="stage-num" style="background:#EC4899">3</div>
+          <div class="stage-body">
+            <h3>3 - Structural Context for LLM</h3>
+            <p class="stage-desc">Skeleton fed to LLM: landmarks + forms + testid/aria elements + headings + interactives.</p>
+            <p>Previous context: <strong>6,172 chars</strong><br>Current context: <strong>6,634 chars</strong><br>Prompt total: <strong>17,207 chars</strong></p>
+          </div>
+        </div>
+        <div class="stage-card" style="border-left:4px solid #F59E0B">
+          <div class="stage-num" style="background:#F59E0B">4</div>
+          <div class="stage-body">
+            <h3>4 - Python Engine (no LLM)</h3>
+            <p class="stage-desc">BeautifulSoup selector matching + closest-match heuristics. No AI involved.</p>
+            <p>Checked <strong>8</strong> selectors in <strong>61ms</strong><br>Healthy: <strong style='color:#10B981'>1</strong>  Broken: <strong style='color:#EF4444'>7</strong></p>
+          </div>
+        </div>
+        <div class="stage-card" style="border-left:4px solid #10B981">
+          <div class="stage-num" style="background:#10B981">5</div>
+          <div class="stage-body">
+            <h3>5 - Structural Diff</h3>
+            <p class="stage-desc">Set-difference of stable IDs, data-testid attrs, interactive element counts.</p>
+            
+          </div>
+        </div>
+        <div class="stage-card" style="border-left:4px solid #6366F1">
+          <div class="stage-num" style="background:#6366F1">6</div>
+          <div class="stage-body">
+            <h3>6 - LLM Prompt</h3>
+            <p class="stage-desc">Exact text sent to the AI model. Shows what it reads, nothing more.</p>
+            
+          </div>
+        </div>
+        <div class="stage-card" style="border-left:4px solid #EF4444">
+          <div class="stage-num" style="background:#EF4444">7</div>
+          <div class="stage-body">
+            <h3>7 - LLM Raw Response</h3>
+            <p class="stage-desc">The model's raw output, and the parsed JSON extracted from it.</p>
+            <p>Responded in <strong>40815ms</strong><br>JSON parse: <strong style='color:#10B981'>SUCCESS</strong><br>Selectors enriched: <strong>7</strong></p>
+          </div>
+        </div>
+        <div class="stage-card" style="border-left:4px solid #14B8A6">
+          <div class="stage-num" style="background:#14B8A6">8</div>
+          <div class="stage-body">
+            <h3>8 - Final Merged Response</h3>
+            <p class="stage-desc">Python engine results enriched with LLM explanations and higher-confidence fixes.</p>
+            <p>Total: <strong>8</strong> | Healthy: <strong style='color:#10B981'>1</strong> | Broken: <strong style='color:#EF4444'>7</strong></p>
+          </div>
+        </div></div>
+
+<h2>Broken Selectors (7)</h2>
+<table>
+  <thead><tr>
+    <th>Status</th><th>Name / Selector</th><th>Cause</th>
+    <th>Suggested Fix</th><th>Reason</th>
+    <th>Previous Code</th><th>Fix Code</th>
+  </tr></thead>
+  <tbody>
+            <tr class="broken">
+              <td><span class="badge broken">BROKEN</span></td>
+              <td><strong>email-field</strong><br><code>input[type="email"]</code></td>
+              <td><span class="cause">element removed</span></td>
+              <td><code class="fix">no fix found</code><br><small>conf 0%</small></td>
+              <td><small>The email input field has been removed and the login flow has changed.</small></td>
+              <td class="code-cell"><pre><input class="textfield-v2--input undefined" id="username_welcome_page" name="username_welcome_page" value=""/></pre></td>
+              <td class="code-cell"><pre>REMOVED</pre></td>
+            </tr>
+
+            <tr class="broken">
+              <td><span class="badge broken">BROKEN</span></td>
+              <td><strong>username-field</strong><br><code>#username_welcome_page</code></td>
+              <td><span class="cause">element removed</span></td>
+              <td><code class="fix">no fix found</code><br><small>conf 0%</small></td>
+              <td><small>The username input field with the ID 'username_welcome_page' has been removed.</small></td>
+              <td class="code-cell"><pre><input class="textfield-v2--input undefined" id="username_welcome_page" name="username_welcome_page" value=""/></pre></td>
+              <td class="code-cell"><pre>REMOVED</pre></td>
+            </tr>
+
+            <tr class="broken">
+              <td><span class="badge broken">BROKEN</span></td>
+              <td><strong>continue-button</strong><br><code>button[type="submit"]</code></td>
+              <td><span class="cause">element removed</span></td>
+              <td><code class="fix">no fix found</code><br><small>conf 0%</small></td>
+              <td><small>The submit button for the login form has been removed.</small></td>
+              <td class="code-cell"><pre><button class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary Mui-disabled MuiButton-root MuiButton-text Mu</pre></td>
+              <td class="code-cell"><pre>REMOVED</pre></td>
+            </tr>
+
+            <tr class="broken">
+              <td><span class="badge broken">BROKEN</span></td>
+              <td><strong>login-form</strong><br><code>form[data-testid="form"]</code></td>
+              <td><span class="cause">element removed</span></td>
+              <td><code class="fix">no fix found</code><br><small>conf 0%</small></td>
+              <td><small>The login form with data-testid 'form' has been removed.</small></td>
+              <td class="code-cell"><pre><form class="start-login-container-form-box flex flex-col" data-testid="form" id="start-login" style="margin: 34px 0px 0px; width: 100%;"><div class="textfield-v2 field-username mb-36 full-width focus</pre></td>
+              <td class="code-cell"><pre>REMOVED</pre></td>
+            </tr>
+
+            <tr class="broken">
+              <td><span class="badge broken">BROKEN</span></td>
+              <td><strong>login-home</strong><br><code>[data-testid="login-home"]</code></td>
+              <td><span class="cause">element restructured</span></td>
+              <td><code class="fix">[aria-labelledby="modal-modal-title"]</code><br><small>conf 90%</small></td>
+              <td><small>The 'login-home' element has been restructured into a modal with an aria-labelledby attribute.</small></td>
+              <td class="code-cell"><pre><div class="login-popup" data-testid="login-home"><div class="login-popup-container flex"><div class="login-popup-container-left flex flex-col jc-bw"><img alt="bg-image" class="login-popup-container-l</pre></td>
+              <td class="code-cell"><pre><div aria-describedby="modal-modal-description" aria-labelledby="modal-modal-title" class="flex al-center jc-center MuiModal-root" id="close_Button_Change_Role" role="presentation"><div aria-hidden="t</pre></td>
+            </tr>
+
+            <tr class="broken">
+              <td><span class="badge broken">BROKEN</span></td>
+              <td><strong>page-heading</strong><br><code>h1</code></td>
+              <td><span class="cause">element restructured</span></td>
+              <td><code class="fix">h5</code><br><small>conf 95%</small></td>
+              <td><small>The page heading has changed from an h1 to an h5 and its content has also changed.</small></td>
+              <td class="code-cell"><pre><h1>Get the future you dream.</h1></pre></td>
+              <td class="code-cell"><pre><h5 class="MuiTypography-root MuiTypography-h5">Central RBAC</h5></pre></td>
+            </tr>
+
+            <tr class="broken">
+              <td><span class="badge broken">BROKEN</span></td>
+              <td><strong>form[data-testid=form]</strong><br><code>[data-testid="form"]</code></td>
+              <td><span class="cause">element removed</span></td>
+              <td><code class="fix">no fix found</code><br><small>conf 0%</small></td>
+              <td><small>The form element with data-testid 'form' has been removed.</small></td>
+              <td class="code-cell"><pre><form class="start-login-container-form-box flex flex-col" data-testid="form" id="start-login" style="margin: 34px 0px 0px; width: 100%;"><div class="textfield-v2 field-username mb-36 full-width focus</pre></td>
+              <td class="code-cell"><pre>REMOVED</pre></td>
+            </tr></tbody>
+</table>
+
+<h2>Healthy Selectors (1)</h2>
+<table>
+  <thead><tr>
+    <th>Status</th><th>Name / Selector</th><th colspan="5">Note</th>
+  </tr></thead>
+  <tbody>
+            <tr class="healthy">
+              <td><span class="badge healthy">OK</span></td>
+              <td><strong>role-radio</strong><br><code>input[name="role"]</code></td>
+              <td colspan="5"><small>Selector still matches the DOM.</small></td>
+            </tr></tbody>
+</table>
+
+</body>
+</html>

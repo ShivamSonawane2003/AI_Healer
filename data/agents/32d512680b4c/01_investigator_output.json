@@ -1,0 +1,26 @@
+{
+  "selector_contexts": [
+    {
+      "original_selector": "#old-btn",
+      "name": "old-button",
+      "prev_element": "<button id=\"old-btn\">Click</button>",
+      "prev_parent_chain": "",
+      "prev_form_context": null,
+      "prev_siblings": "<<THIS: <button id=\"old-btn\">Click</button>>>",
+      "curr_candidates": [
+        {
+          "selector": "[data-testid=\"final-btn\"]",
+          "html": "<button data-testid=\"final-btn\">Click</button>",
+          "confidence": 0.75,
+          "reason": "Same button text: 'Click'"
+        }
+      ],
+      "engine_hint_selector": null,
+      "engine_hint_html": "",
+      "dom_observations": "Found in previous HTML: <button>  id='old-btn'  text='Click'\nConfirmed: '#old-btn' NOT found in current HTML.\nBest candidate in current HTML: '[data-testid=\"final-btn\"]' (conf=75%, Same button text: 'Click')"
+    }
+  ],
+  "page_diff_observations": "No significant tag-count changes between pages.",
+  "artifacts_dir": "data\\agents\\32d512680b4c",
+  "elapsed_s": 0.3
+}

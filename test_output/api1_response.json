@@ -1,0 +1,77 @@
+﻿{
+    "compare_id":  "46162877-ff8f-492c-b465-ca47949fd802",
+    "url":  "https://myapp.example.com/login",
+    "framework":  "playwright",
+    "total_discovered":  5,
+    "broken_count":  5,
+    "healthy_count":  0,
+    "broken_elements":  [
+                            {
+                                "selector":  "#login-btn",
+                                "name":  "Login button",
+                                "reason":  "The login button was entirely removed from the current HTML, and no semantic equivalent existsârequiring a review of the page\u0027s new structure or business logic.",
+                                "root_cause":  "element removed",
+                                "suggested_selector":  null,
+                                "confidence":  0.0,
+                                "previous_code":  "\u003cbutton class=\"btn btn-primary\" id=\"login-btn\" type=\"submit\"\u003eLogin\u003c/button\u003e",
+                                "current_code":  null,
+                                "suggested_code":  null,
+                                "diagnostic":  "1) The test was targeting the login button via its stable ID `#login-btn` in a form context. 2) The element was removed entirely (no candidates found in current HTML), indicating a deliberate UI change or backend refactor. 3) The test must be updated to either target a new login mechanism or verify the absence of the old one, with a note that the selector is now invalid due to structural removal.",
+                                "source":  "explicit"
+                            },
+                            {
+                                "selector":  "#username",
+                                "name":  "Username input",
+                                "reason":  "The element\u0027s ID changed from \u0027username\u0027 to \u0027user-email\u0027 while retaining the same name=\u0027email\u0027 attribute, which is a stable input identifier for this form field.",
+                                "root_cause":  "id renamed",
+                                "suggested_selector":  "input[name=\"email\"]",
+                                "confidence":  0.88,
+                                "previous_code":  "\u003cinput class=\"form-control\" id=\"username\" name=\"email\" placeholder=\"Enter email\" type=\"email\"/\u003e",
+                                "current_code":  "\u003cinput aria-label=\"Email address\" class=\"input\" data-testid=\"email-input\" id=\"user-email\" name=\"email\" type=\"email\"/\u003e",
+                                "suggested_code":  "\u003cinput aria-label=\"Email address\" class=\"input\" data-testid=\"email-input\" id=\"user-email\" name=\"email\" type=\"email\"/\u003e",
+                                "diagnostic":  "1) The test was targeting the email input field using the ID \u0027#username\u0027 which was stable in previous versions. 2) The ID was refactored to \u0027user-email\u0027 while the name attribute remained consistent, breaking the ID-based selector. 3) Update the selector to use name=\u0027email\u0027 (confidence 88%) or prefer data-testid=\u0027email-input\u0027 (confidence 100%) for maximum stability against future changes.",
+                                "source":  "explicit"
+                            },
+                            {
+                                "selector":  "#password",
+                                "name":  "Password input",
+                                "reason":  "The input element\u0027s id was changed from \u0027password\u0027 to \u0027user-password\u0027 while retaining the stable name attribute and semantic purpose, so the test should target the name attribute instead.",
+                                "root_cause":  "id renamed",
+                                "suggested_selector":  "input[name=\"password\"]",
+                                "confidence":  0.88,
+                                "previous_code":  "\u003cinput class=\"form-control\" id=\"password\" name=\"password\" type=\"password\"/\u003e",
+                                "current_code":  "\u003cinput aria-label=\"Password\" class=\"input\" data-testid=\"password-input\" id=\"user-password\" name=\"password\" type=\"password\"/\u003e",
+                                "suggested_code":  "\u003cinput aria-label=\"Password\" class=\"input\" data-testid=\"password-input\" id=\"user-password\" name=\"password\" type=\"password\"/\u003e",
+                                "diagnostic":  "1) The test was targeting the password input field using the id \u0027#password\u0027 which was stable in previous versions. 2) The page underwent a refactor where the id was renamed to \u0027user-password\u0027 while keeping the name=\u0027password\u0027 attribute intact, breaking the id-based selector. 3) Updating to use input[name=\u0027password\u0027] ensures stability across future visual changes while maintaining semantic correctnessâthis selector is more resilient than id-based selectors in refactored UIs.",
+                                "source":  "explicit"
+                            },
+                            {
+                                "selector":  "#forgot-link",
+                                "name":  "Forgot link",
+                                "reason":  "The element\u0027s ID was replaced with a stable data-testid attribute while retaining the same text content and purpose, requiring the selector to target the new attribute instead of the old ID.",
+                                "root_cause":  "id renamed",
+                                "suggested_selector":  "[data-testid=\u0027forgot-link\u0027]",
+                                "confidence":  0.95,
+                                "previous_code":  "\u003ca href=\"/forgot-password\" id=\"forgot-link\"\u003eForgot password?\u003c/a\u003e",
+                                "current_code":  "\u003ca class=\"link\" data-testid=\"forgot-link\" href=\"/account/forgot\"\u003eForgot password?\u003c/a\u003e",
+                                "suggested_code":  "\u003ca class=\"link\" data-testid=\"forgot-link\" href=\"/account/forgot\"\u003eForgot password?\u003c/a\u003e",
+                                "diagnostic":  "1) The test was targeting the \u0027Forgot password?\u0027 link via its ID \u0027#forgot-link\u0027 in the login form. 2) The page refactored the element to use a data-testid=\u0027forgot-link\u0027 instead of the ID, breaking the selector. 3) Update the selector to use \u0027[data-testid=\"forgot-link\"]\u0027 for maximum stabilityâthis attribute is less likely to change than IDs in refactored UIs.",
+                                "source":  "explicit"
+                            },
+                            {
+                                "selector":  "#login-form",
+                                "name":  "form#login-form",
+                                "reason":  "The login form with id=\u0027login-form\u0027 was entirely removed from the current HTML, and no semantic equivalent exists (e.g., no new form with identical purpose or text content).",
+                                "root_cause":  "element removed",
+                                "suggested_selector":  null,
+                                "confidence":  0.0,
+                                "previous_code":  "\u003cform action=\"/auth/login\" id=\"login-form\" method=\"post\"\u003e\u003ch2\u003eSign In\u003c/h2\u003e\u003cdiv class=\"form-group\"\u003e\u003clabel for=\"username\"\u003eEmail\u003c/label\u003e\u003cinput class=\"form-control\" id=\"username\" name=\"email\" placeholder=\"Enter email\" type=\"email\"/\u003e\u003c/div\u003e\u003cdiv class=\"form-group\"\u003e\u003clabel for=\"password\"\u003ePassword\u003c/label\u003e\u003cinput class=\"form-control\" id=\"password\" name=\"password\" type=\"password\"/\u003e\u003c/div\u003e\u003cbutton class=\"btn btn-p",
+                                "current_code":  null,
+                                "suggested_code":  null,
+                                "diagnostic":  "1) The test was targeting the login form container via its stable ID \u0027#login-form\u0027, which was used to locate and interact with the sign-in fields and submit button. 2) The element was removed entirely (tag count for \u003cform\u003e with id=\u0027login-form\u0027 dropped to 0), breaking the selector chain. 3) The test must be updated to either target a new login form (if available) or verify the absence of the removed element, as no semantic replacement existsâstability note: ID-based selectors are now invalid due to structural removal.",
+                                "source":  "auto_discovered"
+                            }
+                        ],
+    "ai_summary":  "Agent healed 3 selector(s), 2 element(s) removed. Model: mistralai/ministral-8b-2512. Validation: 3 verified, 2 removed, 0 unresolvable.",
+    "html_change_summary":  "Removed IDs: forgot-link, login-btn, login-form, password, username | Added IDs: user-email, user-password | Added test attributes: data-testid=email-input, data-testid=forgot-link, data-testid=login-form, data-testid=password-input, data-testid=submit-btn"
+}

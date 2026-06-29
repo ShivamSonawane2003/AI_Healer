@@ -1,0 +1,100 @@
+You are an expert QA automation engineer analyzing broken UI test selectors on page: https://console-uat.timespro.com.
+
+The HTML below has been pre-cleaned by an ML pipeline (noise nodes removed: scripts, ads, trackers, hidden elements).
+Focus only on the visible DOM structure when analyzing selector breakage.
+
+BROKEN SELECTORS DETECTED
+  SELECTOR: "input[type="email"]"  (label: email-field)
+  CURRENT:             [NOT FOUND -- element may be removed or completely restructured]
+  SELECTOR: "#username_welcome_page"  (label: username-field)
+  PREVIOUS (working):  <input class="textfield-v2--input undefined css-122hg17" id="username_welcome_page" name="username_welcome_page" value=""/>
+  CURRENT:             [NOT FOUND -- element may be removed or completely restructured]
+  SELECTOR: "button[type="submit"]"  (label: continue-button)
+  PREVIOUS (working):  <button class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary Mui-disabled MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary flex btn-co
+  CURRENT:             [NOT FOUND -- element may be removed or completely restructured]
+  SELECTOR: "form[data-testid="form"]"  (label: login-form)
+  PREVIOUS (working):  <form class="start-login-container-form-box flex flex-col" data-testid="form" id="start-login" style="margin: 34px 0px 0px; width: 100%;"><div class="textfield-v2 field-username mb-36 full-width focused css-1e4uso5"><label class="textfield-v2--label css-1kgnb4v" for="username_welcome_page">Your Emai
+  CURRENT:             [NOT FOUND -- element may be removed or completely restructured]
+  SELECTOR: "[data-testid="login-home"]"  (label: login-home)
+  PREVIOUS (working):  <div class="login-popup" data-testid="login-home"><div class="login-popup-container flex"><div class="login-popup-container-left flex flex-col jc-bw"><img alt="bg-image" class="login-popup-container-left--bg-image" src="https://learner-uat.timespro.com/images/login-bg-v2.png"/><img alt="bg-image" cl
+  CURRENT:             [NOT FOUND -- element may be removed or completely restructured]
+  SELECTOR: "h1"  (label: page-heading)
+  PREVIOUS (working):  <h1>Get the future you dream.</h1>
+  CURRENT:             [NOT FOUND -- element may be removed or completely restructured]
+  SELECTOR: "[data-testid="form"]"  (label: form[data-testid=form])
+  PREVIOUS (working):  <form class="start-login-container-form-box flex flex-col" data-testid="form" id="start-login" style="margin: 34px 0px 0px; width: 100%;"><div class="textfield-v2 field-username mb-36 full-width focused css-1e4uso5"><label class="textfield-v2--label css-1kgnb4v" for="username_welcome_page">Your Emai
+  CURRENT:             [NOT FOUND -- element may be removed or completely restructured]
+
+PREVIOUS HTML -- working version (ML-cleaned) --  on page: https://console-uat.timespro.com
+```html
+<form class="start-login-container-form-box flex flex-col" data-testid="form" id="start-login" style="margin: 34px 0px 0px; width: 100%;"><div class="textfield-v2 field-username mb-36 full-width focused"><label class="textfield-v2--label" for="username_welcome_page">Your Email id or Phone no *</label><div class="textfield-v2--input-main flex al-center focused"><input class="textfield-v2--input undefined" id="username_welcome_page" name="username_welcome_page" value=""/></div></div><button class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary Mui-disabled MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary flex btn-continue form_action_submit" disabled="" tabindex="-1" type="submit"><span class="cta-content flexbox-center">Continue<span class="arrow-icon flexbox-center"><svg fill="none" height="20" viewbox="0 0 25 25" width="20"><path d="M13.5 19.5L20.5 12.5L13.5 5.5M20.5 12.5H4.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></button></form>
+<div aria-hidden="true" id="root"><div class="App" data-testid="App"><div></div><div class="header-container"><div class="header-container-content"><div class="logo"><img alt="Times Pro" class="logo-image" src="https://learner-uat.timespro.com/images/logo.svg"/></div></div></div><div class="flex jc-center al-center MuiBox-root"><div class="pageLoader"><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><
+<div class="App" data-testid="App"><div></div><div class="header-container"><div class="header-container-content"><div class="logo"><img alt="Times Pro" class="logo-image" src="https://learner-uat.timespro.com/images/logo.svg"/></div></div></div><div class="flex jc-center al-center MuiBox-root"><div class="pageLoader"><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></spa
+<div data-mounted="true" id="ulj-login" style="display: none;"><span><div class="ulj-login"><div class="ulj-login-container"><div class="ulj-login-container-button"><div class="ulj-login-desktop flex flex-col" style="gap: 5px;"><button class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary flex" tabindex="0" type="button"><span class="cta-content flexbox-center"><span>Login/Register</
+<div aria-hidden="true" id="toaster-portal"><div data-rht-toaster="" style="position: fixed; z-index: 9999; inset: 16px; pointer-events: none; height: 92dvh;"></div></div>
+<div aria-describedby="modal-modal-description" aria-labelledby="modal-modal-title" class="flex al-center jc-center MuiModal-root" id="login-register-closeicon" role="presentation"><div aria-hidden="true" class="MuiBackdrop-root MuiModal-backdrop" style="opacity: 1; background-color: rgba(0, 0, 0, 0.52); transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1);"></div><div data-testid="sentinelStart" tabindex="0"></div><div class="modal-box MuiBox-root css-0"><div class="login-popup" data-testid="login-home"><div class="login-popup-container flex"><div class="login-popup-container-left flex flex
+<div data-testid="sentinelStart" tabindex="0"></div>
+<div class="login-popup" data-testid="login-home"><div class="login-popup-container flex"><div class="login-popup-container-left flex flex-col jc-bw"><img alt="bg-image" class="login-popup-container-left--bg-image" src="https://learner-uat.timespro.com/images/login-bg-v2.png"/><img alt="bg-image" class="login-popup-container-left--bg-image--mobile" src="https://learner-uat.timespro.com/images/login-bg-mweb-v2.png"/><div class="login-popup-container-left-desktop flex flex-col jc-bw"><div class="login-popup-container-left--title bold"><h1>Get the future you dream.</h1></div></div><div class="sta
+<input class="textfield-v2--input undefined" id="username_welcome_page" name="username_welcome_page" value=""/>
+<div data-testid="sentinelEnd" tabindex="0"></div>
+<h1>Get the future you dream.</h1>
+<button class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary flex" tabindex="0" type="button"><span class="cta-content flexbox-center"><span>Login/Register</span></span><span class="Mui
+<button class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary flex btn-v-small" tabindex="0" type="button"><span class="cta-content flexbox-center"><span>Login</span></span><span class="
+<button class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary Mui-disabled MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary flex btn-continue form_action_submit" disabled="" tabindex="-1" type="submit"><span class="cta-content flexbox-
+<a class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover" href="https://new-frontend-uat.timespro.com//terms-of-use" target="_blank">T&amp;C </a>
+<a class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover" href="https://new-frontend-uat.timespro.com//privacy-policy" target="_blank">Privacy Policy </a>
+```
+
+CURRENT HTML -- broken version (ML-cleaned)
+```html
+<div aria-hidden="true" id="root"><div class="App" data-testid="App"><div></div><div class="header-container"><div class="header-container-content"><div class="logo"><img alt="Times Pro" class="logo-image" src="https://learner-uat.timespro.com/images/logo.svg"/></div></div></div><div class="flex jc-center al-center MuiBox-root"><div class="pageLoader"><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><
+<div class="App" data-testid="App"><div></div><div class="header-container"><div class="header-container-content"><div class="logo"><img alt="Times Pro" class="logo-image" src="https://learner-uat.timespro.com/images/logo.svg"/></div></div></div><div class="flex jc-center al-center MuiBox-root"><div class="pageLoader"><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div><div><span></spa
+<div data-mounted="true" id="ulj-login" style="display: none;"><span><div class="ulj-login"><div class="ulj-login-container"><div class="profilemenu"><div class="profilemenu-box flex al-center jc-center MuiBox-root css-0"><button aria-haspopup="true" aria-label="Profile" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall" tabindex="0" type="button"><div class="MuiAvatar-root MuiAvatar-circular MuiAvatar-colorDefault"> PT </div><svg aria-hidden="true" class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" data-testid="KeyboardArrowDownIcon" focusable="false" style="color: rgb(0, 12
+<button aria-haspopup="true" aria-label="Profile" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall" tabindex="0" type="button"><div class="MuiAvatar-root MuiAvatar-circular MuiAvatar-colorDefault"> PT </div><svg aria-hidden="true" class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" data-testid="KeyboardArrowDownIcon" focusable="false" style="color: rgb(0, 123, 255);" viewbox="0 0 24 24"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path></svg><span class="MuiTouchRipple-root"></span></button>
+<svg aria-hidden="true" class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" data-testid="KeyboardArrowDownIcon" focusable="false" style="color: rgb(0, 123, 255);" viewbox="0 0 24 24"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"></path></svg>
+<button aria-label="Profile" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall" tabindex="0" type="button"><div class="MuiAvatar-root MuiAvatar-circular MuiAvatar-colorDefault"> PT </div><span class="MuiTouchRipple-root"></span></button>
+<div aria-hidden="true" id="toaster-portal"><div data-rht-toaster="" style="position: fixed; z-index: 9999; inset: 16px; pointer-events: none; height: 92dvh;"></div></div>
+<div aria-describedby="modal-modal-description" aria-labelledby="modal-modal-title" class="flex al-center jc-center MuiModal-root" id="close_Button_Change_Role" role="presentation"><div aria-hidden="true" class="MuiBackdrop-root MuiModal-backdrop" style="opacity: 1; background-color: rgba(0, 0, 0, 0.52); transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1);"></div><div data-testid="sentinelStart" tabindex="0"></div><div class="modal-box MuiBox-root css-0"><div class="MuiBox-root"><h5 class="MuiTypography-root MuiTypography-h5">Central RBAC</h5><div class="MuiBox-root"><div class="MuiBox-root
+<div data-testid="sentinelStart" tabindex="0"></div>
+<svg aria-hidden="true" class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" data-testid="RadioButtonUncheckedIcon" focusable="false" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"></path></svg>
+<svg aria-hidden="true" class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" data-testid="RadioButtonCheckedIcon" focusable="false" viewbox="0 0 24 24"><path d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"></path></svg>
+<svg aria-hidden="true" class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" data-testid="RadioButtonUncheckedIcon" focusable="false" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"></path></svg>
+<svg aria-hidden="true" class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" data-testid="RadioButtonCheckedIcon" focusable="false" viewbox="0 0 24 24"><path d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"></path></svg>
+<svg aria-hidden="true" class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" data-testid="RadioButtonUncheckedIcon" focusable="false" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"></path></svg>
+<svg aria-hidden="true" class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" data-testid="RadioButtonCheckedIcon" focusable="false" viewbox="0 0 24 24"><path d="M8.465 8.465C9.37 7.56 10.62 7 12 7C14.76 7 17 9.24 17 12C17 13.38 16.44 14.63 15.535 15.535C14.63 16.44 13.38 17 12 17C9.24 17 7 14.76 7 12C7 10.62 7.56 9.37 8.465 8.465Z"></path></svg>
+<div data-testid="sentinelEnd" tabindex="0"></div>
+<div aria-hidden="true" class="MuiPopover-root MuiModal-root MuiModal-hidden" id="account-menu" role="presentation"><div aria-hidden="true" class="MuiBackdrop-root MuiBackdrop-invisible MuiModal-backdrop" style="opacity: 0; visibility: hidden;"></div><div data-testid="sentinelStart" tabindex="-1"></div><div class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation0 MuiPopover-paper" style="opacity: 0; transform: scale(0.75, 0.5625); visibility: hidden;" tabindex="-1"><div class="flex al-center MuiBox-root" tabindex="-1"><div class="MuiBox-root"><div class="MuiAvatar-root MuiA
+<div data-testid="sentinelStart" tabindex="-1"></div>
+<div data-testid="sentinelEnd" tabindex="-1"></div>
+<input class="PrivateSwitchBase-input" name="role" type="radio" value="Super Admin"/>
+<input class="PrivateSwitchBase-input" name="role" type="radio" value="Admin"/>
+<input class="PrivateSwitchBase-input" name="role" type="radio" value="Communication Module - Admin Manager"/>
+```
+
+YOUR TASK
+For EACH broken selector above, provide:
+1. The exact HTML code that was working in PREVIOUS HTML (previous_working_code)
+2. What the element looks like NOW in CURRENT HTML, or "REMOVED" if gone (current_broken_code)
+3. The best replacement selector for CURRENT HTML (suggested_selector)
+4. The recommended target HTML element -- what the test should now target (suggested_code)
+5. Root cause (id renamed / attribute removed / element restructured / element removed)
+6. Confidence 0.0-1.0
+
+Selector priority: data-testid > data-cy > aria-label > stable-id > name-attr > tag+class
+
+Respond ONLY with valid JSON:
+{
+  "summary": "2-3 sentence explanation of what changed structurally and why selectors broke",
+  "broken_selectors": [
+    {
+      "original_selector": "<exact broken selector string>",
+      "previous_working_code": "<full HTML of the working element from PREVIOUS HTML>",
+      "current_broken_code": "<full HTML of the element in CURRENT HTML, or REMOVED>",
+      "suggested_selector": "<best CSS selector for current HTML, or null if removed>",
+      "suggested_code": "<the element in current HTML that the test should now target>",
+      "root_cause": "<id renamed | class changed | element moved | element removed | restructured>",
+      "fix_explanation": "<one sentence -- what to change in the test>",
+      "confidence": 0.95
+    }
+  ]
+}

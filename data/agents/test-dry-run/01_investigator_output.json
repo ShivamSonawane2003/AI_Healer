@@ -1,0 +1,43 @@
+{
+  "selector_contexts": [
+    {
+      "original_selector": "input[type=\"email\"]",
+      "name": "email-input",
+      "prev_element": "<input id=\"username_welcome_page\" name=\"username_welcome_page\" type=\"email\" value=\"\"/>",
+      "prev_parent_chain": "<form id=\"start-login\" data-testid=\"form\">",
+      "prev_form_context": "<form data-testid=\"form\" id=\"start-login\">\n<input id=\"username_welcome_page\" name=\"username_welcome_page\" type=\"email\" value=\"\"/>\n<button class=\"btn-continue\" type=\"submit\">Continue</button>\n</form>",
+      "prev_siblings": "<<THIS: <input id=\"username_welcome_page\" name=\"username_welcome_page\" type=\"email\" value=\"\"/>>>\n<button class=\"btn-continue\" type=\"submit\">Continue</button>",
+      "curr_candidates": [],
+      "engine_hint_selector": null,
+      "engine_hint_html": "",
+      "dom_observations": "Found in previous HTML: <input>  id='username_welcome_page'  name='username_welcome_page'  type='email'\nConfirmed: 'input[type=\"email\"]' NOT found in current HTML.\nNo candidates in current HTML — element likely removed entirely."
+    },
+    {
+      "original_selector": "button[type=\"submit\"]",
+      "name": "submit-btn",
+      "prev_element": "<button class=\"btn-continue\" type=\"submit\">Continue</button>",
+      "prev_parent_chain": "<form id=\"start-login\" data-testid=\"form\">",
+      "prev_form_context": "<form data-testid=\"form\" id=\"start-login\">\n<input id=\"username_welcome_page\" name=\"username_welcome_page\" type=\"email\" value=\"\"/>\n<button class=\"btn-continue\" type=\"submit\">Continue</button>\n</form>",
+      "prev_siblings": "<input id=\"username_welcome_page\" name=\"username_welcome_page\" type=\"email\" value=\"\"/>\n<<THIS: <button class=\"btn-continue\" type=\"submit\">Continue</button>>>",
+      "curr_candidates": [],
+      "engine_hint_selector": null,
+      "engine_hint_html": "",
+      "dom_observations": "Found in previous HTML: <button>  type='submit'  text='Continue'\nConfirmed: 'button[type=\"submit\"]' NOT found in current HTML.\nNo candidates in current HTML — element likely removed entirely."
+    },
+    {
+      "original_selector": "h1",
+      "name": "page-heading",
+      "prev_element": "<h1>Get the future you dream.</h1>",
+      "prev_parent_chain": "",
+      "prev_form_context": null,
+      "prev_siblings": "<form data-testid=\"form\" id=\"start-login\">\n<input id=\"username_welcome_page\" name=\"username_welcome_page\" type=\"email\" value=\"\"/>\n<button class=\"btn-c\n<<THIS: <h1>Get the future you dream.</h1>>>",
+      "curr_candidates": [],
+      "engine_hint_selector": "h5",
+      "engine_hint_html": "<h5>Central RBAC</h5>",
+      "dom_observations": "Found in previous HTML: <h1>  text='Get the future you dream.'\nConfirmed: 'h1' NOT found in current HTML.\nNo candidates in current HTML — element likely removed entirely.\nRule-engine hint (cross-check): 'h5'"
+    }
+  ],
+  "page_diff_observations": "Tag count changes: <form>: 1→0, <h1>: 1→0",
+  "artifacts_dir": "data\\agents\\test-dry-run",
+  "elapsed_s": 0.78
+}

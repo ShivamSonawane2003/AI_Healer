@@ -1,0 +1,10 @@
+{
+  "selector_count": 1,
+  "retry_context": {
+    "selector": "#old-btn",
+    "validation_error": "selector contains auto-generated hash class tokens",
+    "last_attempt": ".css-abc123"
+  },
+  "url": null,
+  "framework": null
+}

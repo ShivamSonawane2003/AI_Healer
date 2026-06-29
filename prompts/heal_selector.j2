@@ -1,0 +1,39 @@
+You are an expert QA engineer specializing in browser automation and CSS/XPath selectors.
+
+## Task
+A UI selector that previously worked has broken after a UI change. Your job is to propose the best replacement selector.
+
+## Broken Selector
+```
+{{ old_selector }}
+```
+
+## Old DOM Context (where selector used to work)
+```html
+{{ old_html_context | truncate(2000) }}
+```
+
+## New DOM Context (current DOM structure)
+```html
+{{ new_html_context | truncate(2000) }}
+```
+
+## Requirements
+1. The new selector MUST match **exactly one** element in the new DOM.
+2. Prefer selectors in this priority order:
+   - `[data-testid="..."]` or `[data-test-id="..."]`
+   - Stable IDs (non-auto-generated)
+   - Semantic ARIA attributes (`[aria-label="..."]`, `[role="..."]`)
+   - Short, meaningful class names
+   - Structural XPath as last resort
+3. Avoid selectors that include auto-generated IDs (e.g., `id_12345`, hex strings).
+4. Avoid long descendant chains (`div > div > div > span`).
+
+## Output Format
+Respond with a valid JSON object **only**, no markdown fences, no explanation:
+
+{
+  "new_selector": "<the replacement selector>",
+  "confidence": <float 0.0-1.0>,
+  "reasoning": "<brief one-sentence rationale>"
+}

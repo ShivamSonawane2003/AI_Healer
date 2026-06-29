@@ -1,0 +1,12 @@
+[
+  {
+    "id": "f53a86be879048e7b4bb6abe887fc429",
+    "job_type": "ingest_url",
+    "status": "success",
+    "target_id": "https://example.com/",
+    "result_json": "{\"status\": \"success\", \"url\": \"https://example.com/\", \"snapshot_id\": \"a6452b03-4d01-48bb-aa44-ac67e457320e\", \"chunk_count\": 1}",
+    "error_message": null,
+    "created_at": "2026-05-30 06:59:19.959552",
+    "updated_at": "2026-05-30 06:59:26.935945"
+  }
+]

@@ -1,0 +1,971 @@
+2026-05-30T12:29:19 [INFO    ] ai_healer.worker.ingestion: [ingestion] START ingest_url job=f53a86be url=https://example.com/
+2026-05-30T12:29:19 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job f53a86be updated: {'status': 'running'}
+2026-05-30T12:29:22 [INFO    ] ai_healer.worker.ingestion: [ingestion] Crawled https://example.com/ → 528 chars title='Example Domain'
+2026-05-30T12:29:26 [INFO    ] ai_healer.worker.ingestion: [ingestion] Normalized: 528 → 220 chars
+2026-05-30T12:29:26 [INFO    ] ai_healer.worker.ingestion: [ingestion] Chunked into 1 chunks
+2026-05-30T12:29:26 [INFO    ] ai_healer.worker.ingestion: [ingestion] Saved snapshot a6452b03-4d01-48bb-aa44-ac67e457320e for https://example.com/ (220 chars)
+2026-05-30T12:29:26 [INFO    ] ai_healer.worker.ingestion: [ingestion] Auto-triggering analysis for snapshot a6452b03-4d01-48bb-aa44-ac67e457320e
+2026-05-30T12:29:26 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=a6452b03-4d01-48bb-aa44-ac67e457320e
+2026-05-30T12:29:26 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=a6452b03-4d01-48bb-aa44-ac67e457320e analyzed=0 broken=0 healthy=0
+2026-05-30T12:29:26 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job f53a86be updated: {'status': 'success', 'result_json': {'status': 'success', 'url': 'https://example.com/', 'snapshot_id': 'a6452b03-4d01-48bb-aa44-ac67e457320e', 'chunk_count': 1}, 'error_message': None}
+2026-05-30T12:29:26 [INFO    ] ai_healer.worker.ingestion: [ingestion] DONE ingest_url job=f53a86be snapshot=a6452b03-4d01-48bb-aa44-ac67e457320e chunks=1
+2026-06-11T08:24:10 [INFO    ] ai_healer.worker.ingestion: [ingestion] START ingest_url job=60eec5a2 url=https://console-uat.timespro.com/login
+2026-06-11T08:24:10 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 60eec5a2 updated: {'status': 'running'}
+2026-06-11T08:24:13 [ERROR   ] ai_healer.worker.ingestion: [ingestion] FAILED ingest_url job=60eec5a2 url=https://console-uat.timespro.com/login: BrowserType.launch: Executable doesn't exist at /root/.cache/ms-playwright/chromium_headless_shell-1223/chrome-headless-shell-linux64/chrome-headless-shell
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+Traceback (most recent call last):
+  File "/app/src/services/ingestion_service.py", line 119, in run_ingest_url
+    data = await crawler.crawl(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/core/ingestion/crawler.py", line 51, in crawl
+    browser = await p.chromium.launch(headless=self.headless)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/playwright/async_api/_generated.py", line 16307, in launch
+    await self._impl_obj.launch(
+  File "/usr/local/lib/python3.11/site-packages/playwright/_impl/_browser_type.py", line 98, in launch
+    await self._channel.send(
+  File "/usr/local/lib/python3.11/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at /root/.cache/ms-playwright/chromium_headless_shell-1223/chrome-headless-shell-linux64/chrome-headless-shell
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+2026-06-11T08:24:14 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 60eec5a2 updated: {'status': 'failed', 'error_message': "BrowserType.launch: Executable doesn't exist at /root/.cache/ms-playwright/chromium_headless_shell-1223/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     playwright install                                     ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"}
+2026-06-11T10:53:27 [INFO    ] ai_healer.worker.ingestion: [ingestion] START ingest_url job=0c2b5472 url=https://console-uat.timespro.com/login
+2026-06-11T10:53:28 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 0c2b5472 updated: {'status': 'running'}
+2026-06-11T10:54:29 [ERROR   ] ai_healer.worker.ingestion: [ingestion] FAILED ingest_url job=0c2b5472 url=https://console-uat.timespro.com/login: Could not find visible password field for authenticated crawl
+Traceback (most recent call last):
+  File "/app/src/services/ingestion_service.py", line 119, in run_ingest_url
+    data = await crawler.crawl(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/core/ingestion/crawler.py", line 67, in crawl
+    await self._login(
+  File "/app/src/core/ingestion/crawler.py", line 138, in _login
+    await self._fill_first(
+  File "/app/src/core/ingestion/crawler.py", line 173, in _fill_first
+    raise RuntimeError(f"Could not find visible {label} field for authenticated crawl")
+RuntimeError: Could not find visible password field for authenticated crawl
+2026-06-11T10:54:30 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 0c2b5472 updated: {'status': 'failed', 'error_message': 'Could not find visible password field for authenticated crawl'}
+2026-06-12T05:21:48 [INFO    ] ai_healer.worker.ingestion: [ingestion] START ingest_url job=d7ea341a url=https://console-uat.timespro.com/
+2026-06-12T05:21:48 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'status': 'running'}
+2026-06-12T05:21:55 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'navigate', 'message': 'Navigating to https://console-uat.timespro.com/', 'percent': 5}}}
+2026-06-12T05:22:06 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'page_loaded', 'message': 'Initial page loaded', 'percent': 15}}}
+2026-06-12T05:22:06 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'login_email', 'message': 'Filling username / email field', 'percent': 18}}}
+2026-06-12T05:22:37 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'login_continue_email', 'message': 'Clicking Continue after email entry', 'percent': 25}}}
+2026-06-12T05:22:38 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'login_wait_password', 'message': 'Waiting for password field to appear', 'percent': 32}}}
+2026-06-12T05:22:39 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'login_password', 'message': 'Filling password field', 'percent': 38}}}
+2026-06-12T05:22:43 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'login_submit_password', 'message': 'Clicking Continue after password entry', 'percent': 45}}}
+2026-06-12T05:22:44 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'login_role', 'message': 'Selecting role: Super Admin', 'percent': 55}}}
+2026-06-12T05:22:57 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'login_system', 'message': 'Selecting system: LearnPro', 'percent': 65}}}
+2026-06-12T05:23:02 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'login_finalizing', 'message': 'Waiting for authenticated page to load', 'percent': 75}}}
+2026-06-12T05:23:04 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'login_done', 'message': 'Login completed successfully', 'percent': 82}}}
+2026-06-12T05:23:05 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'capture', 'message': 'Capturing page DOM', 'percent': 92}}}
+2026-06-12T05:23:07 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'screenshot', 'message': 'Taking screenshot', 'percent': 95}}}
+2026-06-12T05:23:09 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'done', 'message': 'DOM captured successfully', 'percent': 100}}}
+2026-06-12T05:23:09 [INFO    ] ai_healer.worker.ingestion: [ingestion] Crawled https://console-uat.timespro.com/ → 383,467 chars title='Admin Dashboard'
+2026-06-12T05:23:09 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'normalize', 'message': 'Normalizing HTML…', 'percent': 102}}}
+2026-06-12T05:23:13 [INFO    ] ai_healer.worker.ingestion: [ingestion] Normalized: 383,467 → 86 chars
+2026-06-12T05:23:13 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'chunk', 'message': 'Chunking DOM into semantic segments…', 'percent': 110}}}
+2026-06-12T05:23:14 [INFO    ] ai_healer.worker.ingestion: [ingestion] Chunked into 1 chunks
+2026-06-12T05:23:15 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'save_snapshot', 'message': 'Saving snapshot (1 chunks)…', 'percent': 118}}}
+2026-06-12T05:23:15 [INFO    ] ai_healer.worker.ingestion: [ingestion] Saved snapshot 3fb1d033-52f8-40d5-b1c8-fbf1e87ece07 for https://console-uat.timespro.com/ (86 chars)
+2026-06-12T05:23:16 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'result_json': {'progress': {'step': 'analysis', 'message': 'Running selector analysis…', 'percent': 125}}}
+2026-06-12T05:23:16 [INFO    ] ai_healer.worker.ingestion: [ingestion] Auto-triggering analysis for snapshot 3fb1d033-52f8-40d5-b1c8-fbf1e87ece07
+2026-06-12T05:23:16 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=3fb1d033-52f8-40d5-b1c8-fbf1e87ece07
+2026-06-12T05:23:16 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=3fb1d033-52f8-40d5-b1c8-fbf1e87ece07 analyzed=0 broken=0 healthy=0
+2026-06-12T05:23:16 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d7ea341a updated: {'status': 'success', 'result_json': {'status': 'success', 'url': 'https://console-uat.timespro.com/', 'snapshot_id': '3fb1d033-52f8-40d5-b1c8-fbf1e87ece07', 'chunk_count': 1}, 'error_message': None}
+2026-06-12T05:23:16 [INFO    ] ai_healer.worker.ingestion: [ingestion] DONE ingest_url job=d7ea341a snapshot=3fb1d033-52f8-40d5-b1c8-fbf1e87ece07 chunks=1
+2026-06-12T05:39:16 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job f53a5d17 updated: {'status': 'running'}
+2026-06-12T05:39:16 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=3fb1d033-52f8-40d5-b1c8-fbf1e87ece07
+2026-06-12T05:39:17 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=3fb1d033-52f8-40d5-b1c8-fbf1e87ece07 analyzed=0 broken=0 healthy=0
+2026-06-12T05:39:18 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job f53a5d17 updated: {'status': 'success', 'result_json': {'status': 'success', 'snapshot_id': '3fb1d033-52f8-40d5-b1c8-fbf1e87ece07', 'selectors_analyzed': 0, 'broken_count': 0, 'healthy_count': 0, 'broken_selector_ids': []}, 'error_message': None}
+2026-06-12T05:39:32 [INFO    ] ai_healer.worker.ingestion: [ingestion] START ingest_url job=2c0e3335 url=https://console-uat.timespro.com/
+2026-06-12T05:39:32 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'status': 'running'}
+2026-06-12T05:39:35 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'navigate', 'message': 'Navigating to https://console-uat.timespro.com/', 'percent': 5}}}
+2026-06-12T05:39:41 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'page_loaded', 'message': 'Initial page loaded', 'percent': 15}}}
+2026-06-12T05:39:42 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'login_email', 'message': 'Filling username / email field', 'percent': 18}}}
+2026-06-12T05:40:12 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'login_continue_email', 'message': 'Clicking Continue after email entry', 'percent': 25}}}
+2026-06-12T05:40:13 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'login_wait_password', 'message': 'Waiting for password field to appear', 'percent': 32}}}
+2026-06-12T05:40:15 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'login_password', 'message': 'Filling password field', 'percent': 38}}}
+2026-06-12T05:40:18 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'login_submit_password', 'message': 'Clicking Continue after password entry', 'percent': 45}}}
+2026-06-12T05:40:20 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'login_role', 'message': 'Selecting role: Super Admin', 'percent': 55}}}
+2026-06-12T05:40:29 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'login_system', 'message': 'Selecting system: LearnPro', 'percent': 65}}}
+2026-06-12T05:40:33 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'login_finalizing', 'message': 'Waiting for authenticated page to load', 'percent': 75}}}
+2026-06-12T05:40:36 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'login_done', 'message': 'Login completed successfully', 'percent': 82}}}
+2026-06-12T05:40:36 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'capture', 'message': 'Capturing page DOM', 'percent': 92}}}
+2026-06-12T05:40:39 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'screenshot', 'message': 'Taking screenshot', 'percent': 95}}}
+2026-06-12T05:40:41 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'done', 'message': 'DOM captured successfully', 'percent': 100}}}
+2026-06-12T05:40:41 [INFO    ] ai_healer.worker.ingestion: [ingestion] Crawled https://console-uat.timespro.com/ → 383,467 chars title='Admin Dashboard'
+2026-06-12T05:40:41 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'normalize', 'message': 'Normalizing HTML…', 'percent': 102}}}
+2026-06-12T05:40:42 [INFO    ] ai_healer.worker.ingestion: [ingestion] Normalized: 383,467 → 86 chars
+2026-06-12T05:40:42 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'chunk', 'message': 'Chunking DOM into semantic segments…', 'percent': 110}}}
+2026-06-12T05:40:43 [INFO    ] ai_healer.worker.ingestion: [ingestion] Chunked into 1 chunks
+2026-06-12T05:40:43 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'save_snapshot', 'message': 'Saving snapshot (1 chunks)…', 'percent': 118}}}
+2026-06-12T05:40:43 [INFO    ] ai_healer.worker.ingestion: [ingestion] Snapshot already exists for https://console-uat.timespro.com/ (hash e8754224becf…) — reusing 3fb1d033-52f8-40d5-b1c8-fbf1e87ece07
+2026-06-12T05:40:43 [INFO    ] ai_healer.worker.ingestion: [ingestion] Saved 1 chunks for snapshot 3fb1d033-52f8-40d5-b1c8-fbf1e87ece07
+2026-06-12T05:40:44 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'result_json': {'progress': {'step': 'analysis', 'message': 'Running selector analysis…', 'percent': 125}}}
+2026-06-12T05:40:44 [INFO    ] ai_healer.worker.ingestion: [ingestion] Auto-triggering analysis for snapshot 3fb1d033-52f8-40d5-b1c8-fbf1e87ece07
+2026-06-12T05:40:44 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=3fb1d033-52f8-40d5-b1c8-fbf1e87ece07
+2026-06-12T05:40:44 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=3fb1d033-52f8-40d5-b1c8-fbf1e87ece07 analyzed=0 broken=0 healthy=0
+2026-06-12T05:40:44 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2c0e3335 updated: {'status': 'success', 'result_json': {'status': 'success', 'url': 'https://console-uat.timespro.com/', 'snapshot_id': '3fb1d033-52f8-40d5-b1c8-fbf1e87ece07', 'chunk_count': 1}, 'error_message': None}
+2026-06-12T05:40:44 [INFO    ] ai_healer.worker.ingestion: [ingestion] DONE ingest_url job=2c0e3335 snapshot=3fb1d033-52f8-40d5-b1c8-fbf1e87ece07 chunks=1
+2026-06-12T05:43:41 [INFO    ] ai_healer.worker.ingestion: [ingestion] START ingest_url job=a53418fe url=https://console-uat.timespro.com/
+2026-06-12T05:43:41 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'status': 'running'}
+2026-06-12T05:43:43 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'navigate', 'message': 'Navigating to https://console-uat.timespro.com/', 'percent': 5}}}
+2026-06-12T05:43:48 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'page_loaded', 'message': 'Initial page loaded', 'percent': 15}}}
+2026-06-12T05:43:49 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'login_email', 'message': 'Filling username / email field', 'percent': 18}}}
+2026-06-12T05:44:19 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'login_continue_email', 'message': 'Clicking Continue after email entry', 'percent': 25}}}
+2026-06-12T05:44:20 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'login_wait_password', 'message': 'Waiting for password field to appear', 'percent': 32}}}
+2026-06-12T05:44:22 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'login_password', 'message': 'Filling password field', 'percent': 38}}}
+2026-06-12T05:44:23 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'login_submit_password', 'message': 'Clicking Continue after password entry', 'percent': 45}}}
+2026-06-12T05:44:24 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'login_role', 'message': 'Selecting role: Super Admin', 'percent': 55}}}
+2026-06-12T05:44:34 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'login_system', 'message': 'Selecting system: LearnPro', 'percent': 65}}}
+2026-06-12T05:44:37 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'login_finalizing', 'message': 'Waiting for authenticated page to load', 'percent': 75}}}
+2026-06-12T05:44:41 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'login_done', 'message': 'Login completed successfully', 'percent': 82}}}
+2026-06-12T05:44:41 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'capture', 'message': 'Capturing page DOM', 'percent': 92}}}
+2026-06-12T05:44:44 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'screenshot', 'message': 'Taking screenshot', 'percent': 95}}}
+2026-06-12T05:44:45 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'done', 'message': 'DOM captured successfully', 'percent': 100}}}
+2026-06-12T05:44:45 [INFO    ] ai_healer.worker.ingestion: [ingestion] Crawled https://console-uat.timespro.com/ → 394,118 chars title='Admin Dashboard'
+2026-06-12T05:44:45 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'normalize', 'message': 'Normalizing HTML…', 'percent': 102}}}
+2026-06-12T05:44:45 [INFO    ] ai_healer.worker.ingestion: [ingestion] Normalized: 394,118 → 935 chars
+2026-06-12T05:44:46 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'chunk', 'message': 'Chunking DOM into semantic segments…', 'percent': 110}}}
+2026-06-12T05:44:46 [INFO    ] ai_healer.worker.ingestion: [ingestion] Chunked into 15 chunks
+2026-06-12T05:44:46 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'save_snapshot', 'message': 'Saving snapshot (15 chunks)…', 'percent': 118}}}
+2026-06-12T05:44:47 [INFO    ] ai_healer.worker.ingestion: [ingestion] Saved snapshot f6a53447-6af0-4ce1-b26c-cd5ad712465d for https://console-uat.timespro.com/ (935 chars)
+2026-06-12T05:44:47 [INFO    ] ai_healer.worker.ingestion: [ingestion] Saved 15 chunks for snapshot f6a53447-6af0-4ce1-b26c-cd5ad712465d
+2026-06-12T05:44:48 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'result_json': {'progress': {'step': 'analysis', 'message': 'Running selector analysis…', 'percent': 125}}}
+2026-06-12T05:44:48 [INFO    ] ai_healer.worker.ingestion: [ingestion] Auto-triggering analysis for snapshot f6a53447-6af0-4ce1-b26c-cd5ad712465d
+2026-06-12T05:44:48 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=f6a53447-6af0-4ce1-b26c-cd5ad712465d
+2026-06-12T05:44:48 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=f6a53447-6af0-4ce1-b26c-cd5ad712465d analyzed=0 broken=0 healthy=0
+2026-06-12T05:44:48 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job a53418fe updated: {'status': 'success', 'result_json': {'status': 'success', 'url': 'https://console-uat.timespro.com/', 'snapshot_id': 'f6a53447-6af0-4ce1-b26c-cd5ad712465d', 'chunk_count': 15}, 'error_message': None}
+2026-06-12T05:44:48 [INFO    ] ai_healer.worker.ingestion: [ingestion] DONE ingest_url job=a53418fe snapshot=f6a53447-6af0-4ce1-b26c-cd5ad712465d chunks=15
+2026-06-12T05:45:10 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 7a3bc3a8 updated: {'status': 'running'}
+2026-06-12T05:45:10 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=f6a53447-6af0-4ce1-b26c-cd5ad712465d
+2026-06-12T05:45:11 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=f6a53447-6af0-4ce1-b26c-cd5ad712465d analyzed=0 broken=0 healthy=0
+2026-06-12T05:45:12 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 7a3bc3a8 updated: {'status': 'success', 'result_json': {'status': 'success', 'snapshot_id': 'f6a53447-6af0-4ce1-b26c-cd5ad712465d', 'selectors_analyzed': 0, 'broken_count': 0, 'healthy_count': 0, 'broken_selector_ids': []}, 'error_message': None}
+2026-06-12T05:47:05 [INFO    ] ai_healer.worker.ingestion: [ingestion] START ingest_url job=99c87138 url=https://console-uat.timespro.com/
+2026-06-12T05:47:05 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'status': 'running'}
+2026-06-12T05:47:08 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'navigate', 'message': 'Navigating to https://console-uat.timespro.com/', 'percent': 5}}}
+2026-06-12T05:47:12 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'page_loaded', 'message': 'Initial page loaded', 'percent': 15}}}
+2026-06-12T05:47:12 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'login_email', 'message': 'Filling username / email field', 'percent': 18}}}
+2026-06-12T05:47:43 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'login_continue_email', 'message': 'Clicking Continue after email entry', 'percent': 25}}}
+2026-06-12T05:47:44 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'login_wait_password', 'message': 'Waiting for password field to appear', 'percent': 32}}}
+2026-06-12T05:47:45 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'login_password', 'message': 'Filling password field', 'percent': 38}}}
+2026-06-12T05:47:48 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'login_submit_password', 'message': 'Clicking Continue after password entry', 'percent': 45}}}
+2026-06-12T05:47:50 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'login_role', 'message': 'Selecting role: Super Admin', 'percent': 55}}}
+2026-06-12T05:47:58 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'login_system', 'message': 'Selecting system: LearnPro', 'percent': 65}}}
+2026-06-12T05:48:03 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'login_finalizing', 'message': 'Waiting for authenticated page to load', 'percent': 75}}}
+2026-06-12T05:48:05 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'login_done', 'message': 'Login completed successfully', 'percent': 82}}}
+2026-06-12T05:48:06 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'capture', 'message': 'Capturing page DOM', 'percent': 92}}}
+2026-06-12T05:48:21 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'screenshot', 'message': 'Taking screenshot', 'percent': 95}}}
+2026-06-12T05:48:22 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'done', 'message': 'DOM captured successfully', 'percent': 100}}}
+2026-06-12T05:48:22 [INFO    ] ai_healer.worker.ingestion: [ingestion] Crawled https://console-uat.timespro.com/ → 394,118 chars title='Admin Dashboard'
+2026-06-12T05:48:22 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'normalize', 'message': 'Normalizing HTML…', 'percent': 102}}}
+2026-06-12T05:48:23 [INFO    ] ai_healer.worker.ingestion: [ingestion] Normalized: 394,118 → 935 chars
+2026-06-12T05:48:24 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'chunk', 'message': 'Chunking DOM into semantic segments…', 'percent': 110}}}
+2026-06-12T05:48:24 [INFO    ] ai_healer.worker.ingestion: [ingestion] Chunked into 15 chunks
+2026-06-12T05:48:24 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'save_snapshot', 'message': 'Saving snapshot (15 chunks)…', 'percent': 118}}}
+2026-06-12T05:48:24 [INFO    ] ai_healer.worker.ingestion: [ingestion] Snapshot already exists for https://console-uat.timespro.com/ (hash bdbecbb8064b…) — reusing f6a53447-6af0-4ce1-b26c-cd5ad712465d
+2026-06-12T05:48:25 [INFO    ] ai_healer.worker.ingestion: [ingestion] Saved 15 chunks for snapshot f6a53447-6af0-4ce1-b26c-cd5ad712465d
+2026-06-12T05:48:25 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'extract_selectors', 'message': 'Extracting UI selectors from DOM…', 'percent': 122}}}
+2026-06-12T05:48:26 [INFO    ] ai_healer.worker.ingestion: [ingestion] Saved 1 new selectors from https://learnpro-admin-uat.timespro.com/course-manager
+2026-06-12T05:48:26 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'result_json': {'progress': {'step': 'analysis', 'message': 'Running selector analysis…', 'percent': 125}}}
+2026-06-12T05:48:26 [INFO    ] ai_healer.worker.ingestion: [ingestion] Auto-triggering analysis for snapshot f6a53447-6af0-4ce1-b26c-cd5ad712465d
+2026-06-12T05:48:26 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=f6a53447-6af0-4ce1-b26c-cd5ad712465d
+2026-06-12T05:48:27 [DEBUG   ] ai_healer.worker.analysis: [analysis] OK selector: [data-testid="App"]
+2026-06-12T05:48:27 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=f6a53447-6af0-4ce1-b26c-cd5ad712465d analyzed=1 broken=0 healthy=1
+2026-06-12T05:48:27 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 99c87138 updated: {'status': 'success', 'result_json': {'status': 'success', 'url': 'https://console-uat.timespro.com/', 'snapshot_id': 'f6a53447-6af0-4ce1-b26c-cd5ad712465d', 'chunk_count': 15, 'selector_count': 1}, 'error_message': None}
+2026-06-12T05:48:27 [INFO    ] ai_healer.worker.ingestion: [ingestion] DONE ingest_url job=99c87138 snapshot=f6a53447-6af0-4ce1-b26c-cd5ad712465d chunks=15
+2026-06-12T08:42:35 [INFO    ] ai_healer.worker.ingestion: [ingestion] START ingest_url job=9fcaa500 url=https://httpbin.org/html
+2026-06-12T08:42:36 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 9fcaa500 updated: {'status': 'running'}
+2026-06-12T08:42:46 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 9fcaa500 updated: {'result_json': {'progress': {'step': 'navigate', 'message': 'Navigating to https://httpbin.org/html', 'percent': 5}}}
+2026-06-12T08:42:48 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 9fcaa500 updated: {'result_json': {'progress': {'step': 'page_loaded', 'message': 'Initial page loaded', 'percent': 15}}}
+2026-06-12T08:42:48 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 9fcaa500 updated: {'result_json': {'progress': {'step': 'capture', 'message': 'Capturing page DOM', 'percent': 92}}}
+2026-06-12T08:42:53 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 9fcaa500 updated: {'result_json': {'progress': {'step': 'done', 'message': 'DOM captured successfully', 'percent': 100}}}
+2026-06-12T08:42:54 [INFO    ] ai_healer.worker.ingestion: [ingestion] Crawled https://httpbin.org/html → 161 chars title='503 Service Temporarily Unavailable'
+2026-06-12T08:42:54 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 9fcaa500 updated: {'result_json': {'progress': {'step': 'normalize', 'message': 'Normalizing HTML…', 'percent': 102}}}
+2026-06-12T08:42:57 [INFO    ] ai_healer.worker.ingestion: [ingestion] Normalized: 161 → 76 chars
+2026-06-12T08:42:57 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 9fcaa500 updated: {'result_json': {'progress': {'step': 'chunk', 'message': 'Chunking DOM into semantic segments…', 'percent': 110}}}
+2026-06-12T08:42:57 [INFO    ] ai_healer.worker.ingestion: [ingestion] Chunked into 1 chunks
+2026-06-12T08:42:58 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 9fcaa500 updated: {'result_json': {'progress': {'step': 'save_snapshot', 'message': 'Saving snapshot (1 chunks)…', 'percent': 118}}}
+2026-06-12T08:42:58 [INFO    ] ai_healer.worker.ingestion: [ingestion] Saved snapshot d36cd3b2-ba92-44cd-9a9a-ef7e227fde73 for https://httpbin.org/html (76 chars)
+2026-06-12T08:42:58 [INFO    ] ai_healer.worker.ingestion: [ingestion] Saved 1 chunks for snapshot d36cd3b2-ba92-44cd-9a9a-ef7e227fde73
+2026-06-12T08:42:59 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 9fcaa500 updated: {'result_json': {'progress': {'step': 'extract_selectors', 'message': 'Extracting UI selectors from DOM…', 'percent': 122}}}
+2026-06-12T08:42:59 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 9fcaa500 updated: {'result_json': {'progress': {'step': 'analysis', 'message': 'Running selector analysis…', 'percent': 125}}}
+2026-06-12T08:42:59 [INFO    ] ai_healer.worker.ingestion: [ingestion] Auto-triggering analysis for snapshot d36cd3b2-ba92-44cd-9a9a-ef7e227fde73
+2026-06-12T08:42:59 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=d36cd3b2-ba92-44cd-9a9a-ef7e227fde73
+2026-06-12T08:43:00 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid="App"]
+2026-06-12T08:43:00 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=d36cd3b2-ba92-44cd-9a9a-ef7e227fde73 analyzed=1 broken=1 healthy=0
+2026-06-12T08:43:00 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 9fcaa500 updated: {'status': 'success', 'result_json': {'status': 'success', 'url': 'https://httpbin.org/html', 'snapshot_id': 'd36cd3b2-ba92-44cd-9a9a-ef7e227fde73', 'chunk_count': 1, 'selector_count': 0}, 'error_message': None}
+2026-06-12T08:43:00 [INFO    ] ai_healer.worker.ingestion: [ingestion] DONE ingest_url job=9fcaa500 snapshot=d36cd3b2-ba92-44cd-9a9a-ef7e227fde73 chunks=1
+2026-06-12T08:43:01 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 071bb160 updated: {'status': 'running'}
+2026-06-12T08:43:01 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=3fb1d033-52f8-40d5-b1c8-fbf1e87ece07
+2026-06-12T08:43:01 [DEBUG   ] ai_healer.worker.analysis: [analysis] OK selector: [data-testid="App"]
+2026-06-12T08:43:01 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=3fb1d033-52f8-40d5-b1c8-fbf1e87ece07 analyzed=1 broken=0 healthy=1
+2026-06-12T08:43:02 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 071bb160 updated: {'status': 'success', 'result_json': {'status': 'success', 'snapshot_id': '3fb1d033-52f8-40d5-b1c8-fbf1e87ece07', 'selectors_analyzed': 1, 'broken_count': 0, 'healthy_count': 1, 'broken_selector_ids': []}, 'error_message': None}
+2026-06-12T08:51:11 [INFO    ] ai_healer.worker.ingestion: [ingestion] START ingest_url job=2024a5b9 url=https://httpbin.org/html
+2026-06-12T08:51:11 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2024a5b9 updated: {'status': 'running'}
+2026-06-12T08:51:13 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2024a5b9 updated: {'result_json': {'progress': {'step': 'navigate', 'message': 'Navigating to https://httpbin.org/html', 'percent': 5}}}
+2026-06-12T08:51:15 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2024a5b9 updated: {'result_json': {'progress': {'step': 'page_loaded', 'message': 'Initial page loaded', 'percent': 15}}}
+2026-06-12T08:51:16 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2024a5b9 updated: {'result_json': {'progress': {'step': 'capture', 'message': 'Capturing page DOM', 'percent': 92}}}
+2026-06-12T08:51:20 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2024a5b9 updated: {'result_json': {'progress': {'step': 'done', 'message': 'DOM captured successfully', 'percent': 100}}}
+2026-06-12T08:51:21 [INFO    ] ai_healer.worker.ingestion: [ingestion] Crawled https://httpbin.org/html → 161 chars title='503 Service Temporarily Unavailable'
+2026-06-12T08:51:21 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2024a5b9 updated: {'result_json': {'progress': {'step': 'normalize', 'message': 'Normalizing HTML…', 'percent': 102}}}
+2026-06-12T08:51:22 [INFO    ] ai_healer.worker.ingestion: [ingestion] Normalized: 161 → 76 chars
+2026-06-12T08:51:22 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2024a5b9 updated: {'result_json': {'progress': {'step': 'chunk', 'message': 'Chunking DOM into semantic segments…', 'percent': 110}}}
+2026-06-12T08:51:22 [INFO    ] ai_healer.worker.ingestion: [ingestion] Chunked into 1 chunks
+2026-06-12T08:51:22 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2024a5b9 updated: {'result_json': {'progress': {'step': 'save_snapshot', 'message': 'Saving snapshot (1 chunks)…', 'percent': 118}}}
+2026-06-12T08:51:22 [INFO    ] ai_healer.worker.ingestion: [ingestion] Snapshot already exists for https://httpbin.org/html (hash 5554f2e43703…) — reusing d36cd3b2-ba92-44cd-9a9a-ef7e227fde73
+2026-06-12T08:51:22 [INFO    ] ai_healer.worker.ingestion: [ingestion] Chunks already exist for snapshot d36cd3b2-ba92-44cd-9a9a-ef7e227fde73 — skipping
+2026-06-12T08:51:23 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2024a5b9 updated: {'result_json': {'progress': {'step': 'extract_selectors', 'message': 'Extracting UI selectors from DOM…', 'percent': 122}}}
+2026-06-12T08:51:23 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2024a5b9 updated: {'result_json': {'progress': {'step': 'analysis', 'message': 'Running selector analysis…', 'percent': 125}}}
+2026-06-12T08:51:23 [INFO    ] ai_healer.worker.ingestion: [ingestion] Auto-triggering analysis for snapshot d36cd3b2-ba92-44cd-9a9a-ef7e227fde73
+2026-06-12T08:51:23 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=d36cd3b2-ba92-44cd-9a9a-ef7e227fde73
+2026-06-12T08:51:23 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid="App"]
+2026-06-12T08:51:23 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=d36cd3b2-ba92-44cd-9a9a-ef7e227fde73 analyzed=1 broken=1 healthy=0
+2026-06-12T08:51:24 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2024a5b9 updated: {'status': 'success', 'result_json': {'status': 'success', 'url': 'https://httpbin.org/html', 'snapshot_id': 'd36cd3b2-ba92-44cd-9a9a-ef7e227fde73', 'chunk_count': 1, 'selector_count': 0}, 'error_message': None}
+2026-06-12T08:51:24 [INFO    ] ai_healer.worker.ingestion: [ingestion] DONE ingest_url job=2024a5b9 snapshot=d36cd3b2-ba92-44cd-9a9a-ef7e227fde73 chunks=1
+2026-06-12T08:51:25 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 829f0836 updated: {'status': 'running'}
+2026-06-12T08:51:25 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=d36cd3b2-ba92-44cd-9a9a-ef7e227fde73
+2026-06-12T08:51:25 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid="App"]
+2026-06-12T08:51:25 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=d36cd3b2-ba92-44cd-9a9a-ef7e227fde73 analyzed=1 broken=1 healthy=0
+2026-06-12T08:51:25 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 829f0836 updated: {'status': 'success', 'result_json': {'status': 'success', 'snapshot_id': 'd36cd3b2-ba92-44cd-9a9a-ef7e227fde73', 'selectors_analyzed': 1, 'broken_count': 1, 'healthy_count': 0, 'broken_selector_ids': ['888d6606-df05-4120-87f6-b79660d5fd0f']}, 'error_message': None}
+2026-06-12T08:59:24 [INFO    ] ai_healer.worker.ingestion: [ingestion] START ingest_url job=c0a11d93 url=https://httpbin.org/html
+2026-06-12T08:59:24 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job c0a11d93 updated: {'status': 'running'}
+2026-06-12T08:59:26 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job c0a11d93 updated: {'result_json': {'progress': {'step': 'navigate', 'message': 'Navigating to https://httpbin.org/html', 'percent': 5}}}
+2026-06-12T08:59:28 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job c0a11d93 updated: {'result_json': {'progress': {'step': 'page_loaded', 'message': 'Initial page loaded', 'percent': 15}}}
+2026-06-12T08:59:28 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job c0a11d93 updated: {'result_json': {'progress': {'step': 'capture', 'message': 'Capturing page DOM', 'percent': 92}}}
+2026-06-12T08:59:33 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job c0a11d93 updated: {'result_json': {'progress': {'step': 'done', 'message': 'DOM captured successfully', 'percent': 100}}}
+2026-06-12T08:59:33 [INFO    ] ai_healer.worker.ingestion: [ingestion] Crawled https://httpbin.org/html → 161 chars title='503 Service Temporarily Unavailable'
+2026-06-12T08:59:34 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job c0a11d93 updated: {'result_json': {'progress': {'step': 'normalize', 'message': 'Normalizing HTML…', 'percent': 102}}}
+2026-06-12T08:59:34 [INFO    ] ai_healer.worker.ingestion: [ingestion] Normalized: 161 → 76 chars
+2026-06-12T08:59:35 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job c0a11d93 updated: {'result_json': {'progress': {'step': 'chunk', 'message': 'Chunking DOM into semantic segments…', 'percent': 110}}}
+2026-06-12T08:59:35 [INFO    ] ai_healer.worker.ingestion: [ingestion] Chunked into 1 chunks
+2026-06-12T08:59:35 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job c0a11d93 updated: {'result_json': {'progress': {'step': 'save_snapshot', 'message': 'Saving snapshot (1 chunks)…', 'percent': 118}}}
+2026-06-12T08:59:35 [INFO    ] ai_healer.worker.ingestion: [ingestion] Snapshot already exists for https://httpbin.org/html (hash 5554f2e43703…) — reusing d36cd3b2-ba92-44cd-9a9a-ef7e227fde73
+2026-06-12T08:59:35 [INFO    ] ai_healer.worker.ingestion: [ingestion] Chunks already exist for snapshot d36cd3b2-ba92-44cd-9a9a-ef7e227fde73 — skipping
+2026-06-12T08:59:35 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job c0a11d93 updated: {'result_json': {'progress': {'step': 'extract_selectors', 'message': 'Extracting UI selectors from DOM…', 'percent': 122}}}
+2026-06-12T08:59:36 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job c0a11d93 updated: {'result_json': {'progress': {'step': 'analysis', 'message': 'Running selector analysis…', 'percent': 125}}}
+2026-06-12T08:59:36 [INFO    ] ai_healer.worker.ingestion: [ingestion] Auto-triggering analysis for snapshot d36cd3b2-ba92-44cd-9a9a-ef7e227fde73
+2026-06-12T08:59:36 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=d36cd3b2-ba92-44cd-9a9a-ef7e227fde73
+2026-06-12T08:59:36 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid="App"]
+2026-06-12T08:59:36 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=d36cd3b2-ba92-44cd-9a9a-ef7e227fde73 analyzed=1 broken=1 healthy=0
+2026-06-12T08:59:36 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job c0a11d93 updated: {'status': 'success', 'result_json': {'status': 'success', 'url': 'https://httpbin.org/html', 'snapshot_id': 'd36cd3b2-ba92-44cd-9a9a-ef7e227fde73', 'chunk_count': 1, 'selector_count': 0}, 'error_message': None}
+2026-06-12T08:59:36 [INFO    ] ai_healer.worker.ingestion: [ingestion] DONE ingest_url job=c0a11d93 snapshot=d36cd3b2-ba92-44cd-9a9a-ef7e227fde73 chunks=1
+2026-06-12T08:59:37 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d62af133 updated: {'status': 'running'}
+2026-06-12T08:59:37 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=d36cd3b2-ba92-44cd-9a9a-ef7e227fde73
+2026-06-12T08:59:37 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid="App"]
+2026-06-12T08:59:37 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=d36cd3b2-ba92-44cd-9a9a-ef7e227fde73 analyzed=1 broken=1 healthy=0
+2026-06-12T08:59:38 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job d62af133 updated: {'status': 'success', 'result_json': {'status': 'success', 'snapshot_id': 'd36cd3b2-ba92-44cd-9a9a-ef7e227fde73', 'selectors_analyzed': 1, 'broken_count': 1, 'healthy_count': 0, 'broken_selector_ids': ['888d6606-df05-4120-87f6-b79660d5fd0f']}, 'error_message': None}
+2026-06-12T09:00:03 [INFO    ] ai_healer.worker.ingestion: [ingestion] START ingest_url job=5df9d802 url=https://httpbin.org/html
+2026-06-12T09:00:04 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 5df9d802 updated: {'status': 'running'}
+2026-06-12T09:00:06 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 5df9d802 updated: {'result_json': {'progress': {'step': 'navigate', 'message': 'Navigating to https://httpbin.org/html', 'percent': 5}}}
+2026-06-12T09:00:25 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 5df9d802 updated: {'result_json': {'progress': {'step': 'page_loaded', 'message': 'Initial page loaded', 'percent': 15}}}
+2026-06-12T09:00:25 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 5df9d802 updated: {'result_json': {'progress': {'step': 'capture', 'message': 'Capturing page DOM', 'percent': 92}}}
+2026-06-12T09:00:30 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 5df9d802 updated: {'result_json': {'progress': {'step': 'done', 'message': 'DOM captured successfully', 'percent': 100}}}
+2026-06-12T09:00:30 [INFO    ] ai_healer.worker.ingestion: [ingestion] Crawled https://httpbin.org/html → 3,735 chars title=''
+2026-06-12T09:00:30 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 5df9d802 updated: {'result_json': {'progress': {'step': 'normalize', 'message': 'Normalizing HTML…', 'percent': 102}}}
+2026-06-12T09:00:30 [INFO    ] ai_healer.worker.ingestion: [ingestion] Normalized: 3,735 → 3,640 chars
+2026-06-12T09:00:30 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 5df9d802 updated: {'result_json': {'progress': {'step': 'chunk', 'message': 'Chunking DOM into semantic segments…', 'percent': 110}}}
+2026-06-12T09:00:30 [INFO    ] ai_healer.worker.ingestion: [ingestion] Chunked into 2 chunks
+2026-06-12T09:00:31 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 5df9d802 updated: {'result_json': {'progress': {'step': 'save_snapshot', 'message': 'Saving snapshot (2 chunks)…', 'percent': 118}}}
+2026-06-12T09:00:31 [INFO    ] ai_healer.worker.ingestion: [ingestion] Saved snapshot 19e57d75-da98-4683-9a24-7fe1b02e582f for https://httpbin.org/html (3,640 chars)
+2026-06-12T09:00:32 [INFO    ] ai_healer.worker.ingestion: [ingestion] Saved 2 chunks for snapshot 19e57d75-da98-4683-9a24-7fe1b02e582f
+2026-06-12T09:00:32 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 5df9d802 updated: {'result_json': {'progress': {'step': 'extract_selectors', 'message': 'Extracting UI selectors from DOM…', 'percent': 122}}}
+2026-06-12T09:00:32 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 5df9d802 updated: {'result_json': {'progress': {'step': 'analysis', 'message': 'Running selector analysis…', 'percent': 125}}}
+2026-06-12T09:00:32 [INFO    ] ai_healer.worker.ingestion: [ingestion] Auto-triggering analysis for snapshot 19e57d75-da98-4683-9a24-7fe1b02e582f
+2026-06-12T09:00:32 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=19e57d75-da98-4683-9a24-7fe1b02e582f
+2026-06-12T09:00:32 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid="App"]
+2026-06-12T09:00:32 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=19e57d75-da98-4683-9a24-7fe1b02e582f analyzed=1 broken=1 healthy=0
+2026-06-12T09:00:33 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 5df9d802 updated: {'status': 'success', 'result_json': {'status': 'success', 'url': 'https://httpbin.org/html', 'snapshot_id': '19e57d75-da98-4683-9a24-7fe1b02e582f', 'chunk_count': 2, 'selector_count': 0}, 'error_message': None}
+2026-06-12T09:00:33 [INFO    ] ai_healer.worker.ingestion: [ingestion] DONE ingest_url job=5df9d802 snapshot=19e57d75-da98-4683-9a24-7fe1b02e582f chunks=2
+2026-06-12T09:00:34 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 96746e6d updated: {'status': 'running'}
+2026-06-12T09:00:34 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=19e57d75-da98-4683-9a24-7fe1b02e582f
+2026-06-12T09:00:34 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid="App"]
+2026-06-12T09:00:34 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=19e57d75-da98-4683-9a24-7fe1b02e582f analyzed=1 broken=1 healthy=0
+2026-06-12T09:00:35 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 96746e6d updated: {'status': 'success', 'result_json': {'status': 'success', 'snapshot_id': '19e57d75-da98-4683-9a24-7fe1b02e582f', 'selectors_analyzed': 1, 'broken_count': 1, 'healthy_count': 0, 'broken_selector_ids': ['888d6606-df05-4120-87f6-b79660d5fd0f']}, 'error_message': None}
+2026-06-15T04:54:14 [INFO    ] ai_healer.worker.ingestion: [ingestion] START ingest_url job=2bad404b url=https://httpbin.org/html
+2026-06-15T04:54:15 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2bad404b updated: {'status': 'running'}
+2026-06-15T04:54:24 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2bad404b updated: {'result_json': {'progress': {'step': 'navigate', 'message': 'Navigating to https://httpbin.org/html', 'percent': 5}}}
+2026-06-15T04:54:27 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2bad404b updated: {'result_json': {'progress': {'step': 'page_loaded', 'message': 'Initial page loaded', 'percent': 15}}}
+2026-06-15T04:54:27 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2bad404b updated: {'result_json': {'progress': {'step': 'capture', 'message': 'Capturing page DOM', 'percent': 92}}}
+2026-06-15T04:54:32 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2bad404b updated: {'result_json': {'progress': {'step': 'done', 'message': 'DOM captured successfully', 'percent': 100}}}
+2026-06-15T04:54:32 [INFO    ] ai_healer.worker.ingestion: [ingestion] Crawled https://httpbin.org/html → 3,735 chars title=''
+2026-06-15T04:54:32 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2bad404b updated: {'result_json': {'progress': {'step': 'normalize', 'message': 'Normalizing HTML…', 'percent': 102}}}
+2026-06-15T04:54:32 [INFO    ] ai_healer.worker.ingestion: [ingestion] Normalized: 3,735 → 3,640 chars
+2026-06-15T04:54:33 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2bad404b updated: {'result_json': {'progress': {'step': 'chunk', 'message': 'Chunking DOM into semantic segments…', 'percent': 110}}}
+2026-06-15T04:54:33 [INFO    ] ai_healer.worker.ingestion: [ingestion] Chunked into 2 chunks
+2026-06-15T04:54:34 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2bad404b updated: {'result_json': {'progress': {'step': 'save_snapshot', 'message': 'Saving snapshot (2 chunks)…', 'percent': 118}}}
+2026-06-15T04:54:34 [INFO    ] ai_healer.worker.ingestion: [ingestion] Snapshot already exists for https://httpbin.org/html (hash cda754a3754f…) — reusing 19e57d75-da98-4683-9a24-7fe1b02e582f
+2026-06-15T04:54:34 [INFO    ] ai_healer.worker.ingestion: [ingestion] Chunks already exist for snapshot 19e57d75-da98-4683-9a24-7fe1b02e582f — skipping
+2026-06-15T04:54:34 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2bad404b updated: {'result_json': {'progress': {'step': 'extract_selectors', 'message': 'Extracting UI selectors from DOM…', 'percent': 122}}}
+2026-06-15T04:54:35 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2bad404b updated: {'result_json': {'progress': {'step': 'analysis', 'message': 'Running selector analysis…', 'percent': 125}}}
+2026-06-15T04:54:35 [INFO    ] ai_healer.worker.ingestion: [ingestion] Auto-triggering analysis for snapshot 19e57d75-da98-4683-9a24-7fe1b02e582f
+2026-06-15T04:54:35 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=19e57d75-da98-4683-9a24-7fe1b02e582f
+2026-06-15T04:54:35 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid="App"]
+2026-06-15T04:54:35 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=19e57d75-da98-4683-9a24-7fe1b02e582f analyzed=1 broken=1 healthy=0
+2026-06-15T04:54:35 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 2bad404b updated: {'status': 'success', 'result_json': {'status': 'success', 'url': 'https://httpbin.org/html', 'snapshot_id': '19e57d75-da98-4683-9a24-7fe1b02e582f', 'chunk_count': 2, 'selector_count': 0}, 'error_message': None}
+2026-06-15T04:54:35 [INFO    ] ai_healer.worker.ingestion: [ingestion] DONE ingest_url job=2bad404b snapshot=19e57d75-da98-4683-9a24-7fe1b02e582f chunks=2
+2026-06-15T04:54:37 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 9a4e7517 updated: {'status': 'running'}
+2026-06-15T04:54:37 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=19e57d75-da98-4683-9a24-7fe1b02e582f
+2026-06-15T04:54:37 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid="App"]
+2026-06-15T04:54:37 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=19e57d75-da98-4683-9a24-7fe1b02e582f analyzed=1 broken=1 healthy=0
+2026-06-15T04:54:37 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 9a4e7517 updated: {'status': 'success', 'result_json': {'status': 'success', 'snapshot_id': '19e57d75-da98-4683-9a24-7fe1b02e582f', 'selectors_analyzed': 1, 'broken_count': 1, 'healthy_count': 0, 'broken_selector_ids': ['888d6606-df05-4120-87f6-b79660d5fd0f']}, 'error_message': None}
+2026-06-15T10:19:41 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#login-form' broken=True
+2026-06-15T10:19:41 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#email-input' broken=True
+2026-06-15T10:19:41 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#login-btn' broken=True
+2026-06-15T10:19:41 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#forgot-link' broken=True
+2026-06-15T10:19:41 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#main-nav' broken=True
+2026-06-15T10:19:41 [INFO    ] src.services.compare_service: [Compare] OK selector='[data-testid="email-field"]' broken=False
+2026-06-15T10:19:41 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 0 candidates
+2026-06-15T10:19:43 [WARNING ] src.services.compare_service: [Compare] LLM parse error: All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-15T10:21:05 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#login-form' broken=True
+2026-06-15T10:21:05 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#email-input' broken=True
+2026-06-15T10:21:05 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#login-btn' broken=True
+2026-06-15T10:21:05 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#forgot-link' broken=True
+2026-06-15T10:21:05 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#main-nav' broken=True
+2026-06-15T10:21:05 [INFO    ] src.services.compare_service: [Compare] OK selector='[data-testid="email-field"]' broken=False
+2026-06-15T10:21:05 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 1 candidates
+2026-06-15T10:21:07 [WARNING ] src.services.compare_service: [Compare] LLM parse error: All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-15T10:29:56 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#login-form' broken=True
+2026-06-15T10:29:56 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#email-input' broken=True
+2026-06-15T10:29:56 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#login-btn' broken=True
+2026-06-15T10:29:56 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#forgot-link' broken=True
+2026-06-15T10:29:56 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#main-nav' broken=True
+2026-06-15T10:29:56 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 1 candidates
+2026-06-15T10:29:57 [WARNING ] src.services.compare_service: [Compare] LLM parse error: All LLM providers failed: OPENAI_API_KEY is not configured
+2026-06-15T10:34:00 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#login-form' broken=True
+2026-06-15T10:34:00 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#email-input' broken=True
+2026-06-15T10:34:00 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#login-btn' broken=True
+2026-06-15T10:34:00 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#forgot-link' broken=True
+2026-06-15T10:34:00 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 1 candidates
+2026-06-17T05:59:34 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='input[type="email"]' broken=True
+2026-06-17T05:59:34 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='input[type="password"]' broken=True
+2026-06-17T05:59:34 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='button[type="submit"]' broken=True
+2026-06-17T05:59:34 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='form' broken=True
+2026-06-17T05:59:34 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 2 candidates
+2026-06-17T06:26:20 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='input[type="email"]' broken=True
+2026-06-17T06:26:20 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='input[type="password"]' broken=True
+2026-06-17T06:26:20 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='button[type="submit"]' broken=True
+2026-06-17T06:26:20 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='form' broken=True
+2026-06-17T06:26:20 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 2 candidates
+2026-06-17T06:41:01 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='[aria-label="Homepage"]' broken=True
+2026-06-17T06:41:01 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='input[name="q"]' broken=True
+2026-06-17T06:41:01 [INFO    ] src.services.compare_service: [Compare] OK selector='input[name="login"]' broken=False
+2026-06-17T06:41:01 [INFO    ] src.services.compare_service: [Compare] OK selector='input[name="password"]' broken=False
+2026-06-17T06:41:01 [INFO    ] src.services.compare_service: [Compare] OK selector='input[type="submit"]' broken=False
+2026-06-17T06:41:01 [INFO    ] src.services.compare_service: [Compare] OK selector='h1' broken=False
+2026-06-17T06:41:01 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='a[href="/login"]' broken=True
+2026-06-17T06:41:01 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 30 candidates
+2026-06-17T06:54:57 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='[aria-label="Homepage"]' broken=True
+2026-06-17T06:54:57 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='input[name="q"]' broken=True
+2026-06-17T06:54:57 [INFO    ] src.services.compare_service: [Compare] OK selector='input[name="login"]' broken=False
+2026-06-17T06:54:57 [INFO    ] src.services.compare_service: [Compare] OK selector='input[name="password"]' broken=False
+2026-06-17T06:54:57 [INFO    ] src.services.compare_service: [Compare] OK selector='input[type="submit"]' broken=False
+2026-06-17T06:54:57 [INFO    ] src.services.compare_service: [Compare] OK selector='h1' broken=False
+2026-06-17T06:54:57 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='a[href="/login"]' broken=True
+2026-06-17T06:54:58 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 30 candidates
+2026-06-17T09:04:37 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='input[type="email"]' broken=True
+2026-06-17T09:04:37 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='input[type="password"]' broken=True
+2026-06-17T09:04:37 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='button[type="submit"]' broken=True
+2026-06-17T09:04:37 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='form' broken=True
+2026-06-17T09:04:37 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 2 candidates
+2026-06-17T09:09:23 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='[aria-label="Homepage"]' broken=True
+2026-06-17T09:09:23 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='input[name="q"]' broken=True
+2026-06-17T09:09:23 [INFO    ] src.services.compare_service: [Compare] OK selector='input[name="login"]' broken=False
+2026-06-17T09:09:23 [INFO    ] src.services.compare_service: [Compare] OK selector='input[name="password"]' broken=False
+2026-06-17T09:09:23 [INFO    ] src.services.compare_service: [Compare] OK selector='input[type="submit"]' broken=False
+2026-06-17T09:09:23 [INFO    ] src.services.compare_service: [Compare] OK selector='h1' broken=False
+2026-06-17T09:09:23 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='a[href="/login"]' broken=True
+2026-06-17T09:09:23 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 30 candidates
+2026-06-19T05:14:40 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 3 candidates
+2026-06-19T05:14:41 [WARNING ] src.services.compare_service: [Compare] Agent pipeline unavailable — falling back to cloud LLM: No local model loaded yet. Model download/loading may still be in progress. Falling back to cloud LLM.
+2026-06-19T05:51:50 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 2 candidates
+2026-06-19T05:51:51 [WARNING ] src.services.compare_service: [Compare] Agent pipeline unavailable — falling back to cloud LLM: No local model loaded yet. Model download/loading may still be in progress. Falling back to cloud LLM.
+2026-06-19T05:52:12 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#username' broken=True
+2026-06-19T05:52:12 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='[data-testid="login-btn"]' broken=True
+2026-06-19T05:52:12 [WARNING ] src.services.compare_service: [Compare] Agent pipeline unavailable — falling back to cloud LLM: No local model loaded yet. Model download/loading may still be in progress. Falling back to cloud LLM.
+2026-06-19T05:53:49 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 2 candidates
+2026-06-19T05:53:49 [WARNING ] src.services.compare_service: [Compare] Agent pipeline unavailable — falling back to cloud LLM: No local model loaded yet. Model download/loading may still be in progress. Falling back to cloud LLM.
+2026-06-19T06:09:37 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 1 candidates
+2026-06-19T06:09:37 [WARNING ] src.services.compare_service: [Compare] Agent pipeline unavailable — falling back to cloud LLM: No local model loaded yet. Model download/loading may still be in progress. Falling back to cloud LLM.
+2026-06-19T06:10:03 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 1 candidates
+2026-06-19T06:10:03 [WARNING ] src.services.compare_service: [Compare] Agent pipeline unavailable — falling back to cloud LLM: No local model loaded yet. Model download/loading may still be in progress. Falling back to cloud LLM.
+2026-06-19T06:10:06 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 1 candidates
+2026-06-19T06:10:07 [WARNING ] src.services.compare_service: [Compare] Agent pipeline unavailable — falling back to cloud LLM: No local model loaded yet. Model download/loading may still be in progress. Falling back to cloud LLM.
+2026-06-19T06:10:33 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#submit-btn' broken=True
+2026-06-19T06:10:33 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 3 candidates
+2026-06-19T06:10:33 [WARNING ] src.services.compare_service: [Compare] Agent pipeline unavailable — falling back to cloud LLM: No local model loaded yet. Model download/loading may still be in progress. Falling back to cloud LLM.
+2026-06-19T06:10:40 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 2 candidates
+2026-06-19T06:10:40 [WARNING ] src.services.compare_service: [Compare] Agent pipeline unavailable — falling back to cloud LLM: No local model loaded yet. Model download/loading may still be in progress. Falling back to cloud LLM.
+2026-06-20T06:10:01 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#email' broken=True
+2026-06-20T06:10:01 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#password' broken=True
+2026-06-20T06:10:01 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#loginBtn' broken=True
+2026-06-20T06:10:01 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#loginForm' broken=True
+2026-06-20T06:10:01 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#forgot-password-link' broken=True
+2026-06-20T06:10:01 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#rememberMe' broken=True
+2026-06-20T06:10:01 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='[data-testid='google-signin']' broken=True
+2026-06-20T06:10:01 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='[data-testid='login-submit']' broken=True
+2026-06-20T06:10:01 [INFO    ] src.services.compare_service: [Compare] OK selector='[data-testid='login-card']' broken=False
+2026-06-20T06:10:01 [INFO    ] src.services.compare_service: [Compare] OK selector='[data-testid='email-input']' broken=False
+2026-06-20T06:10:01 [INFO    ] src.services.compare_service: [Compare] OK selector='[data-testid='password-input']' broken=False
+2026-06-20T06:10:01 [INFO    ] src.services.compare_service: [Compare] OK selector='#signup-link' broken=False
+2026-06-20T06:10:01 [INFO    ] src.services.compare_service: [Compare] OK selector='#main-footer' broken=False
+2026-06-20T06:10:01 [INFO    ] src.services.compare_service: [Compare] OK selector='[data-testid='ms-signin']' broken=False
+2026-06-20T06:10:01 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 2 candidates
+2026-06-20T06:10:03 [WARNING ] src.services.compare_service: [Compare] Agent pipeline unavailable — falling back to cloud LLM: No local model loaded yet. Model download/loading may still be in progress. Falling back to cloud LLM.
+2026-06-20T06:18:58 [INFO    ] ai_healer.worker.ingestion: [ingestion] START ingest_url job=bf863a7a url=https://books.toscrape.com/
+2026-06-20T06:18:58 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job bf863a7a updated: {'status': 'running'}
+2026-06-20T06:19:08 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job bf863a7a updated: {'result_json': {'progress': {'step': 'navigate', 'message': 'Navigating to https://books.toscrape.com/', 'percent': 5}}}
+2026-06-20T06:19:38 [ERROR   ] ai_healer.worker.ingestion: [ingestion] FAILED ingest_url job=bf863a7a url=https://books.toscrape.com/: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://books.toscrape.com/", waiting until "networkidle"
+Traceback (most recent call last):
+  File "/app/src/services/ingestion_service.py", line 195, in run_ingest_url
+    data = await crawler.crawl(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/core/ingestion/crawler.py", line 109, in crawl
+    await page.goto(
+  File "/usr/local/lib/python3.11/site-packages/playwright/async_api/_generated.py", line 9611, in goto
+    await self._impl_obj.goto(
+  File "/usr/local/lib/python3.11/site-packages/playwright/_impl/_page.py", line 557, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/playwright/_impl/_frame.py", line 156, in goto
+    await self._channel.send(
+  File "/usr/local/lib/python3.11/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://books.toscrape.com/", waiting until "networkidle"
+
+2026-06-20T06:19:38 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job bf863a7a updated: {'status': 'failed', 'error_message': 'Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to "https://books.toscrape.com/", waiting until "networkidle"\n'}
+2026-06-20T06:19:44 [INFO    ] ai_healer.worker.ingestion: [ingestion] START ingest_url job=61a92fb6 url=https://quotes.toscrape.com/
+2026-06-20T06:19:45 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 61a92fb6 updated: {'status': 'running'}
+2026-06-20T06:19:46 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 61a92fb6 updated: {'result_json': {'progress': {'step': 'navigate', 'message': 'Navigating to https://quotes.toscrape.com/', 'percent': 5}}}
+2026-06-20T06:19:48 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 61a92fb6 updated: {'result_json': {'progress': {'step': 'page_loaded', 'message': 'Initial page loaded', 'percent': 15}}}
+2026-06-20T06:19:49 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 61a92fb6 updated: {'result_json': {'progress': {'step': 'capture', 'message': 'Capturing page DOM', 'percent': 92}}}
+2026-06-20T06:19:53 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 61a92fb6 updated: {'result_json': {'progress': {'step': 'done', 'message': 'DOM captured successfully', 'percent': 100}}}
+2026-06-20T06:19:53 [INFO    ] ai_healer.worker.ingestion: [ingestion] Crawled https://quotes.toscrape.com/ → 10,968 chars title='Quotes to Scrape'
+2026-06-20T06:19:54 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 61a92fb6 updated: {'result_json': {'progress': {'step': 'normalize', 'message': 'Normalizing HTML…', 'percent': 102}}}
+2026-06-20T06:20:14 [INFO    ] ai_healer.worker.ingestion: [ingestion] Normalized: 10,968 → 3,897 chars
+2026-06-20T06:20:14 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 61a92fb6 updated: {'result_json': {'progress': {'step': 'chunk', 'message': 'Chunking DOM into semantic segments…', 'percent': 110}}}
+2026-06-20T06:20:16 [INFO    ] ai_healer.worker.ingestion: [ingestion] Chunked into 1 chunks
+2026-06-20T06:20:16 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 61a92fb6 updated: {'result_json': {'progress': {'step': 'save_snapshot', 'message': 'Saving snapshot (1 chunks)…', 'percent': 118}}}
+2026-06-20T06:20:16 [INFO    ] ai_healer.worker.ingestion: [ingestion] Saved snapshot 1b5c92e7-e7d8-4acc-b776-7a9574162e9d for https://quotes.toscrape.com/ (3,897 chars)
+2026-06-20T06:20:16 [INFO    ] ai_healer.worker.ingestion: [ingestion] Saved 1 chunks for snapshot 1b5c92e7-e7d8-4acc-b776-7a9574162e9d
+2026-06-20T06:20:16 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 61a92fb6 updated: {'result_json': {'progress': {'step': 'extract_selectors', 'message': 'Extracting UI selectors from DOM…', 'percent': 122}}}
+2026-06-20T06:20:17 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 61a92fb6 updated: {'result_json': {'progress': {'step': 'analysis', 'message': 'Running selector analysis…', 'percent': 125}}}
+2026-06-20T06:20:17 [INFO    ] ai_healer.worker.ingestion: [ingestion] Auto-triggering analysis for snapshot 1b5c92e7-e7d8-4acc-b776-7a9574162e9d
+2026-06-20T06:20:17 [INFO    ] ai_healer.worker.analysis: [analysis] START run_analysis snapshot=1b5c92e7-e7d8-4acc-b776-7a9574162e9d
+2026-06-20T06:20:17 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid="google-signin"]
+2026-06-20T06:20:18 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid='ms-signin']
+2026-06-20T06:20:18 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #main-footer
+2026-06-20T06:20:18 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #signup-link
+2026-06-20T06:20:19 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid='password-input']
+2026-06-20T06:20:19 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid='email-input']
+2026-06-20T06:20:20 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid='login-card']
+2026-06-20T06:20:20 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid='login-submit']
+2026-06-20T06:20:21 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid='google-signin']
+2026-06-20T06:20:21 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #rememberMe
+2026-06-20T06:20:22 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #forgot-password-link
+2026-06-20T06:20:22 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #loginForm
+2026-06-20T06:20:23 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #loginBtn
+2026-06-20T06:20:23 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #email
+2026-06-20T06:20:24 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid="menu-open"]
+2026-06-20T06:20:24 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #nav-home
+2026-06-20T06:20:25 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #password
+2026-06-20T06:20:26 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #submit-btn
+2026-06-20T06:20:26 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #x
+2026-06-20T06:20:27 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid="login-btn"]
+2026-06-20T06:20:27 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #dash-link
+2026-06-20T06:20:28 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid="login-submit"]
+2026-06-20T06:20:28 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #username
+2026-06-20T06:20:29 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [aria-label="Back to content"]
+2026-06-20T06:20:29 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #footnote-label
+2026-06-20T06:20:29 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #bottom_cta_section_user_email
+2026-06-20T06:20:30 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [aria-label="Footnote 1"]
+2026-06-20T06:20:31 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [aria-label="Pause video"]
+2026-06-20T06:20:32 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [aria-label="Pause animation"]
+2026-06-20T06:20:32 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid="ActionMenu-button"]
+2026-06-20T06:20:32 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [aria-label="Pause"]
+2026-06-20T06:20:33 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #hero_user_email
+2026-06-20T06:20:33 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: input[name="source"]
+2026-06-20T06:20:34 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [aria-label="Sign up for GitHub"]
+2026-06-20T06:20:34 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #hero-section-brand-heading
+2026-06-20T06:20:34 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #custom_scope_query
+2026-06-20T06:20:35 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #custom_scope_name
+2026-06-20T06:20:35 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #custom_scope_id
+2026-06-20T06:20:36 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #custom-scopes-dialog-form
+2026-06-20T06:20:36 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #custom-scopes-dialog-description
+2026-06-20T06:20:36 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #custom-scopes-dialog-title
+2026-06-20T06:20:37 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [aria-label="Include my email address so I can be contacted"]
+2026-06-20T06:20:37 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: textarea[name="feedback"]
+2026-06-20T06:20:38 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [aria-label="Close"]
+2026-06-20T06:20:39 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #query-builder-test-clear-button
+2026-06-20T06:20:39 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #query-builder-test
+2026-06-20T06:20:40 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #query-builder-test-label
+2026-06-20T06:20:40 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #query-builder-test-form
+2026-06-20T06:20:41 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #search-suggestions-dialog-header
+2026-06-20T06:20:42 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: input[name="type"]
+2026-06-20T06:20:42 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [aria-label="Search or jump to…"]
+2026-06-20T06:20:43 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [aria-label="Global"]
+2026-06-20T06:20:44 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [aria-label="Toggle navigation"]
+2026-06-20T06:20:44 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: a[href="/login"]
+2026-06-20T06:20:44 [DEBUG   ] ai_healer.worker.analysis: [analysis] OK selector: h1
+2026-06-20T06:20:45 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: input[type="submit"]
+2026-06-20T06:20:45 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: input[name="password"]
+2026-06-20T06:20:46 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: input[name="login"]
+2026-06-20T06:20:46 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: input[name="q"]
+2026-06-20T06:20:47 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [aria-label="Homepage"]
+2026-06-20T06:20:47 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: #username_welcome_page
+2026-06-20T06:20:48 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: [data-testid="form"]
+2026-06-20T06:20:48 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: form
+2026-06-20T06:20:49 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: button[type="submit"]
+2026-06-20T06:20:49 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: input[type="password"]
+2026-06-20T06:20:50 [INFO    ] ai_healer.worker.analysis: [analysis] BROKEN selector: input[type="email"]
+2026-06-20T06:20:50 [INFO    ] ai_healer.worker.analysis: [analysis] DONE snapshot=1b5c92e7-e7d8-4acc-b776-7a9574162e9d analyzed=66 broken=65 healthy=1
+2026-06-20T06:20:50 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 61a92fb6 updated: {'status': 'success', 'result_json': {'status': 'success', 'url': 'https://quotes.toscrape.com/', 'snapshot_id': '1b5c92e7-e7d8-4acc-b776-7a9574162e9d', 'chunk_count': 1, 'selector_count': 0}, 'error_message': None}
+2026-06-20T06:20:50 [INFO    ] ai_healer.worker.ingestion: [ingestion] DONE ingest_url job=61a92fb6 snapshot=1b5c92e7-e7d8-4acc-b776-7a9574162e9d chunks=1
+2026-06-20T06:24:44 [INFO    ] ai_healer.worker.ingestion: [ingestion] START ingest_url job=617fa3d3 url=https://en.wikipedia.org/wiki/Python_(programming_language)
+2026-06-20T06:24:44 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 617fa3d3 updated: {'status': 'running'}
+2026-06-20T06:24:47 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 617fa3d3 updated: {'result_json': {'progress': {'step': 'navigate', 'message': 'Navigating to https://en.wikipedia.org/wiki/Python_(programming_language)', 'percent': 5}}}
+2026-06-20T06:25:18 [ERROR   ] ai_healer.worker.ingestion: [ingestion] FAILED ingest_url job=617fa3d3 url=https://en.wikipedia.org/wiki/Python_(programming_language): Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://en.wikipedia.org/wiki/Python_(programming_language)", waiting until "networkidle"
+Traceback (most recent call last):
+  File "/app/src/services/ingestion_service.py", line 195, in run_ingest_url
+    data = await crawler.crawl(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/core/ingestion/crawler.py", line 109, in crawl
+    await page.goto(
+  File "/usr/local/lib/python3.11/site-packages/playwright/async_api/_generated.py", line 9611, in goto
+    await self._impl_obj.goto(
+  File "/usr/local/lib/python3.11/site-packages/playwright/_impl/_page.py", line 557, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/playwright/_impl/_frame.py", line 156, in goto
+    await self._channel.send(
+  File "/usr/local/lib/python3.11/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://en.wikipedia.org/wiki/Python_(programming_language)", waiting until "networkidle"
+
+2026-06-20T06:25:18 [DEBUG   ] ai_healer.worker.ingestion: [ingestion] job 617fa3d3 updated: {'status': 'failed', 'error_message': 'Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to "https://en.wikipedia.org/wiki/Python_(programming_language)", waiting until "networkidle"\n'}
+2026-06-20T06:25:26 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#mwAriaLiveRegion' broken=True
+2026-06-20T06:25:27 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#vectorMainMenuDropdown' broken=True
+2026-06-20T06:25:27 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#vectorMainMenuDropdownCheckbox' broken=True
+2026-06-20T06:25:27 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#vectorMainMenuDropdownLabel' broken=True
+2026-06-20T06:25:27 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#vectorMainMenuUnpinnedContainer' broken=True
+2026-06-20T06:25:28 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#vectorMainMenu' broken=True
+2026-06-20T06:25:28 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#pNavigation' broken=True
+2026-06-20T06:25:28 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#nMainpageDescription' broken=True
+2026-06-20T06:25:28 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#nContents' broken=True
+2026-06-20T06:25:28 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#nCurrentevents' broken=True
+2026-06-20T06:25:29 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#nRandompage' broken=True
+2026-06-20T06:25:29 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#nAboutsite' broken=True
+2026-06-20T06:25:29 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#nContactpage' broken=True
+2026-06-20T06:25:29 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#pInteraction' broken=True
+2026-06-20T06:25:29 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#nHelp' broken=True
+2026-06-20T06:25:30 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#nIntroduction' broken=True
+2026-06-20T06:25:30 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#nPortal' broken=True
+2026-06-20T06:25:30 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#nRecentchanges' broken=True
+2026-06-20T06:25:31 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#nUpload' broken=True
+2026-06-20T06:25:31 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#nSpecialpages' broken=True
+2026-06-20T06:25:31 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#pCollPrintExport' broken=True
+2026-06-20T06:25:31 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#collDownloadAsRl' broken=True
+2026-06-20T06:25:32 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#tPrint' broken=True
+2026-06-20T06:25:32 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#pWikibaseOtherprojects' broken=True
+2026-06-20T06:25:32 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#tWikibase' broken=True
+2026-06-20T06:25:38 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 30 candidates
+2026-06-20T06:25:55 [WARNING ] src.services.compare_service: [Compare] Agent pipeline unavailable — falling back to cloud LLM: No local model loaded yet. Model download/loading may still be in progress. Falling back to cloud LLM.
+2026-06-24T06:49:59 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 8 candidates
+2026-06-24T09:06:57 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 8 candidates
+2026-06-24T10:07:54 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 8 candidates
+2026-06-24T10:36:29 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 4 candidates
+2026-06-24T11:31:18 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 4 candidates
+2026-06-25T04:33:43 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 4 candidates
+2026-06-25T04:34:57 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as selector_broken (confidence=0.92)
+2026-06-25T04:34:57 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-001 type=selector_broken route=heal_selector
+2026-06-25T04:34:58 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as assertion_failure (confidence=0.88)
+2026-06-25T04:34:58 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-002 type=assertion_failure route=llm_agent
+2026-06-25T04:34:58 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as assertion_failure (confidence=0.88)
+2026-06-25T04:34:58 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-003 type=assertion_failure route=llm_agent
+2026-06-25T04:34:58 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as import_error (confidence=0.98)
+2026-06-25T04:34:58 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-004 type=import_error route=validator_only
+2026-06-25T04:34:58 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as selector_broken (confidence=0.92)
+2026-06-25T04:34:58 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-005 type=selector_broken route=heal_selector
+2026-06-25T04:35:04 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 1, retrying
+2026-06-25T04:35:10 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 2, retrying
+2026-06-25T04:35:15 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 1, retrying
+2026-06-25T04:35:16 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 3, retrying
+2026-06-25T04:35:25 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 2, retrying
+2026-06-25T04:35:33 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 3, retrying
+2026-06-25T04:35:47 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as selector_broken (confidence=0.92)
+2026-06-25T04:35:47 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-001 type=selector_broken route=heal_selector
+2026-06-25T04:35:47 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as assertion_failure (confidence=0.88)
+2026-06-25T04:35:47 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-002 type=assertion_failure route=llm_agent
+2026-06-25T04:35:47 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as assertion_failure (confidence=0.88)
+2026-06-25T04:35:47 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-003 type=assertion_failure route=llm_agent
+2026-06-25T04:35:47 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as import_error (confidence=0.98)
+2026-06-25T04:35:47 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-004 type=import_error route=validator_only
+2026-06-25T04:35:47 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as selector_broken (confidence=0.92)
+2026-06-25T04:35:47 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-005 type=selector_broken route=heal_selector
+2026-06-25T04:35:54 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 1, retrying
+2026-06-25T04:35:59 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 1, retrying
+2026-06-25T04:36:04 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 2, retrying
+2026-06-25T04:36:08 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 2, retrying
+2026-06-25T04:36:14 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 3, retrying
+2026-06-25T04:36:17 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 3, retrying
+2026-06-25T04:41:40 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as selector_broken (confidence=0.92)
+2026-06-25T04:41:40 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-001 type=selector_broken route=heal_selector
+2026-06-25T04:41:40 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as assertion_failure (confidence=0.88)
+2026-06-25T04:41:40 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-002 type=assertion_failure route=llm_agent
+2026-06-25T04:41:40 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as assertion_failure (confidence=0.88)
+2026-06-25T04:41:40 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-003 type=assertion_failure route=llm_agent
+2026-06-25T04:41:40 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as import_error (confidence=0.98)
+2026-06-25T04:41:40 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-004 type=import_error route=validator_only
+2026-06-25T04:41:40 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as selector_broken (confidence=0.92)
+2026-06-25T04:41:40 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-005 type=selector_broken route=heal_selector
+2026-06-25T04:41:45 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 1, retrying
+2026-06-25T04:41:48 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 1, retrying
+2026-06-25T04:41:50 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 2, retrying
+2026-06-25T04:41:53 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 2, retrying
+2026-06-25T04:41:56 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 3, retrying
+2026-06-25T04:42:01 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 3, retrying
+2026-06-25T04:43:15 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as selector_broken (confidence=0.92)
+2026-06-25T04:43:15 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-001 type=selector_broken route=heal_selector
+2026-06-25T04:43:15 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as assertion_failure (confidence=0.88)
+2026-06-25T04:43:15 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-002 type=assertion_failure route=llm_agent
+2026-06-25T04:43:16 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as assertion_failure (confidence=0.88)
+2026-06-25T04:43:16 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-003 type=assertion_failure route=llm_agent
+2026-06-25T04:43:16 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as import_error (confidence=0.98)
+2026-06-25T04:43:16 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-004 type=import_error route=validator_only
+2026-06-25T04:43:16 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as selector_broken (confidence=0.92)
+2026-06-25T04:43:16 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-005 type=selector_broken route=heal_selector
+2026-06-25T04:43:23 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 1, retrying
+2026-06-25T04:43:24 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 1, retrying
+2026-06-25T04:43:30 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 2, retrying
+2026-06-25T04:43:32 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 2, retrying
+2026-06-25T04:43:35 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 3, retrying
+2026-06-25T04:43:40 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 3, retrying
+2026-06-25T04:46:00 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as selector_broken (confidence=0.92)
+2026-06-25T04:46:00 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-001 type=selector_broken route=heal_selector
+2026-06-25T04:46:00 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as assertion_failure (confidence=0.88)
+2026-06-25T04:46:00 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-002 type=assertion_failure route=llm_agent
+2026-06-25T04:46:01 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as assertion_failure (confidence=0.88)
+2026-06-25T04:46:01 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-003 type=assertion_failure route=llm_agent
+2026-06-25T04:46:01 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as import_error (confidence=0.98)
+2026-06-25T04:46:01 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-004 type=import_error route=validator_only
+2026-06-25T04:46:01 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as selector_broken (confidence=0.92)
+2026-06-25T04:46:01 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-005 type=selector_broken route=heal_selector
+2026-06-25T04:46:06 [DEBUG   ] src.services.test_batch.llm_agent: [LLMAgent] Raw response (first 500): {
+  "root_cause_detail": "The test expects the page title to contain 'Admin Dashboard' but the actual title is 'Home | MyApp', indicating either:
+   1) The dashboard route doesn't properly update the browser title, or
+   2) The test is checking the wrong page (e.g., landing on home page instead of dashboard). The URL check passes (`**/dashboard`), but the title assertion fails, suggesting a mismatch between route and rendered content.",
+
+  "fixed_code_snippet": "def test_dashboard_title(page):
+ 
+2026-06-25T04:46:06 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Could not parse response as JSON. Raw[:200]: {
+  "root_cause_detail": "The test expects the page title to contain 'Admin Dashboard' but the actual title is 'Home | MyApp', indicating either:
+   1) The dashboard route doesn't properly update the 
+2026-06-25T04:46:06 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 1, retrying
+2026-06-25T04:46:10 [DEBUG   ] src.services.test_batch.llm_agent: [LLMAgent] Raw response (first 500): {
+  "root_cause_detail": "The test is failing because the API endpoint `/api/v2/payments/charge` is rejecting the request with a 422 status code (Unprocessable Entity) due to a missing required field ('card_number'), even though the test is providing a card number. This suggests either:
+  1) The test selector for 'card-number' is incorrect and the field isn't actually being submitted, OR
+  2) The API expects an additional required field that isn't being provided in the test (like 'card_holder_na
+2026-06-25T04:46:10 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Could not parse response as JSON. Raw[:200]: {
+  "root_cause_detail": "The test is failing because the API endpoint `/api/v2/payments/charge` is rejecting the request with a 422 status code (Unprocessable Entity) due to a missing required field 
+2026-06-25T04:46:10 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 1, retrying
+2026-06-25T04:46:13 [DEBUG   ] src.services.test_batch.llm_agent: [LLMAgent] Raw response (first 500): {
+  "root_cause_detail": "The test expects the page title to contain 'Admin Dashboard' but the actual title is 'Home | MyApp', indicating either:
+   1) The dashboard URL path doesn't match the expected content, or
+   2) The page title isn't being set correctly after navigation to '/dashboard' (likely a routing/rendering issue). The second assertion about the h1 heading also fails, suggesting the dashboard content isn't loading as expected.",
+
+  "fixed_code_snippet": "def test_dashboard_title(pag
+2026-06-25T04:46:13 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Could not parse response as JSON. Raw[:200]: {
+  "root_cause_detail": "The test expects the page title to contain 'Admin Dashboard' but the actual title is 'Home | MyApp', indicating either:
+   1) The dashboard URL path doesn't match the expecte
+2026-06-25T04:46:13 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 2, retrying
+2026-06-25T04:46:18 [DEBUG   ] src.services.test_batch.llm_agent: [LLMAgent] Raw response (first 500): {
+  "root_cause_detail": "The test is failing because the API endpoint `/api/v2/payments/charge` is rejecting the request with a 422 Unprocessable Entity status (indicating validation errors) instead of returning a 200 OK. The error message shows the 'card_number' field is marked as required, but the test is providing an empty or invalid value (likely due to a missing or incorrect selector or empty input). The assertion expects a 200 status, but the API returns 422 with validation details.",
+
+  
+2026-06-25T04:46:18 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Could not parse response as JSON. Raw[:200]: {
+  "root_cause_detail": "The test is failing because the API endpoint `/api/v2/payments/charge` is rejecting the request with a 422 Unprocessable Entity status (indicating validation errors) instead 
+2026-06-25T04:46:18 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 2, retrying
+2026-06-25T04:46:19 [DEBUG   ] src.services.test_batch.llm_agent: [LLMAgent] Raw response (first 500): {
+  "root_cause_detail": "The test expects the page title to contain 'Admin Dashboard', but the actual title is 'Home | MyApp', indicating either:
+  1) The dashboard route doesn't properly set the title to include 'Admin Dashboard', or
+  2) The test is checking the wrong page (e.g., landing/home page instead of the actual dashboard). The URL matches '/dashboard' but the title doesn't match expectations.",
+
+  "fixed_code_snippet": "def test_dashboard_title(page):
+    login(page, 'admin@myapp.com'
+2026-06-25T04:46:19 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Could not parse response as JSON. Raw[:200]: {
+  "root_cause_detail": "The test expects the page title to contain 'Admin Dashboard', but the actual title is 'Home | MyApp', indicating either:
+  1) The dashboard route doesn't properly set the tit
+2026-06-25T04:46:19 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 3, retrying
+2026-06-25T04:46:26 [DEBUG   ] src.services.test_batch.llm_agent: [LLMAgent] Raw response (first 500): {
+  "root_cause_detail": "The test is failing because the API endpoint `/api/v2/payments/charge` is rejecting the request with a 422 Unprocessable Entity status (indicating validation errors) instead of returning a 200 OK. The error message shows the 'card_number' field is marked as required, but the test is providing an empty or invalid value (likely due to a missing or incorrect selector or empty input). The assertion expects a 200 status, but the API returns 422 with validation details.",
+  "
+2026-06-25T04:46:26 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Could not parse response as JSON. Raw[:200]: {
+  "root_cause_detail": "The test is failing because the API endpoint `/api/v2/payments/charge` is rejecting the request with a 422 Unprocessable Entity status (indicating validation errors) instead 
+2026-06-25T04:46:26 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 3, retrying
+2026-06-25T04:47:42 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as selector_broken (confidence=0.92)
+2026-06-25T04:47:42 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-001 type=selector_broken route=heal_selector
+2026-06-25T04:47:42 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as assertion_failure (confidence=0.88)
+2026-06-25T04:47:42 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-002 type=assertion_failure route=llm_agent
+2026-06-25T04:47:42 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as assertion_failure (confidence=0.88)
+2026-06-25T04:47:42 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-003 type=assertion_failure route=llm_agent
+2026-06-25T04:47:42 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as import_error (confidence=0.98)
+2026-06-25T04:47:42 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-004 type=import_error route=validator_only
+2026-06-25T04:47:42 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as selector_broken (confidence=0.92)
+2026-06-25T04:47:42 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-005 type=selector_broken route=heal_selector
+2026-06-25T04:47:47 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-25T04:47:49 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Unparseable LLM response. First 300 chars: {
+  "root_cause_detail": "The test is failing because the API endpoint `/api/v2/payments/charge` is rejecting the request with a 422 status (Unprocessable Entity) due to a missing required field, specifically the `card_number` field. However, the test code is explicitly filling the card number field
+2026-06-25T04:47:49 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 1, retrying
+2026-06-25T04:47:55 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 2
+2026-06-25T04:47:55 [WARNING ] src.services.test_batch.batch_service: [Pipeline] LLM fix invalid: SyntaxError: unterminated string literal (detected at line 1) (<fix>, line 1)
+2026-06-25T04:48:27 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as selector_broken (confidence=0.92)
+2026-06-25T04:48:27 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-001 type=selector_broken route=heal_selector
+2026-06-25T04:48:27 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as assertion_failure (confidence=0.88)
+2026-06-25T04:48:27 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-002 type=assertion_failure route=llm_agent
+2026-06-25T04:48:27 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as assertion_failure (confidence=0.88)
+2026-06-25T04:48:27 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-003 type=assertion_failure route=llm_agent
+2026-06-25T04:48:27 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as import_error (confidence=0.98)
+2026-06-25T04:48:27 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-004 type=import_error route=validator_only
+2026-06-25T04:48:27 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as selector_broken (confidence=0.92)
+2026-06-25T04:48:27 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-005 type=selector_broken route=heal_selector
+2026-06-25T04:48:31 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-25T04:48:34 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-25T04:58:53 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 4 candidates
+2026-06-25T06:11:46 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as assertion_failure (confidence=0.88)
+2026-06-25T06:11:46 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-500 type=assertion_failure route=llm_agent
+2026-06-25T06:11:46 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as assertion_failure (confidence=0.88)
+2026-06-25T06:11:46 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-401 type=assertion_failure route=llm_agent
+2026-06-25T06:11:46 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as assertion_failure (confidence=0.88)
+2026-06-25T06:11:46 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-503 type=assertion_failure route=llm_agent
+2026-06-25T06:11:46 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as timeout (confidence=0.85)
+2026-06-25T06:11:46 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-504 type=timeout route=llm_agent
+2026-06-25T06:11:46 [INFO    ] src.services.test_batch.decision_agent: [DecisionAgent] Classified as unknown (confidence=0.00)
+2026-06-25T06:11:46 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-DB-001 type=unknown route=llm_agent
+2026-06-25T06:11:52 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-25T06:11:52 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Unparseable LLM response. First 300 chars: {
+  "root_cause_detail": "The test is failing because the API endpoint `/api/v2/orders` is throwing a **NullReferenceException** (likely a server-side bug) instead of returning a successful HTTP 201 response. This suggests either:
+  1) The server is not properly handling missing/null data in the pay
+2026-06-25T06:11:52 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 1, retrying
+2026-06-25T06:11:53 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Unparseable LLM response. First 300 chars: {
+  "root_cause_detail": "The test timed out because the API endpoint being called by the `#generate-report` click action is taking too long to respond (Gateway Timeout after 30 seconds). This suggests either the backend service is overloaded, the report generation process is inefficient, or the tes
+2026-06-25T06:11:53 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 1, retrying
+2026-06-25T06:11:53 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Unparseable LLM response. First 300 chars: {
+  "root_cause_detail": "The test is failing because the JWT token used for authentication has expired before the `/profile` endpoint was accessed. This causes the server to return a 401 Unauthorized response with the message 'JWT expired'. The test assumes the token remains valid indefinitely, but
+2026-06-25T06:11:53 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 1, retrying
+2026-06-25T06:11:58 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Unparseable LLM response. First 300 chars: {
+  "root_cause_detail": "The test is failing because the API endpoint `/api/v2/orders` is throwing a **NullReferenceException** (likely a server-side bug where the code tries to access a null object), causing a **500 Internal Server Error** instead of the expected **201 Created** response. This sug
+2026-06-25T06:11:58 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 2, retrying
+2026-06-25T06:11:58 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 2
+2026-06-25T06:12:03 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 3
+2026-06-25T06:12:26 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 2
+2026-06-25T06:12:50 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Unparseable LLM response. First 300 chars: {
+  "root_cause_detail": "The test clicked a payment button (#pay-btn) expecting a successful HTTP 200 response, but the backend payment service was unavailable (returning HTTP 503 Service Unavailable). This suggests either the test environment lacks the payment service dependency or the service is 
+2026-06-25T06:12:50 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 1, retrying
+2026-06-25T06:12:56 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Unparseable LLM response. First 300 chars: {
+  "root_cause_detail": "The test clicked a payment button expecting a successful HTTP 200 response, but the payment service was unavailable (returning HTTP 503). This indicates either the test environment is misconfigured (e.g., payment service down) or the test lacks proper error handling for tra
+2026-06-25T06:12:56 [WARNING ] src.services.test_batch.llm_agent: [LLMAgent] Bad JSON on attempt 2, retrying
+2026-06-25T06:13:02 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 3
+2026-06-25T07:40:31 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-NET-001 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-25T07:40:31 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-SEL-002 type=selector_broken rule=RULE 3 — SELECTOR_BROKEN route=llm_agent
+2026-06-25T07:40:31 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-ASS-003 type=assertion_failure rule=RULE 5 — ASSERTION_FAILURE route=llm_agent
+2026-06-25T07:40:36 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-25T07:40:36 [WARNING ] src.services.test_batch.batch_service: [Pipeline] LLM fix failed syntax validation: SyntaxError: unexpected indent (<fix>, line 1)
+2026-06-25T07:40:36 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-25T07:40:36 [WARNING ] src.services.test_batch.batch_service: [Pipeline] LLM fix failed syntax validation: SyntaxError: unexpected indent (<fix>, line 1)
+2026-06-25T07:40:54 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-NET-001 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-25T07:40:54 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-SEL-002 type=selector_broken rule=RULE 3 — SELECTOR_BROKEN route=llm_agent
+2026-06-25T07:40:54 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-ASS-003 type=assertion_failure rule=RULE 5 — ASSERTION_FAILURE route=llm_agent
+2026-06-25T07:40:58 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-25T07:40:58 [WARNING ] src.services.test_batch.batch_service: [Pipeline] LLM fix failed syntax validation: SyntaxError: unexpected indent (<fix>, line 1)
+2026-06-25T07:40:58 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-25T07:40:58 [WARNING ] src.services.test_batch.batch_service: [Pipeline] LLM fix failed syntax validation: SyntaxError: unexpected indent (<fix>, line 1)
+2026-06-25T07:44:10 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#login-btn' broken=True
+2026-06-25T07:44:10 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#username' broken=True
+2026-06-25T07:44:10 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#password' broken=True
+2026-06-25T07:44:10 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#forgot-link' broken=True
+2026-06-25T07:44:10 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 1 candidates
+2026-06-25T07:44:50 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#login-btn' broken=True
+2026-06-25T07:44:50 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#login-form' broken=True
+2026-06-25T07:44:50 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 3 candidates
+2026-06-25T07:48:53 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#login-btn' broken=True
+2026-06-25T07:48:53 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#username' broken=True
+2026-06-25T07:48:53 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#password' broken=True
+2026-06-25T07:48:54 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#forgot-link' broken=True
+2026-06-25T07:48:54 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#login-form' broken=True
+2026-06-25T07:48:54 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 0 candidates
+2026-06-25T07:58:25 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#main-nav' broken=True
+2026-06-25T07:58:25 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#brand-logo' broken=True
+2026-06-25T07:58:25 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#nav-home' broken=True
+2026-06-25T07:58:25 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#nav-reports' broken=True
+2026-06-25T07:58:25 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#nav-settings' broken=True
+2026-06-25T07:58:25 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#main-content' broken=True
+2026-06-25T07:58:25 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#stats-card' broken=True
+2026-06-25T07:58:25 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#stats-title' broken=True
+2026-06-25T07:58:25 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#stats-desc' broken=True
+2026-06-25T07:58:25 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#search-form' broken=True
+2026-06-25T07:58:25 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#search-input' broken=True
+2026-06-25T07:58:25 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#search-btn' broken=True
+2026-06-25T07:58:25 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#data-table' broken=True
+2026-06-25T07:58:25 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#prev-btn' broken=True
+2026-06-25T07:58:25 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#next-btn' broken=True
+2026-06-25T07:58:25 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#open-modal-btn' broken=True
+2026-06-25T07:58:25 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#page-indicator' broken=True
+2026-06-25T07:59:32 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 106 candidates
+2026-06-25T08:43:36 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 4 candidates
+2026-06-25T09:48:14 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 4 candidates
+2026-06-25T11:21:34 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 4 candidates; processing 4
+2026-06-25T11:55:27 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 18 candidates; processing 10
+2026-06-25T12:21:44 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 18 candidates; processing 10
+2026-06-26T05:05:42 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 18 candidates; processing 10
+2026-06-26T05:28:39 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 18 candidates; processing 10
+2026-06-26T05:31:35 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 18 candidates; processing 10
+2026-06-26T05:33:21 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 18 candidates; processing 10
+2026-06-26T06:11:26 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-500 type=assertion_failure rule=RULE 5 — ASSERTION_FAILURE route=llm_agent
+2026-06-26T06:11:27 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-401 type=assertion_failure rule=RULE 5 — ASSERTION_FAILURE route=llm_agent
+2026-06-26T06:11:27 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-503 type=assertion_failure rule=RULE 5 — ASSERTION_FAILURE route=llm_agent
+2026-06-26T06:11:27 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-504 type=timeout rule=RULE 4 — TIMEOUT route=llm_agent
+2026-06-26T06:11:27 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-DB-001 type=database_error rule=RULE 6 — DATABASE_ERROR route=no_fix
+2026-06-26T06:11:31 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T06:11:39 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T06:11:49 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T06:11:52 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T06:13:21 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 18 broken selectors (all will be healed)
+2026-06-26T06:14:12 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 3 broken selectors (all will be healed)
+2026-06-26T07:23:46 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 3 broken selectors (all will be healed)
+2026-06-26T07:24:21 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#root' broken=True
+2026-06-26T07:24:21 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='[data-testid="App"]' broken=True
+2026-06-26T07:24:22 [INFO    ] src.services.compare_service: [Compare] BROKEN selector='#toaster-portal' broken=True
+2026-06-26T07:24:22 [INFO    ] src.services.compare_service: [Compare] OK selector='#ulj-login' broken=False
+2026-06-26T07:24:22 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 0 broken selectors (all will be healed)
+2026-06-26T07:32:20 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 10 broken selectors (all will be healed)
+2026-06-26T07:35:06 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 10 broken selectors (all will be healed)
+2026-06-26T07:36:50 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 10 broken selectors (all will be healed)
+2026-06-26T07:38:52 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 10 broken selectors (all will be healed)
+2026-06-26T07:39:21 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 10 broken selectors (all will be healed)
+2026-06-26T07:46:03 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 10 broken selectors (all will be healed)
+2026-06-26T08:04:05 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-500 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T08:04:05 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-401 type=auth_failure rule=RULE 2 — AUTH_FAILURE route=no_fix
+2026-06-26T08:04:05 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-503 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T08:04:05 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-504 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T08:04:05 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-DB-001 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T08:05:23 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-500 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T08:05:23 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-401 type=auth_failure rule=RULE 2 — AUTH_FAILURE route=no_fix
+2026-06-26T08:05:23 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-503 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T08:05:23 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-504 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T08:05:23 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-DB-001 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T08:05:56 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-500 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T08:05:56 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-SEL type=selector_broken rule=RULE 3 — SELECTOR_BROKEN route=heal_selector
+2026-06-26T08:08:00 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-500 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T08:08:00 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-401 type=auth_failure rule=RULE 2 — AUTH_FAILURE route=no_fix
+2026-06-26T08:08:00 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-SEL type=selector_broken rule=RULE 3 — SELECTOR_BROKEN route=heal_selector
+2026-06-26T08:08:00 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-IMPORT type=syntax_import_error rule=RULE 8 — SYNTAX_OR_IMPORT_ERROR route=validator_only
+2026-06-26T09:09:23 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-500 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T09:09:23 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-401 type=auth_failure rule=RULE 2 — AUTH_FAILURE route=no_fix
+2026-06-26T09:09:23 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-503 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T09:09:23 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-504 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T09:09:23 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-DB-001 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T09:15:13 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-500 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T09:15:13 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-401 type=auth_failure rule=RULE 2 — AUTH_FAILURE route=no_fix
+2026-06-26T09:15:13 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-SEL type=selector_broken rule=RULE 3 — SELECTOR_BROKEN route=heal_selector
+2026-06-26T09:15:20 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T09:15:20 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-401
+2026-06-26T09:15:20 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T09:15:20 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-500
+2026-06-26T09:15:23 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T09:15:23 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-SEL
+2026-06-26T09:23:24 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-500 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T09:23:25 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-401 type=auth_failure rule=RULE 2 — AUTH_FAILURE route=no_fix
+2026-06-26T09:23:25 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-SEL type=selector_broken rule=RULE 3 — SELECTOR_BROKEN route=heal_selector
+2026-06-26T09:23:29 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T09:23:29 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-500
+2026-06-26T09:23:29 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T09:23:30 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-SEL
+2026-06-26T09:23:30 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T09:23:30 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-401
+2026-06-26T09:30:25 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-HARD-001 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T09:30:30 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T09:30:30 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-HARD-001
+2026-06-26T09:45:13 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-HARD-001 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T09:45:33 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T09:45:33 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-HARD-001
+2026-06-26T09:54:08 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-HARD-001 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T09:54:31 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T09:54:31 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-HARD-001
+2026-06-26T10:04:25 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-HARD-002 type=selector_broken rule=RULE 3 — SELECTOR_BROKEN route=heal_selector
+2026-06-26T10:04:35 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T10:04:35 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-HARD-002
+2026-06-26T10:05:23 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-HARD-003 type=auth_failure rule=RULE 2 — AUTH_FAILURE route=no_fix
+2026-06-26T10:05:29 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T10:05:29 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-HARD-003
+2026-06-26T10:05:49 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-HARD-004 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T10:06:02 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T10:06:02 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-HARD-004
+2026-06-26T10:06:12 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-HARD-005 type=selector_broken rule=RULE 3 — SELECTOR_BROKEN route=heal_selector
+2026-06-26T10:06:21 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T10:06:21 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-HARD-005
+2026-06-26T10:10:45 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-HARD-005 type=assertion_failure rule=RULE 5 — ASSERTION_FAILURE route=llm_agent
+2026-06-26T10:10:51 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T10:10:51 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-HARD-005
+2026-06-26T10:10:52 [WARNING ] src.services.test_batch.batch_service: [Pipeline] LLM fix failed syntax validation: SyntaxError: unexpected indent (<fix>, line 1)
+2026-06-26T10:20:18 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-001 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T10:20:19 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-002 type=assertion_failure rule=RULE 5 — ASSERTION_FAILURE route=llm_agent
+2026-06-26T10:20:19 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-003 type=auth_failure rule=RULE 2 — AUTH_FAILURE route=no_fix
+2026-06-26T10:20:21 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T10:20:21 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-003
+2026-06-26T10:20:21 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T10:20:21 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-001
+2026-06-26T10:20:22 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T10:20:22 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-002
+2026-06-26T10:22:18 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-HARD-005 type=assertion_failure rule=RULE 5 — ASSERTION_FAILURE route=llm_agent
+2026-06-26T10:22:22 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T10:22:22 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-HARD-005
+2026-06-26T10:23:31 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-HARD-001 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T10:23:33 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T10:23:33 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-HARD-001
+2026-06-26T10:26:32 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-HARD-004 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T10:26:37 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T10:26:37 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-HARD-004
+2026-06-26T10:26:44 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-HARD-003 type=auth_failure rule=RULE 2 — AUTH_FAILURE route=no_fix
+2026-06-26T10:26:46 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T10:26:46 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-HARD-003
+2026-06-26T10:27:55 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-HARD-003 type=auth_failure rule=RULE 2 — AUTH_FAILURE route=no_fix
+2026-06-26T10:27:58 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T10:27:58 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-HARD-003
+2026-06-26T10:28:18 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-HARD-002 type=selector_broken rule=RULE 3 — SELECTOR_BROKEN route=heal_selector
+2026-06-26T10:28:20 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T10:28:20 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-HARD-002
+2026-06-26T10:28:32 [INFO    ] src.services.test_batch.batch_service: [Pipeline] case=TC-HARD-001 type=backend_api_failure rule=RULE 1 — BACKEND_API_FAILURE route=no_fix
+2026-06-26T10:28:35 [INFO    ] src.services.test_batch.llm_agent: [LLMAgent] Fix generated on attempt 1
+2026-06-26T10:28:35 [INFO    ] src.services.test_batch.batch_service: [Diagnostic] Valid diagnostic on attempt 1 for TC-HARD-001
+2026-06-26T11:57:41 [INFO    ] src.services.compare_service: [Compare] Auto-discovered 10 broken selectors (all will be healed)

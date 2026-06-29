@@ -1,0 +1,2302 @@
+================================================================================
+  AI-HEALER — COMPLETE ARCHITECTURE AND WORKFLOW DOCUMENT
+  Version 2.0 | Audience: Clients, Managers, Developers, QA, DevOps
+================================================================================
+
+HOW TO READ THIS DOCUMENT
+--------------------------
+Every claim in this document is labelled:
+
+  [CONFIRMED]  — Directly observed in the project source code.
+  [INFERRED]   — Reasonable conclusion from evidence, clearly reasoned.
+  [PROPOSED]   — Architectural recommendation not yet built. Explains why.
+
+Short sentences. Plain words. No jargon without explanation.
+When a technical term appears, it is explained on the same line.
+
+
+================================================================================
+SECTION 1 — WHAT IS AI-HEALER?
+================================================================================
+
+AI-Healer is a software system that fixes broken automated tests automatically.
+
+Here is the problem it solves.
+
+When a software team builds a web application, they also write automated tests.
+These tests click buttons, fill in forms, and check that the app works correctly.
+To do this, tests use "selectors" — small pieces of text that tell the test
+where to find a button or a field on the page.
+
+Example selector:   #login-btn
+This means:         Find the element with the ID "login-btn".
+
+When a developer changes the front end — even a small change like renaming a
+button's ID from "login-btn" to "loginButton" — every test that used the old
+selector breaks. The test cannot find the button. It fails.
+
+This is an extremely common and frustrating problem in software teams.
+Developers move fast. Front-end changes happen constantly. Tests break.
+QA engineers spend hours finding and fixing the broken selectors by hand.
+
+AI-Healer automates this work.
+
+It compares the old version of the page with the new version.
+It finds exactly which selectors broke and why.
+It suggests working replacements.
+It explains the change in plain English.
+It can even rewrite the broken code automatically.
+
+The system uses a combination of:
+  - Rule-based logic (fast, no AI needed for simple renames)
+  - Machine learning models (trained on selector patterns)
+  - Local AI (Mistral 7B — a large language model that runs on your own server)
+  - Cloud AI fallback (Google Gemini, OpenAI GPT-4 — used when local AI is busy)
+
+
+================================================================================
+SECTION 2 — SYSTEM ARCHITECTURE (THE BIG PICTURE)
+================================================================================
+
+[CONFIRMED] The system is made of these major parts:
+
+  1. API Server         — Accepts requests from clients. Built with FastAPI.
+                          FastAPI is a Python framework for building APIs quickly
+                          and reliably. It validates every request automatically.
+
+  2. PostgreSQL         — The main database. Stores pages, selectors, jobs,
+                          and results permanently.
+
+  3. Redis              — A fast in-memory store. Used as a message broker.
+                          A message broker is like a postal service — it delivers
+                          tasks to background workers.
+
+  4. Celery Workers     — Background processes that do heavy work without
+                          making the user wait. One worker handles crawling,
+                          one handles healing, one handles analysis.
+
+  5. Local AI Model     — Mistral 7B Instruct. A large language model that
+                          runs entirely on your own server. No data leaves
+                          your network. Fast and free after setup.
+
+  6. Cloud AI Fallback  — Google Gemini 2.5 Flash and OpenAI GPT-4.
+                          Used automatically when the local model is unavailable.
+
+  7. Playwright Browser — A headless browser (invisible browser) used to
+                          crawl live web pages and capture their HTML.
+
+  8. ChromaDB           — A vector database. A vector database stores text as
+                          mathematical patterns, making it easy to search for
+                          "similar" content. [INFERRED: Used for semantic search
+                          on chunks. Not yet deeply integrated into healing.]
+
+
+HOW THESE PARTS CONNECT:
+
+  Client (Postman / Frontend / CI Pipeline)
+       |
+       | HTTP Request
+       v
+  FastAPI API Server  (port 8000)
+       |
+       |-- Validates request
+       |-- Checks API key
+       |-- Routes to correct handler
+       |
+       v
+  Business Logic Layer
+       |
+       |-- For simple/fast operations: runs synchronously, returns result
+       |-- For heavy operations: creates Job, hands off to Celery
+       |
+       v                               v
+  Synchronous Response            Redis (message broker)
+  (returned immediately)               |
+                                       v
+                                  Celery Worker
+                                       |
+                                       |-- Crawls pages (Playwright)
+                                       |-- Runs AI pipeline
+                                       |-- Writes results to DB
+                                       |
+                                       v
+                                  PostgreSQL (permanent storage)
+                                       |
+                                       v
+                                  Client polls GET /jobs/{job_id}
+                                  and retrieves result when ready
+
+
+INFRASTRUCTURE LAYOUT:
+
+  [CONFIRMED from docker-compose.yml]
+
+  Container: db               → PostgreSQL 16 database
+  Container: pgadmin          → Visual database browser (port 5050)
+  Container: redis            → Message broker and task results store
+  Container: api              → FastAPI server (port 8000)
+  Container: worker-ingestion → Celery worker for crawling web pages
+  Container: worker-healing   → Celery worker for AI healing pipeline
+
+  All containers share the same network.
+  The models folder (D:\AI-Healer\models\) is mounted into api and worker-healing
+  so the local AI model is shared without duplication.
+
+
+================================================================================
+SECTION 3 — AUTHENTICATION AND SECURITY
+================================================================================
+
+[CONFIRMED] Every endpoint except the health check requires an API key.
+
+How to authenticate:
+
+  Option A (recommended):   X-API-Key: your-api-key-here
+  Option B (alternative):   Authorization: Bearer your-api-key-here
+
+If the key is missing or wrong, the API returns:
+  HTTP 403 Forbidden
+  { "detail": "Invalid or missing API key" }
+
+[CONFIRMED] The API key is stored in the .env file as API_KEY=...
+It is never visible in the response or in logs.
+
+[CONFIRMED] File path inputs (when sending HTML file paths) are validated
+against an allowlist called ALLOWED_HTML_DIRS. This prevents an attacker from
+tricking the server into reading sensitive files outside the data directory.
+This protection is called "path traversal prevention."
+
+
+================================================================================
+SECTION 4 — PART 1: THE COMPARE AND HEAL API (EXISTING SYSTEM)
+================================================================================
+
+--------------------------------------------------------------------------------
+4.1  BUSINESS PROBLEM
+--------------------------------------------------------------------------------
+
+[CONFIRMED + INFERRED]
+
+Every software team that does automated UI testing faces this cycle:
+
+  1. Developer ships new front end.
+  2. Tests fail because selectors broke.
+  3. QA engineer reads the error, opens the browser, compares old and new page.
+  4. QA engineer manually finds the new selector.
+  5. QA engineer updates the test.
+  6. Repeat for every broken selector.
+
+On a large project with hundreds of tests, this can take days.
+It blocks releases. It wastes skilled engineers on repetitive work.
+
+AI-Healer solves this by automating steps 2 through 5.
+
+Business value:
+  - Faster releases (tests heal automatically instead of blocking the pipeline)
+  - Lower QA cost (engineers focus on new features, not selector hunting)
+  - Fewer production bugs (tests run again quickly, catching real issues sooner)
+  - Better developer experience (no blame between frontend and QA)
+
+
+--------------------------------------------------------------------------------
+4.2  ARCHITECTURE OF THE COMPARE AND HEAL API
+--------------------------------------------------------------------------------
+
+[CONFIRMED from src/api/v1/compare.py and src/services/compare_service.py]
+
+There are three entry points for the same core pipeline:
+
+  POST /api/v1/compare/selectors    — Send HTML as text in JSON body
+  POST /api/v1/compare/html         — Same, but also supports server file paths
+  POST /api/v1/compare/html/upload  — Upload two HTML files directly
+
+All three call the same internal function: compare_and_find_broken()
+
+Here is the full architecture, layer by layer:
+
+  LAYER 1: API Entry Point
+  -------------------------
+  Client sends a request with:
+    - previous_html  (the old page HTML — when everything worked)
+    - current_html   (the new page HTML — after the front end changed)
+    - selectors[]    (optional list of specific selectors to check)
+    - framework      (playwright / selenium / cypress — affects code snippets)
+    - auto_discover  (should the engine also find selectors it was not told about?)
+
+  LAYER 2: Request Validation
+  ----------------------------
+  FastAPI checks:
+    - Are required fields present?
+    - Are data types correct? (string, boolean, etc.)
+    - Is the API key valid?
+  If anything is wrong, it returns HTTP 422 with a description of the problem.
+  No processing happens if validation fails.
+
+  LAYER 3: HTML Preprocessing
+  ----------------------------
+  Raw HTML from real web pages contains a lot of noise:
+    - JavaScript code (not relevant to structure)
+    - CSS style blocks
+    - Tracking pixels (invisible 1x1 images for analytics)
+    - Auto-generated CSS class names that change every build
+      (used by libraries like styled-components and Emotion)
+
+  The normalizer removes only the noise.
+  It is careful to keep all semantic HTML — the actual content and structure.
+  This makes the comparison more accurate.
+
+  [CONFIRMED] The normalizer uses BeautifulSoup (a Python HTML parser) and lxml.
+  It uses specific patterns to identify and remove only provably auto-generated
+  CSS tokens. This is a deliberate design choice: it is better to keep too much
+  than to accidentally remove a class that matters.
+
+  LAYER 4: Selector Testing
+  --------------------------
+  For every selector the client provided, the engine tests it against
+  the current HTML. A test means: "Does this selector find any element?"
+
+  CSS selectors are tested using BeautifulSoup's soup.select() method.
+  XPath selectors use lxml's xpath() method.
+
+  Result for each selector:
+    - is_broken: true or false
+    - reason: why it is broken (or why it still works)
+
+  LAYER 5: Auto-Discovery
+  ------------------------
+  [CONFIRMED] When auto_discover is true, the engine extracts "important elements"
+  from the previous HTML automatically. These are:
+    - All form elements (inputs, buttons, selects, textareas)
+    - Interactive elements (links, elements with onclick handlers)
+    - Elements with stable attributes (data-testid, aria-label, role)
+    - Headings (h1 through h6)
+
+  It then tests each of these against the current HTML.
+  This means even selectors the client did not know about are checked.
+  This is especially useful when a developer runs the compare after a deploy
+  and does not yet know which selectors broke.
+
+  LAYER 6: Closest-Match Algorithm
+  ----------------------------------
+  For every broken selector, the engine tries to find the same element
+  in the new HTML using a priority-based scoring system.
+
+  [CONFIRMED] Priority order:
+
+    ┌─────────────────────────────┬────────────┬─────────────────────────────┐
+    │ Attribute                   │ Confidence │ Reason                      │
+    ├─────────────────────────────┼────────────┼─────────────────────────────┤
+    │ data-testid                 │   0.97     │ Purpose-built for testing   │
+    │ data-cy or data-test        │   0.95     │ Testing-specific attributes │
+    │ aria-label                  │   0.95     │ Accessibility — rarely changes│
+    │ Stable element ID           │   0.92     │ IDs that look non-generated │
+    │ name attribute              │   0.90     │ Form field names            │
+    │ Tag + visible text          │   0.75     │ e.g. button "Login"         │
+    │ Tag + type attribute        │   0.60     │ e.g. input[type=submit]     │
+    └─────────────────────────────┴────────────┴─────────────────────────────┘
+
+  This algorithm is fast (no AI needed) and handles simple renames correctly.
+  It is the first line of defense before the AI pipeline is invoked.
+
+  LAYER 7: AI Pipeline (3-Agent System)
+  ---------------------------------------
+  For complex cases — restructured layouts, moved elements, renamed components —
+  the simple algorithm is not enough. The AI pipeline takes over.
+
+  This is explained in full detail in Section 4.3 below.
+
+  LAYER 8: Cloud LLM Fallback
+  ----------------------------
+  [CONFIRMED] If the local AI pipeline is unavailable (model still loading,
+  model download incomplete, GPU out of memory), the system automatically
+  calls a cloud LLM instead.
+
+  Fallback order:   Local Mistral → Google Gemini 2.5 Flash → OpenAI GPT-4
+
+  The cloud LLM receives both HTML pages (up to 80,000 characters each)
+  and is asked to:
+    - Identify what elements changed
+    - Suggest working replacement selectors
+    - Explain the root cause in plain English
+
+  The client always gets a response. The fallback is invisible to the caller.
+
+  LAYER 9: Database Persistence
+  ------------------------------
+  [CONFIRMED from src/services/compare_service.py]
+
+  After analysis, the system saves:
+
+    Snapshots      — Both HTML pages are stored with a content hash (DOM hash).
+                     If the same page was already stored, it is reused (dedup).
+
+    Job record     — A record of this comparison with status "success".
+
+    Selectors      — Each selector is saved or updated in the selectors table.
+                     Status is updated to "broken" or "healthy".
+
+    SelectorStates — A record of each selector's health at this specific snapshot.
+                     This builds a history over time.
+
+    Patches        — For each broken selector that was healed, a patch record
+                     stores the old value, new value, strategy, and confidence.
+
+  All writes happen in a single database transaction.
+  Either all records are saved, or none are (atomic operation).
+
+  LAYER 10: Response Assembly
+  ----------------------------
+  The system assembles the final response with:
+    - Summary counts (total_checked, broken_count, healthy_count)
+    - Per-selector results with all details
+    - An AI-written summary of the overall changes
+    - A structural diff summary (how many elements changed)
+
+  The response is returned as JSON.
+
+
+--------------------------------------------------------------------------------
+4.3  THE 3-AGENT AI PIPELINE (DETAILED)
+--------------------------------------------------------------------------------
+
+[CONFIRMED from src/agents/]
+
+This is the most important internal component of the system.
+It is a pipeline of three specialized AI agents that work in sequence.
+
+Think of it like an investigation team:
+
+  Agent 1: The Investigator — gathers facts, no AI needed
+  Agent 2: The Healer      — uses AI to generate the fix
+  Agent 3: The Validator   — checks the fix actually works
+
+---------------------------------------
+AGENT 1: InvestigatorAgent
+---------------------------------------
+
+What it does:
+  Prepares a detailed briefing packet for each broken selector.
+  It does NOT use any AI or LLM. It uses pure code (BeautifulSoup) to
+  extract structured information from the HTML.
+
+For each broken selector, it collects:
+
+  - The element as it appeared in the OLD HTML
+    (What were we looking for before?)
+
+  - The parent chain — up to 3 levels of surrounding HTML
+    (What was the structure around this element?)
+
+  - The form ancestor — if this element was inside a form,
+    the full form HTML is captured
+    (Forms are important context for AI reasoning)
+
+  - Sibling elements — elements next to this one in the old HTML
+    (Helps identify the element by its neighbours)
+
+  - Candidate elements in the NEW HTML
+    (Elements that look similar to what was there before)
+
+  - DOM observations — a structured text summary of what changed
+
+Why no AI here?
+  Extraction is a mechanical task. Using AI for it wastes time and money.
+  The investigator runs in milliseconds.
+  Its job is to produce a tight, focused briefing (2-3KB per selector)
+  so that the Healer Agent's prompt stays small and focused.
+
+---------------------------------------
+AGENT 2: HealerAgent
+---------------------------------------
+
+What it does:
+  Reads the investigator's briefing and generates a healing suggestion.
+  This is where the local Mistral 7B model is used.
+
+Input:
+  - The investigator's briefing (what changed, candidates in new HTML)
+  - Both full HTML pages (for broader context)
+  - The broken selector
+
+The prompt is kept under 2,500 tokens per selector.
+This is important because Mistral 7B works best with tight, focused prompts.
+
+Output (as structured JSON):
+
+  suggested_selector  — The replacement selector to use
+  root_cause          — Category: "id renamed" | "class changed" |
+                        "element moved" | "removed" | "restructured"
+  confidence          — A number from 0.0 to 1.0
+  test_diagnostic     — A plain-English paragraph explaining what changed
+                        and what the QA engineer should do
+
+[CONFIRMED] The healer uses retry logic.
+If the validator rejects its suggestion, the validator's error message
+is added to the prompt, and the healer tries again with a different approach.
+Maximum 3 attempts per selector.
+
+---------------------------------------
+AGENT 3: ValidatorAgent
+---------------------------------------
+
+What it does:
+  Takes the healer's suggested selector and checks whether it actually works.
+  Uses BeautifulSoup — no AI, just code.
+
+Checks performed in order:
+
+  1. Is the selector non-empty?
+  2. Does it use pseudo-selectors like :contains() that are not supported?
+     (These look valid but fail at runtime)
+  3. Does it contain auto-generated hash tokens that will change next build?
+     (A selector with a hash class is fragile even if it works today)
+  4. Does soup.select(suggested_selector) return at least one element?
+     (The fundamental test — does it match something in the current page?)
+  5. If it matches more than 10 elements, a uniqueness warning is logged.
+     (Too many matches means the selector is not specific enough)
+
+If any check fails:
+  The validator creates an error message describing exactly what went wrong.
+  It passes this error back to the Healer Agent.
+  The Healer tries again with this feedback.
+  Maximum 3 retry loops per selector.
+
+If the selector passes:
+  Validation status is set to "valid" and the pipeline moves on.
+
+---------------------------------------
+PIPELINE ORCHESTRATOR
+---------------------------------------
+
+[CONFIRMED from src/agents/pipeline.py]
+
+A coordinator runs the three agents in sequence for all broken selectors.
+
+It also:
+  - Saves every step's output to disk as artifacts
+    Location: data/agents/<run_id>/
+    This creates a full audit trail for debugging
+  - Assigns a unique run_id to every pipeline invocation
+  - Measures time taken per step
+  - Reports failures clearly so the compare service can decide to fall back
+
+The run_id allows support engineers to replay and inspect exactly what the
+AI did for any historical healing session.
+
+---------------------------------------
+LOCAL AI MODEL MANAGEMENT
+---------------------------------------
+
+[CONFIRMED from src/agents/model_manager.py]
+
+The ModelManager is a singleton (one instance shared by the entire server).
+It handles downloading and loading the Mistral model.
+
+On server startup:
+  1. Checks which models are already fully downloaded in models/
+  2. If Mistral 12B (Nemo) is fully downloaded, loads that (better quality)
+  3. If only Mistral 7B is downloaded, loads that
+  4. If nothing is downloaded, starts downloading Mistral 7B in background
+  5. Loading happens in a background thread — the API does not wait
+
+Loading strategy (tries in order, uses best available):
+  a. 4-bit quantization with bitsandbytes + CUDA GPU (fastest, smallest memory)
+  b. float16 on CUDA GPU (good quality, moderate memory)
+  c. float32 on CPU (slowest, but always works)
+
+[CONFIRMED] Model inference (actually generating text) runs in a thread pool
+executor. This means it never blocks the FastAPI event loop. Other API
+requests can be served while the model is thinking.
+
+
+--------------------------------------------------------------------------------
+4.4  END-TO-END WORKFLOW: COMPARE API
+--------------------------------------------------------------------------------
+
+Here is the complete journey of a single request, shown as a simple diagram:
+
+  ┌─────────────────────────────────────────────────────────┐
+  │                         CLIENT                          │
+  │  QA engineer sends: old HTML + new HTML + selector list │
+  └──────────────────────────┬──────────────────────────────┘
+                             │
+                             ▼
+  ┌─────────────────────────────────────────────────────────┐
+  │                  API (FastAPI)                          │
+  │  Check API key → Validate request → Route to handler   │
+  └──────────────────────────┬──────────────────────────────┘
+                             │
+                             ▼
+  ┌─────────────────────────────────────────────────────────┐
+  │              HTML PREPROCESSING                         │
+  │  Remove scripts, styles, tracking pixels, hash classes  │
+  │  Keep all semantic HTML (the real content)             │
+  └──────────────────────────┬──────────────────────────────┘
+                             │
+                             ▼
+  ┌─────────────────────────────────────────────────────────┐
+  │           BROKEN SELECTOR DETECTION                     │
+  │  Test each selector against new HTML                    │
+  │  Mark each one: BROKEN or HEALTHY                      │
+  │  Auto-discover additional selectors if enabled         │
+  └──────────────────────────┬──────────────────────────────┘
+                             │ (only broken selectors continue)
+                             ▼
+  ┌─────────────────────────────────────────────────────────┐
+  │           CLOSEST-MATCH ALGORITHM                       │
+  │  Scan new HTML for elements that look like the old one  │
+  │  Score each candidate by attribute priority             │
+  │  High confidence? Propose as fix without AI            │
+  └──────────────────────────┬──────────────────────────────┘
+                             │ (complex cases only)
+                             ▼
+  ┌─────────────────────────────────────────────────────────┐
+  │              AI ANALYSIS (3-AGENT PIPELINE)             │
+  │                                                         │
+  │  InvestigatorAgent → gather DOM context (no AI, fast)  │
+  │          ↓                                              │
+  │  HealerAgent → Mistral 7B inference (1-15s)            │
+  │          ↓                                              │
+  │  ValidatorAgent → test suggested selector (no AI, fast)│
+  │          ↓                                              │
+  │  Retry loop (max 3 attempts if validation fails)       │
+  └──────────────────────────┬──────────────────────────────┘
+                             │ (if local AI unavailable)
+                             ▼
+  ┌─────────────────────────────────────────────────────────┐
+  │           CLOUD AI FALLBACK                             │
+  │  Gemini 2.5 Flash → OpenAI GPT-4                       │
+  │  Only used when local model is unavailable              │
+  └──────────────────────────┬──────────────────────────────┘
+                             │
+                             ▼
+  ┌─────────────────────────────────────────────────────────┐
+  │           DATABASE PERSISTENCE                          │
+  │  Save: Snapshots, Job, Selectors, SelectorStates,      │
+  │        Patches — all in one atomic transaction          │
+  └──────────────────────────┬──────────────────────────────┘
+                             │
+                             ▼
+  ┌─────────────────────────────────────────────────────────┐
+  │           RESPONSE ASSEMBLY                             │
+  │  Build JSON: counts + per-selector results +           │
+  │              AI summary + structural diff              │
+  └──────────────────────────┬──────────────────────────────┘
+                             │
+                             ▼
+  ┌─────────────────────────────────────────────────────────┐
+  │                       CLIENT                            │
+  │  Receives complete analysis in 2-20 seconds            │
+  └─────────────────────────────────────────────────────────┘
+
+
+DETAILED STEP TIMINGS:
+
+  Step                           Typical Time
+  ─────────────────────────────────────────────────────────
+  Authentication                 < 1ms
+  Request validation             < 5ms
+  HTML preprocessing             10–50ms
+  Selector testing               5–20ms
+  Auto-discovery                 20–100ms (if enabled)
+  Closest-match algorithm        10–30ms per broken selector
+  InvestigatorAgent              < 100ms (pure code)
+  HealerAgent (Mistral 7B)       1–15s per selector
+  ValidatorAgent                 < 50ms (pure code)
+  Cloud LLM fallback             2–8s (if needed)
+  Database persistence           50–200ms
+  Response assembly              < 5ms
+  ─────────────────────────────────────────────────────────
+  TOTAL (typical)                2–20 seconds
+
+
+EXAMPLE CLIENT REQUEST:
+
+  POST /api/v1/compare/selectors
+  X-API-Key: your-api-key
+
+  {
+    "previous_html": "<!DOCTYPE html><html>...(old page)...</html>",
+    "current_html":  "<!DOCTYPE html><html>...(new page)...</html>",
+    "selectors": [
+      { "name": "Login Button", "selector": "#login-btn" },
+      { "name": "Email Field",  "selector": "#email" }
+    ],
+    "framework": "playwright",
+    "auto_discover": true
+  }
+
+
+EXAMPLE CLIENT RESPONSE:
+
+  HTTP 200 OK
+
+  {
+    "compare_id": "job-uuid-1234",
+    "total_checked": 4,
+    "broken_count": 1,
+    "healthy_count": 3,
+    "results": [
+      {
+        "name": "Login Button",
+        "original_selector": "#login-btn",
+        "is_broken": true,
+        "root_cause": "id renamed",
+        "suggested_selector": "#loginButton",
+        "confidence": 0.95,
+        "suggested_code": "page.click('#loginButton')",
+        "test_diagnostic": "The login button ID was renamed from
+          'login-btn' to 'loginButton'. Update your test selector.",
+        "source": "explicit"
+      },
+      {
+        "name": "Email Field",
+        "original_selector": "#email",
+        "is_broken": false,
+        "confidence": 1.0,
+        "source": "explicit"
+      }
+    ],
+    "ai_summary": "1 selector broke. The login button ID was renamed.",
+    "html_change_summary": "2 elements modified"
+  }
+
+
+--------------------------------------------------------------------------------
+4.5  SEQUENCE DIAGRAM — COMPARE API
+--------------------------------------------------------------------------------
+
+  Client
+    |
+    |  POST /compare/selectors
+    v
+  FastAPI Router
+    |
+    |  check API key → reject if invalid
+    |  validate body → reject if malformed
+    v
+  compare_and_find_broken()
+    |
+    |  normalize previous_html
+    |  normalize current_html
+    |
+    |  for each selector:
+    |    test against current_html
+    |    if broken: add to broken_list
+    |
+    |  if auto_discover=true:
+    |    extract important elements from previous_html
+    |    test each against current_html
+    |
+    |  for each broken selector:
+    |    run closest-match algorithm
+    |
+    |  try AgentPipeline.run()
+    |    |
+    |    | InvestigatorAgent → gather DOM context
+    |    | HealerAgent       → Mistral 7B inference
+    |    | ValidatorAgent    → CSS validation + retry
+    |    |
+    |  on pipeline failure or unavailability:
+    |    call _llm_analyze() → Gemini / OpenAI
+    |
+    v
+  _persist_compare_result()
+    |
+    |  upsert Snapshots
+    |  create Job
+    |  upsert Selectors
+    |  create SelectorStates
+    |  create Patches
+    |  commit transaction
+    |
+    v
+  Build CompareResponse
+    |
+    v
+  Client ← HTTP 200 + JSON response
+
+
+--------------------------------------------------------------------------------
+4.6  REQUEST STRUCTURE — COMPARE API
+--------------------------------------------------------------------------------
+
+[CONFIRMED from src/api/v1/compare.py and Pydantic schemas]
+
+  ┌──────────────────────┬──────────┬──────────┬────────────────────────────────┐
+  │ Field                │ Type     │ Required │ Description                    │
+  ├──────────────────────┼──────────┼──────────┼────────────────────────────────┤
+  │ previous_html        │ string   │ YES      │ Full HTML when selectors worked │
+  │ current_html         │ string   │ YES      │ Full HTML after the change     │
+  │ selectors            │ array    │ NO       │ List of selectors to verify    │
+  │ selectors[].name     │ string   │ YES*     │ Label for this selector        │
+  │ selectors[].selector │ string   │ YES*     │ CSS or XPath selector string   │
+  │ selectors[].selector_type│string│ NO       │ "css" | "xpath" | "text"       │
+  │ url                  │ string   │ NO       │ Page URL (used as metadata)    │
+  │ framework            │ string   │ NO       │ playwright | selenium | cypress │
+  │ auto_discover        │ boolean  │ NO       │ Auto-find selectors. Default:  │
+  │                      │          │          │ true. Recommended: true        │
+  └──────────────────────┴──────────┴──────────┴────────────────────────────────┘
+  (*required if selectors array is used)
+
+
+--------------------------------------------------------------------------------
+4.7  RESPONSE STRUCTURE — COMPARE API
+--------------------------------------------------------------------------------
+
+[CONFIRMED from src/services/compare_service.py and schema files]
+
+Top-Level Fields:
+
+  ┌─────────────────────┬──────────┬────────────────────────────────────────────┐
+  │ Field               │ Type     │ Description                                │
+  ├─────────────────────┼──────────┼────────────────────────────────────────────┤
+  │ compare_id          │ string   │ UUID of the database Job record            │
+  │ url                 │ string   │ The URL provided in the request (or null)  │
+  │ framework           │ string   │ The framework provided (or null)           │
+  │ total_checked       │ integer  │ Total selectors evaluated                  │
+  │ broken_count        │ integer  │ How many selectors failed                  │
+  │ healthy_count       │ integer  │ How many selectors still work              │
+  │ results             │ array    │ One result object per selector evaluated   │
+  │ ai_summary          │ string   │ AI-written summary of overall changes      │
+  │ html_change_summary │ string   │ Technical summary of structural changes    │
+  └─────────────────────┴──────────┴────────────────────────────────────────────┘
+
+Per-Selector Result Fields (results[]):
+
+  ┌──────────────────────────┬─────────┬──────────────────────────────────────────┐
+  │ Field                    │ Type    │ Description                              │
+  ├──────────────────────────┼─────────┼──────────────────────────────────────────┤
+  │ name                     │ string  │ The label you gave this selector         │
+  │ original_selector        │ string  │ The selector you submitted, unchanged    │
+  │ is_broken                │ boolean │ TRUE = fails. FALSE = still works        │
+  │ reason                   │ string  │ One-line technical explanation           │
+  │ root_cause               │ string  │ id renamed | class changed | element     │
+  │                          │         │ moved | removed | restructured           │
+  │ suggested_selector       │ string  │ AI-recommended replacement selector      │
+  │ confidence               │ float   │ 0.0 to 1.0. Above 0.9 = use it.        │
+  │ previous_element_html    │ string  │ Raw HTML of element in old page          │
+  │ current_best_match_html  │ string  │ Raw HTML of matched element in new page  │
+  │ suggested_code           │ string  │ Ready-to-paste code in your framework    │
+  │ test_diagnostic          │ string  │ Plain-English explanation for QA         │
+  │ source                   │ string  │ "explicit" or "auto_discovered"          │
+  └──────────────────────────┴─────────┴──────────────────────────────────────────┘
+
+Confidence score guide:
+
+  ┌────────────────┬────────────────────────────────────────────────────────────┐
+  │ Score          │ Meaning                                                    │
+  ├────────────────┼────────────────────────────────────────────────────────────┤
+  │ 1.0            │ Certain. Selector works and matches exactly one element.   │
+  │ 0.90 – 0.99    │ High confidence. Safe to use without manual review.        │
+  │ 0.70 – 0.89    │ Good confidence. Quick review recommended.                 │
+  │ 0.50 – 0.69    │ Uncertain. Manual review required before using.            │
+  │ Below 0.50     │ Low confidence. Element may be gone or heavily changed.    │
+  │ 0.0            │ No fix found. Element appears to be removed entirely.      │
+  └────────────────┴────────────────────────────────────────────────────────────┘
+
+
+--------------------------------------------------------------------------------
+4.8  CLIENT PERSPECTIVE: "WHAT HAPPENS WHEN I CLICK HEAL SELECTOR?"
+--------------------------------------------------------------------------------
+
+You are a QA engineer. Your test broke after the frontend team deployed.
+Here is exactly what happens, in plain English:
+
+  1. You open your tool (Postman, CI pipeline, or the team's UI).
+
+  2. You paste the old HTML (before the change) and the new HTML (after).
+     You also add the selectors your test uses. Like "#login-btn".
+
+  3. You click Send.
+
+  4. The AI-Healer server receives your request.
+     It checks your API key. Checks the request format. All good.
+
+  5. It cleans both HTML pages — removes irrelevant code like analytics scripts.
+
+  6. It tests "#login-btn" on the new HTML. Cannot find it. Broken.
+
+  7. It scans the new HTML for elements that look like the old login button.
+     Finds <button id="loginButton">Login</button>.
+     Scores it high. Proposes it as the fix.
+
+  8. If the simple scan is not confident enough, it sends both pages to
+     the local Mistral AI model. The AI reads both pages like a human would.
+     It understands that "loginButton" is the new name for the old "login-btn".
+     It returns the fix with an explanation.
+
+  9. A validator confirms the suggested selector "#loginButton" actually
+     matches something in the new HTML. It does. Fix confirmed.
+
+  10. Everything is saved to the database for later review.
+
+  11. You receive a JSON response in 2-15 seconds containing:
+        - Which selectors broke
+        - Why each one broke
+        - The replacement selector to use
+        - A code snippet ready to paste into your test
+        - A plain-English explanation of what changed
+
+  12. You copy the suggested_selector and paste it into your test.
+      Done. What used to take an hour now takes 15 seconds.
+
+
+--------------------------------------------------------------------------------
+4.9  DEVELOPER PERSPECTIVE: INTERNAL WORKFLOW
+--------------------------------------------------------------------------------
+
+Entry points and their responsibilities:
+
+  compare.py          — HTTP layer only. Validates input, calls service,
+                        returns response. Contains no business logic.
+
+  compare_service.py  — All business logic. Orchestrates normalization,
+                        selector testing, auto-discovery, AI pipeline,
+                        cloud fallback, and DB persistence.
+
+  agents/pipeline.py  — 3-agent orchestrator. Manages InvestigatorAgent,
+                        HealerAgent, ValidatorAgent. Saves artifacts.
+
+  agents/model_manager.py — Manages the Mistral model lifecycle. Singleton.
+                        All agents that need LLM inference go through this.
+
+Extension points (where to add new features):
+
+  To add a new healing strategy:
+    → Add it to the compare_service healing section.
+    → Integrate it between closest-match and AI pipeline.
+    → Add its name to the "strategy" field in the response.
+
+  To add a new LLM provider:
+    → Extend the LLM routing logic in config.py (LLM_PROVIDER_PRIORITY).
+    → Implement the call in the cloud fallback section of compare_service.py.
+
+  To add a new auto-discovery category:
+    → Extend the element extraction logic in the auto-discover section
+      of compare_service.py.
+
+  To add new database tables:
+    → Add the ORM model to src/db/models.py.
+    → Create a repository class in src/db/repositories/.
+    → Wire it up in the relevant service.
+
+Scaling considerations:
+
+  [INFERRED] The current bottleneck is the local Mistral inference.
+  Mistral 7B runs one request at a time on the GPU.
+  If multiple large compare requests arrive simultaneously, they queue.
+  Solutions:
+    a. Multiple GPU workers (each loads a model copy — expensive but effective)
+    b. Use cloud LLM for concurrent overflow (cheap and fast)
+    c. Implement a request queue with priority (complex, but fine-grained)
+
+  [CONFIRMED] The database uses async connections (asyncpg) which handle
+  many concurrent DB requests efficiently. The DB is not the bottleneck.
+
+  [CONFIRMED] The API layer (FastAPI) is fully async and handles many
+  concurrent requests. The API layer is not the bottleneck.
+
+
+--------------------------------------------------------------------------------
+4.10  FAILURE SCENARIOS AND RECOVERY
+--------------------------------------------------------------------------------
+
+  ┌────────────────────────────────────────┬────────────────────────────────────┐
+  │ Scenario                               │ What happens                       │
+  ├────────────────────────────────────────┼────────────────────────────────────┤
+  │ Local model not loaded yet             │ Skip AI pipeline. Use cloud LLM.   │
+  │                                        │ Client gets full response. No error.│
+  ├────────────────────────────────────────┼────────────────────────────────────┤
+  │ Cloud LLM unreachable or rate-limited  │ Return closest-match results only. │
+  │                                        │ Lower confidence. No suggested_code.│
+  ├────────────────────────────────────────┼────────────────────────────────────┤
+  │ HTML is extremely large (> 500KB)      │ Normalizer removes noise. May slow. │
+  │                                        │ Recommend: send only relevant HTML  │
+  │                                        │ section, not the full document.     │
+  ├────────────────────────────────────────┼────────────────────────────────────┤
+  │ Database connection failure            │ Pipeline still runs. Results return │
+  │                                        │ to client. Save failure is logged.  │
+  ├────────────────────────────────────────┼────────────────────────────────────┤
+  │ Selector element completely removed    │ root_cause = "removed"              │
+  │                                        │ suggested_selector = null           │
+  │                                        │ QA must decide: delete or rewrite?  │
+  └────────────────────────────────────────┴────────────────────────────────────┘
+
+
+================================================================================
+SECTION 5 — PART 2: TEST CASE ANALYSIS API (NEW DESIGN)
+================================================================================
+
+Everything in this section is [PROPOSED] unless marked [CONFIRMED].
+Architecture decisions are explained with reasoning.
+
+
+--------------------------------------------------------------------------------
+5.1  BUSINESS PROBLEM
+--------------------------------------------------------------------------------
+
+The Compare API fixes broken selectors.
+But broken selectors are only one reason tests fail.
+
+Tests also fail because:
+  - An API returned the wrong response (backend change)
+  - A network request timed out
+  - An assertion was wrong (expected "Login" but got "Sign In")
+  - The test environment had a configuration problem
+  - The test itself has a bug (syntax error, import failure)
+  - The test is flaky (passes sometimes, fails sometimes, randomly)
+  - A Playwright action timed out waiting for a page element
+  - A browser console error caused a JavaScript crash
+
+When a test fails, the QA engineer receives a cryptic traceback.
+They must read the error, understand what failed, look at screenshots,
+parse Playwright traces, and guess the root cause.
+
+This takes 20-60 minutes per failure — often more for complex cases.
+For a team with 10 failed tests per day, this is a significant daily burden.
+
+This API automates that investigation.
+The engineer submits the failure artifacts (traceback, logs, screenshots).
+The system reads them, classifies the failure, identifies the root cause,
+and suggests a fix.
+
+Multiple test cases can be submitted in one request.
+The system processes them in parallel.
+
+
+--------------------------------------------------------------------------------
+5.2  BUSINESS VALUE
+--------------------------------------------------------------------------------
+
+  ┌─────────────────────┬────────────────────────────────────────────────────────┐
+  │ Audience            │ Value                                                  │
+  ├─────────────────────┼────────────────────────────────────────────────────────┤
+  │ QA Engineers        │ Root cause identified in seconds, not hours.           │
+  │                     │ No need to manually parse Playwright traces.           │
+  │                     │ Suggested code fix ready to apply.                     │
+  │                     │ Can handle 10 failures before lunch instead of 1.      │
+  ├─────────────────────┼────────────────────────────────────────────────────────┤
+  │ Development Teams   │ Faster feedback loop — failures explained before       │
+  │                     │ standup. Clear distinction: test bug vs app bug.       │
+  │                     │ Less blame between frontend and QA.                    │
+  ├─────────────────────┼────────────────────────────────────────────────────────┤
+  │ Management          │ Reduced test maintenance cost. Faster releases.        │
+  │                     │ Audit trail of every failure and fix.                  │
+  ├─────────────────────┼────────────────────────────────────────────────────────┤
+  │ DevOps              │ CI pipeline can call this API on test failure.         │
+  │                     │ Engineers notified with diagnosis, not just a status.  │
+  └─────────────────────┴────────────────────────────────────────────────────────┘
+
+
+--------------------------------------------------------------------------------
+5.3  FUNCTIONAL REQUIREMENTS
+--------------------------------------------------------------------------------
+
+The API MUST:
+
+  FR-01  Accept one or more test case failures in a single request.
+  FR-02  Accept multiple artifact types per test case:
+           - Python traceback (text)
+           - Test source code (text)
+           - Playwright trace file path (ZIP file)
+           - Screenshot file path (image)
+           - Console logs (text)
+           - Network request logs (text/JSON)
+           - Playwright log output (text)
+           - Test metadata (environment, branch, commit)
+  FR-03  Classify each failure into a category.
+  FR-04  Identify the root cause of each failure.
+  FR-05  Identify the exact line of code that failed.
+  FR-06  Distinguish between selector failures, API failures, timeouts,
+           assertion failures, environment failures, flaky tests, and
+           syntax/import errors.
+  FR-07  Generate a suggested code fix for correctable failures.
+  FR-08  Return a confidence score for each diagnosis and fix.
+  FR-09  Return actionable recommendations even when a full fix cannot
+           be generated.
+  FR-10  Integrate with the existing Compare API to heal selector failures
+           automatically (reuse the 3-agent pipeline).
+  FR-11  Process all submitted test cases in parallel.
+  FR-12  Support synchronous response for small batches (1-5 test cases).
+  FR-13  Support asynchronous processing with polling for large batches.
+  FR-14  Return results per test case even when some cases fail to process.
+
+The API MUST NOT:
+  - Auto-apply any code fix to production files without explicit user action.
+  - Require artifacts. It must work with only a traceback and test code.
+  - Fail the entire batch if one test case fails to process.
+
+
+--------------------------------------------------------------------------------
+5.4  NON-FUNCTIONAL REQUIREMENTS
+--------------------------------------------------------------------------------
+
+  NFR-01  Response time for a single test case: under 30 seconds.
+  NFR-02  Parallel processing: all test cases in a batch run concurrently.
+  NFR-03  Availability: degrade gracefully if AI is unavailable.
+            Return rule-based analysis when LLM is down.
+  NFR-04  Idempotency: submitting the same test failure twice should not
+            create duplicate records. Use test_case_id for deduplication.
+  NFR-05  Artifact security: file paths must be validated against an
+            allowlist. Never read arbitrary paths from user input.
+  NFR-06  Auditability: every analysis must be saved with its inputs
+            and outputs for later review.
+  NFR-07  Extensibility: new failure categories should be addable without
+            rewriting the classification engine.
+
+
+--------------------------------------------------------------------------------
+5.5  RECOMMENDED ARCHITECTURE
+--------------------------------------------------------------------------------
+
+[PROPOSED] After reasoning about the requirements, here is the recommended
+architecture. Each decision is explained.
+
+
+DECISION 1: Synchronous vs. Asynchronous
+
+  Single test case (1):       Synchronous — return result immediately.
+  Small batch (2-5 cases):    Synchronous with parallelism — run all concurrently,
+                               wait for all, return in one response.
+  Large batch (6+ cases):     Asynchronous — return batch_id immediately,
+                               client polls for results.
+
+  Why this split?
+    Most teams submit 1-5 failures at a time during investigation.
+    Making them poll for a single failure adds unnecessary complexity.
+    Large batches from CI pipelines benefit from async processing
+    because CI can poll in the background while doing other work.
+
+  Threshold is configurable via settings. Default: sync if batch_size <= 5.
+
+
+DECISION 2: Should we use LangGraph?
+
+  [PROPOSED — NOT RECOMMENDED for this use case]
+
+  LangGraph is a framework for building stateful, graph-based AI agent workflows.
+  It is powerful but adds operational complexity (new dependency, new mental model,
+  harder to debug, harder to deploy).
+
+  The analysis pipeline for this API is a LINEAR sequence of steps:
+    Parse → Classify → Analyze → Fix → Validate → Respond
+
+  A linear pipeline does not need a graph framework.
+  The existing pattern (Python service classes + Celery for parallelism) is
+  simpler, already understood by the team, and sufficient.
+
+  LangGraph WOULD make sense if:
+    - Steps needed to branch based on dynamic runtime decisions
+    - Multiple agents needed to communicate back and forth iteratively
+    - The workflow was genuinely non-linear
+
+  Recommendation: Do not add LangGraph. Use the same service + Celery pattern.
+
+
+DECISION 3: Should we use a Vector Database for similar failure lookup?
+
+  [PROPOSED — RECOMMENDED AS PHASE 2, NOT PHASE 1]
+
+  A vector database (like the existing ChromaDB instance) could store
+  past failure analyses. When a new failure arrives, the system could
+  find similar past failures and use them as examples for the AI.
+
+  This would improve AI accuracy significantly over time.
+
+  However, it adds complexity and requires a meaningful volume of historical
+  data to be useful. For Phase 1, it is not needed.
+
+  Phase 1: Direct LLM analysis with no memory of past failures.
+  Phase 2: Add ChromaDB lookup to find "similar failures seen before."
+
+
+DECISION 4: How to handle Playwright traces?
+
+  Playwright traces are ZIP files containing:
+    - A full recording of browser actions (timeline)
+    - Network requests
+    - Console messages
+    - Screenshots at each step
+
+  [PROPOSED] For Phase 1, extract only text data from traces:
+    - The action log (what the test tried to do)
+    - Network failures (404s, 500s, timeouts)
+    - Console errors (JavaScript crashes)
+
+  Raw screenshots require vision AI (e.g. GPT-4 Vision) — expensive and slow.
+  For Phase 1, screenshots are used only if they contain error text.
+  Full screenshot analysis is Phase 2.
+
+
+DECISION 5: Where to store artifacts?
+
+  [PROPOSED] Artifacts (HTML files, trace files, screenshots) are stored
+  on the server file system under a structured path:
+
+    data/test_artifacts/<batch_id>/<test_case_id>/
+
+  A new database table (test_analysis_jobs) stores:
+    - The batch ID
+    - Each test case ID
+    - Status, results, artifact paths
+
+  This follows the same pattern as the existing agent artifacts system
+  (data/agents/<run_id>/) so it is familiar to the team.
+
+
+COMPONENT OVERVIEW:
+
+  [PROPOSED] New service components needed:
+
+  ┌─────────────────────────────┬────────────────────────────────────────────────┐
+  │ Component                   │ Responsibility                                 │
+  ├─────────────────────────────┼────────────────────────────────────────────────┤
+  │ BatchAnalysisService        │ Register batch, dispatch tasks, collect results│
+  │ TestCaseAnalyzer            │ Analyze one test case. Stateless.              │
+  │ ArtifactParser              │ Parse traceback, logs, traces, screenshots     │
+  │ FailureClassifier           │ Rule-based + LLM classification                │
+  │ RootCauseAnalyzer           │ Build LLM prompt, call LLM, parse response     │
+  │ FixGenerator                │ Choose fix strategy based on failure type      │
+  │ analysis_tasks (Celery)     │ Background worker for large batches            │
+  └─────────────────────────────┴────────────────────────────────────────────────┘
+
+
+--------------------------------------------------------------------------------
+5.6  RECOMMENDED ENDPOINT DESIGN
+--------------------------------------------------------------------------------
+
+[PROPOSED]
+
+  ┌──────────────────────────────────────────────────────┬──────────────────────┐
+  │ Endpoint                                             │ Purpose              │
+  ├──────────────────────────────────────────────────────┼──────────────────────┤
+  │ POST /api/v1/test/analyze-batch                      │ Submit test cases    │
+  │                                                      │ (single or batch)    │
+  ├──────────────────────────────────────────────────────┼──────────────────────┤
+  │ GET  /api/v1/test/analyze-batch/{batch_id}           │ Get batch results    │
+  │                                                      │ (polling endpoint)   │
+  ├──────────────────────────────────────────────────────┼──────────────────────┤
+  │ GET  /api/v1/test/analyze-batch/{batch_id}/          │ Get one case result  │
+  │      case/{test_case_id}                             │ from a large batch   │
+  ├──────────────────────────────────────────────────────┼──────────────────────┤
+  │ POST /api/v1/test/analyze (EXISTING — keep it)       │ Single test case,    │
+  │                                                      │ backward compatible  │
+  └──────────────────────────────────────────────────────┴──────────────────────┘
+
+  The batch endpoint handles all cases — even single test cases.
+  Use POST /test/analyze-batch always.
+  The response tells you whether to poll or read results immediately.
+
+
+--------------------------------------------------------------------------------
+5.7  COMPLETE REQUEST STRUCTURE
+--------------------------------------------------------------------------------
+
+[PROPOSED]
+
+POST /api/v1/test/analyze-batch
+Content-Type: application/json
+X-API-Key: your-api-key
+
+{
+  "batch_id": "my-ci-run-20260623",
+  ───────────────────────────────────────────────────────────────────────────────
+  Optional. Client-provided identifier. If omitted, server generates one.
+  Used for deduplication — submitting the same batch_id twice returns
+  existing results without reprocessing.
+
+  "test_cases": [
+    {
+      "test_case_id": "TC-001",
+      ─────────────────────────────────────────────────────────────────────────
+      Optional. Client-provided ID. If omitted, server generates one.
+      Use for deduplication and targeted result retrieval.
+
+      "test_name": "test_login_flow",
+      ─────────────────────────────────────────────────────────────────────────
+      Optional but recommended. Human-readable name for display.
+
+      "file_path": "tests/test_auth.py",
+      ─────────────────────────────────────────────────────────────────────────
+      Optional. Relative path for display and context only.
+      NOT used to read the file from disk.
+
+      "traceback": "FAILED tests/test_auth.py::test_login\n
+                    E  TimeoutError: Timeout 30000ms exceeded\n
+                    E  waiting for selector '#login-btn'",
+      ─────────────────────────────────────────────────────────────────────────
+      REQUIRED. Full Python exception traceback.
+      Paste the entire error output from the test runner.
+
+      "test_code": "def test_login(page):\n
+                      page.goto('https://staging.example.com/login')\n
+                      page.click('#login-btn')\n
+                      page.fill('#email', 'user@example.com')\n
+                      assert page.title() == 'Dashboard'",
+      ─────────────────────────────────────────────────────────────────────────
+      REQUIRED. Source code of the failing test function.
+      The full function body. Paste it as a string.
+
+      "framework": "playwright",
+      ─────────────────────────────────────────────────────────────────────────
+      Optional. Default: "auto" (detected from traceback).
+      Supported: playwright | selenium | pytest | cypress | requests | auto
+
+      "artifacts": {
+        ───────────────────────────────────────────────────────────────────────
+        All artifact fields are optional. Provide whatever you have.
+        More artifacts = better diagnosis.
+
+        "playwright_trace_path": "/app/data/artifacts/trace.zip",
+        ─────────────────────────────────────────────────────────────────────
+        Path to Playwright trace ZIP file.
+        Must be within ALLOWED_ARTIFACT_DIRS (security check).
+
+        "screenshot_path": "/app/data/artifacts/screenshot.png",
+        ─────────────────────────────────────────────────────────────────────
+        Path to screenshot file. PNG or JPEG.
+        Used to extract visible error messages (Phase 1).
+        Full visual analysis in Phase 2.
+
+        "console_log": "Error: Cannot read property 'click' of null\n
+                        at Object.<anonymous> (app.js:142)",
+        ─────────────────────────────────────────────────────────────────────
+        Browser console output as a text string.
+        Copy from browser DevTools or Playwright logs.
+
+        "network_log": "[{\"method\":\"POST\",\"url\":\"/api/login\",
+                         \"status\":500,\"duration_ms\":234}]",
+        ─────────────────────────────────────────────────────────────────────
+        Network request log as JSON string or plain text.
+        Especially useful for detecting API failures.
+
+        "playwright_log": "waiting for selector '#login-btn'\n
+                           selector '#login-btn' - not found",
+        ─────────────────────────────────────────────────────────────────────
+        Raw Playwright debug log output. Very useful for timeout diagnosis.
+
+        "extra_context": {
+          "branch": "feature/new-login",
+          "commit": "abc123ef",
+          "environment": "staging",
+          "test_run_id": "run-456",
+          "base_url": "https://staging.example.com"
+        }
+      },
+
+      "api_context": {
+        ───────────────────────────────────────────────────────────────────────
+        Optional. Provide when the test failure involves an API call.
+
+        "response_body": "{\"error\":\"Internal Server Error\"}",
+        "status_code": 500,
+        "request_url": "https://api.example.com/login",
+        "request_payload": "{\"email\":\"user@example.com\"}"
+      }
+    }
+  ],
+
+  "options": {
+    "generate_fix": true,
+    ─────────────────────────────────────────────────────────────────────────
+    Should the system generate a code fix? Default: true.
+    Set false for diagnosis-only mode.
+
+    "heal_selectors": true,
+    ─────────────────────────────────────────────────────────────────────────
+    For selector failures: run the full 3-agent Compare/Heal pipeline?
+    Default: true. Requires current page HTML to be provided separately.
+
+    "timeout_per_case_seconds": 60,
+    ─────────────────────────────────────────────────────────────────────────
+    Max time to spend analyzing each test case. Default: 60 seconds.
+
+    "priority": "normal"
+    ─────────────────────────────────────────────────────────────────────────
+    Queue priority: "high" | "normal" | "low". Default: "normal".
+  }
+}
+
+
+--------------------------------------------------------------------------------
+5.8  COMPLETE RESPONSE STRUCTURE
+--------------------------------------------------------------------------------
+
+[PROPOSED]
+
+For small batches (sync path, all results ready immediately):
+
+  HTTP 200 OK
+  {
+    "batch_id": "my-ci-run-20260623",
+    "status": "completed",
+    "processing_mode": "synchronous",
+    "total_cases": 2,
+    "completed_cases": 2,
+    "failed_cases": 0,
+    "results": [ ... ]    ← see per-case structure below
+  }
+
+
+For large batches (async path, still processing):
+
+  HTTP 202 Accepted
+  {
+    "batch_id": "my-ci-run-20260623",
+    "status": "processing",
+    "processing_mode": "asynchronous",
+    "total_cases": 10,
+    "completed_cases": 0,
+    "poll_url": "/api/v1/test/analyze-batch/my-ci-run-20260623"
+  }
+  ─────────────────────────────────────────────────────────────────────────────
+  Poll the poll_url every 3-5 seconds.
+  When status becomes "completed", read the results.
+
+
+Per Test Case Result Object (appears in results[]):
+
+  {
+    "test_case_id": "TC-001",
+    "test_name": "test_login_flow",
+    "status": "completed",      ← "completed" | "failed" | "processing"
+
+    "failure_classification": {
+      "primary_type": "selector_broken",
+      ───────────────────────────────────────────────────────────────────────
+      Possible values:
+        "selector_broken"    — CSS or XPath selector no longer matches
+        "api_failure"        — Backend returned an error response (4xx/5xx)
+        "timeout"            — Page or element did not load in time
+        "assertion_failure"  — Expected value did not match actual value
+        "environment"        — Config, env var, or infra problem
+        "flaky_test"         — Failure is intermittent (passes sometimes)
+        "syntax_error"       — Python syntax problem in the test file
+        "import_error"       — Missing Python module or import failure
+        "unknown"            — Could not classify with available information
+
+      "is_flaky": false,
+      ───────────────────────────────────────────────────────────────────────
+      TRUE if the failure pattern suggests it is intermittent.
+      Detected by matching patterns like random timeouts, race conditions.
+
+      "confidence": 0.94,      ← 0.0 to 1.0
+      "secondary_types": ["timeout"]
+      ───────────────────────────────────────────────────────────────────────
+      Other possible failure types ranked by likelihood.
+    },
+
+    "root_cause": {
+      "summary": "The login button selector '#login-btn' no longer
+                  exists in the current DOM. The element ID was
+                  renamed to '#loginButton' in the latest deploy.",
+
+      "detail": "The Playwright test called page.click('#login-btn')
+                 at line 3. The selector '#login-btn' cannot find
+                 any element on the page. The element still exists
+                 but its ID attribute changed from 'login-btn' to
+                 'loginButton'. This commonly happens when frontend
+                 code is refactored without data-testid conventions.",
+
+      "failed_line_number": 3,
+      ───────────────────────────────────────────────────────────────────────
+      Line number within the test_code you submitted.
+
+      "failed_code_snippet": "page.click('#login-btn')",
+      ───────────────────────────────────────────────────────────────────────
+      The exact line that caused the failure.
+
+      "artifacts_used": ["traceback", "test_code", "playwright_log"]
+      ───────────────────────────────────────────────────────────────────────
+      Which artifacts contributed to this diagnosis.
+    },
+
+    "fix": {
+      "status": "generated",
+      ───────────────────────────────────────────────────────────────────────
+      "generated"      — a fix was created
+      "not_applicable" — failure is not a code problem (e.g. backend bug)
+      "failed"         — could not generate a fix
+
+      "fixed_code_snippet": "page.click('#loginButton')",
+      ───────────────────────────────────────────────────────────────────────
+      The single replacement line.
+
+      "full_fixed_test_code": "def test_login(page):\n
+                                 page.goto('https://staging.example.com/login')\n
+                                 page.click('#loginButton')\n
+                                 page.fill('#email', 'user@example.com')\n
+                                 assert page.title() == 'Dashboard'",
+      ───────────────────────────────────────────────────────────────────────
+      The full test function rewritten with the fix applied.
+
+      "diff": "--- a/tests/test_auth.py\n
+               +++ b/tests/test_auth.py\n
+               @@ -2,7 +2,7 @@\n
+               -    page.click('#login-btn')\n
+               +    page.click('#loginButton')",
+      ───────────────────────────────────────────────────────────────────────
+      Unified diff. Ready to apply with 'patch' or any code editor.
+
+      "explanation": "Replace '#login-btn' with '#loginButton'.
+                     The ID was renamed. The element is otherwise unchanged.",
+
+      "confidence": 0.95,
+
+      "fix_type": "selector_update",
+      ───────────────────────────────────────────────────────────────────────
+      Possible values:
+        "selector_update"   — change a selector string
+        "assertion_update"  — change expected value in assertion
+        "import_fix"        — add or fix a Python import
+        "config_fix"        — fix a configuration value
+        "retry_logic"       — add retry for flakiness
+        "timeout_increase"  — increase timeout value
+        "api_contract"      — backend API contract changed
+
+      "requires_html_for_healing": false,
+      ───────────────────────────────────────────────────────────────────────
+      TRUE means a better fix is possible if you also call /compare/selectors
+      with the current page HTML.
+
+      "heal_result": null
+      ───────────────────────────────────────────────────────────────────────
+      If heal_selectors=true and failure was a broken selector, this contains
+      the full healing result from the Compare API. Otherwise null.
+    },
+
+    "recommendations": [
+      {
+        "priority": "high",
+        "category": "stability",
+        "message": "Use data-testid attributes for selector stability.
+                   ID attributes frequently change during refactoring.
+                   Ask the frontend team to add data-testid='login-btn'
+                   to the login button."
+      },
+      {
+        "priority": "medium",
+        "category": "flakiness",
+        "message": "Add explicit waits before clicking interactive elements.
+                   Replace page.click() with page.wait_for_selector()
+                   followed by page.click() to handle slow page loads."
+      }
+    ],
+
+    "metadata": {
+      "processing_time_ms": 4200,
+      "llm_provider_used": "local_mistral",
+      "agent_run_id": "uuid-of-agent-run",
+      "analyzed_at": "2026-06-23T07:00:00Z"
+    }
+  }
+
+
+--------------------------------------------------------------------------------
+5.9  END-TO-END WORKFLOW: TEST CASE ANALYSIS API
+--------------------------------------------------------------------------------
+
+Here is the complete journey of a batch request, shown as a diagram:
+
+  ┌───────────────────────────────────────────────────────────────────────────┐
+  │              CLIENT (CI pipeline / Postman / QA tool)                     │
+  │  POST /test/analyze-batch { test_cases: [...], options: {...} }           │
+  └──────────────────────────────────────┬────────────────────────────────────┘
+                                         │
+                                         ▼
+  ┌───────────────────────────────────────────────────────────────────────────┐
+  │              API (FastAPI)                                                 │
+  │  Check API key → Validate body → Validate artifact paths                 │
+  └──────────────────────────────────────┬────────────────────────────────────┘
+                                         │
+                                         ▼
+  ┌───────────────────────────────────────────────────────────────────────────┐
+  │              BATCH REGISTRATION                                            │
+  │  Generate batch_id → Save BatchAnalysis record →                         │
+  │  Save one TestCaseAnalysis record per test case (status: pending)        │
+  └──────────────────────────────────────┬────────────────────────────────────┘
+                                         │
+                        ┌────────────────┴────────────────┐
+                        │                                 │
+                  batch_size <= 5                   batch_size > 5
+                        │                                 │
+                        ▼                                 ▼
+             asyncio.gather()                    Celery tasks dispatched
+             (all cases parallel)                Return HTTP 202 + poll_url
+                        │                                 │
+                        └────────────────┬────────────────┘
+                                         │
+                                         ▼
+  ┌───────────────────────────────────────────────────────────────────────────┐
+  │        PER TEST CASE (runs independently, concurrently)                   │
+  │                                                                           │
+  │  ┌─────────────────────────────────────────────────────────────────────┐  │
+  │  │ STEP A: ARTIFACT COLLECTION                                         │  │
+  │  │  Receive: traceback, test_code, logs, traces, screenshots           │  │
+  │  └────────────────────────────────┬────────────────────────────────────┘  │
+  │                                   │                                       │
+  │                                   ▼                                       │
+  │  ┌─────────────────────────────────────────────────────────────────────┐  │
+  │  │ STEP B: ARTIFACT PARSING (< 500ms, no AI)                          │  │
+  │  │  Parse traceback → extract exception type, file, line number       │  │
+  │  │  Parse test_code → identify imports, framework calls, assertions   │  │
+  │  │  Parse playwright_log → extract timeout events, errors             │  │
+  │  │  Parse network_log → find failed HTTP requests (4xx/5xx)          │  │
+  │  │  Parse console_log → find JavaScript errors                        │  │
+  │  │  Extract trace ZIP → get action timeline + network events          │  │
+  │  └────────────────────────────────┬────────────────────────────────────┘  │
+  │                                   │                                       │
+  │                                   ▼                                       │
+  │  ┌─────────────────────────────────────────────────────────────────────┐  │
+  │  │ STEP C: LOG PARSING (extended)                                      │  │
+  │  │  Extract all structured data from each artifact type               │  │
+  │  │  Redact secrets and credentials before sending to AI               │  │
+  │  │  Build a ParsedArtifacts summary object                            │  │
+  │  └────────────────────────────────┬────────────────────────────────────┘  │
+  │                                   │                                       │
+  │                                   ▼                                       │
+  │  ┌─────────────────────────────────────────────────────────────────────┐  │
+  │  │ STEP D: FAILURE CLASSIFICATION (50ms rules + 1-5s LLM if needed)  │  │
+  │  │                                                                     │  │
+  │  │  First: Rule-based classifier (fast, free):                        │  │
+  │  │    "TimeoutError" in traceback → timeout                          │  │
+  │  │    "NoSuchElementException"    → selector_broken                  │  │
+  │  │    "AssertionError"            → assertion_failure                │  │
+  │  │    "ImportError"               → import_error                     │  │
+  │  │    "SyntaxError"               → syntax_error                     │  │
+  │  │    5xx in network_log          → api_failure                      │  │
+  │  │                                                                     │  │
+  │  │  Then: LLM classifier (only when rule confidence < 0.80):         │  │
+  │  │    Send parsed artifacts summary → get primary_type + confidence  │  │
+  │  └────────────────────────────────┬────────────────────────────────────┘  │
+  │                                   │                                       │
+  │                                   ▼                                       │
+  │  ┌─────────────────────────────────────────────────────────────────────┐  │
+  │  │ STEP E: ROOT CAUSE ANALYSIS (2-8s, LLM)                           │  │
+  │  │  Build analysis prompt with:                                       │  │
+  │  │    - Classification result                                         │  │
+  │  │    - Parsed traceback (structured)                                 │  │
+  │  │    - Relevant test_code lines                                      │  │
+  │  │    - Console errors + network failures                             │  │
+  │  │    - Action timeline from Playwright trace                         │  │
+  │  │  LLM explains: what happened, which line, test bug vs app bug     │  │
+  │  └────────────────────────────────┬────────────────────────────────────┘  │
+  │                                   │                                       │
+  │                                   ▼                                       │
+  │  ┌─────────────────────────────────────────────────────────────────────┐  │
+  │  │ STEP F: FIX GENERATION (0-10s, conditional on failure type)        │  │
+  │  │                                                                     │  │
+  │  │  selector_broken:   → call compare_service (3-agent pipeline)     │  │
+  │  │  assertion_failure: → LLM reads assertion + actual value          │  │
+  │  │  api_failure:       → LLM analyzes request + response             │  │
+  │  │  timeout:           → suggest wait strategies + timeout values    │  │
+  │  │  flaky_test:        → suggest retry/isolation (no code fix)       │  │
+  │  │  import_error:      → rule-based fix (deterministic)              │  │
+  │  │  syntax_error:      → rule-based fix (deterministic)              │  │
+  │  └────────────────────────────────┬────────────────────────────────────┘  │
+  │                                   │                                       │
+  │                                   ▼                                       │
+  │  ┌─────────────────────────────────────────────────────────────────────┐  │
+  │  │ STEP G: VALIDATION                                                  │  │
+  │  │  If fix is a selector: run ValidatorAgent to confirm it works      │  │
+  │  │  If fix is code change: verify syntax is valid Python              │  │
+  │  │  If fix has low confidence: flag for manual review                 │  │
+  │  └────────────────────────────────┬────────────────────────────────────┘  │
+  │                                   │                                       │
+  │                                   ▼                                       │
+  │  ┌─────────────────────────────────────────────────────────────────────┐  │
+  │  │ STEP H: RECOMMENDATION GENERATION                                  │  │
+  │  │  Generate 1-3 actionable recommendations based on failure type     │  │
+  │  │  Prioritize by impact (high / medium / low)                        │  │
+  │  │  Written in plain English for QA engineers                         │  │
+  │  └────────────────────────────────┬────────────────────────────────────┘  │
+  │                                   │                                       │
+  │                                   ▼                                       │
+  │  ┌─────────────────────────────────────────────────────────────────────┐  │
+  │  │ STEP I: PERSISTENCE                                                 │  │
+  │  │  Save complete analysis to database                                 │  │
+  │  │  Save artifacts summary to data/test_artifacts/<batch>/<case>/     │  │
+  │  │  Update TestCaseAnalysis record to status="completed"              │  │
+  │  └────────────────────────────────┬────────────────────────────────────┘  │
+  └─────────────────────────────────────────────────────────────────────────────┘
+                                         │
+                                         ▼
+  ┌───────────────────────────────────────────────────────────────────────────┐
+  │              RESPONSE ASSEMBLY                                             │
+  │  Collect all completed case results → Build batch response               │
+  └──────────────────────────────────────┬────────────────────────────────────┘
+                                         │
+                                         ▼
+  ┌───────────────────────────────────────────────────────────────────────────┐
+  │              CLIENT                                                        │
+  │  HTTP 200 + full results (sync) OR HTTP 202 + poll_url (async)           │
+  └───────────────────────────────────────────────────────────────────────────┘
+
+
+--------------------------------------------------------------------------------
+5.10  SEQUENCE DIAGRAM — TEST ANALYSIS API
+--------------------------------------------------------------------------------
+
+  Client (CI pipeline / Postman / QA tool)
+    |
+    |  POST /test/analyze-batch
+    |  { test_cases: [...], options: {...} }
+    v
+  FastAPI Router
+    |
+    |  check API key
+    |  validate body and artifact paths
+    v
+  BatchAnalysisService
+    |
+    |  register batch in DB
+    |  register each test case in DB (status: pending)
+    |
+    |  if batch_size <= 5:
+    |    asyncio.gather() — all cases run concurrently
+    |  else:
+    |    dispatch Celery tasks — return 202 immediately
+    |
+    v (per test case, running concurrently)
+  TestCaseAnalyzer
+    |
+    |  parse artifacts (synchronous, no AI)
+    |    ├─ parse traceback
+    |    ├─ parse test code
+    |    ├─ parse playwright log
+    |    ├─ parse network log
+    |    └─ extract Playwright trace (if provided)
+    |
+    |  classify failure
+    |    ├─ rule-based classifier (fast)
+    |    └─ if ambiguous: LLM classifier
+    |
+    |  root cause analysis
+    |    └─ LLM (local Mistral or cloud fallback)
+    |
+    |  generate fix (depends on failure type)
+    |    ├─ selector fix → call compare_service (3-agent pipeline)
+    |    ├─ assertion fix → LLM
+    |    ├─ API fix → LLM
+    |    └─ import/syntax fix → rule-based
+    |
+    |  validate fix
+    |
+    |  generate recommendations
+    |
+    |  save to DB and artifacts folder
+    |
+    v
+  BatchAnalysisService
+    |
+    |  collect all results
+    |  update batch status to "completed"
+    |
+    v
+  FastAPI Response
+    |
+    v
+  Client ← HTTP 200 + full results (sync)
+           OR HTTP 202 + poll_url (async)
+
+
+--------------------------------------------------------------------------------
+5.11  CLIENT PERSPECTIVE: "WHAT HAPPENS WHEN I CLICK ANALYZE FAILED TEST CASE?"
+--------------------------------------------------------------------------------
+
+You are a QA engineer. Three tests failed in your CI pipeline.
+Here is exactly what happens, in plain English:
+
+  1. Your CI pipeline (or you manually) sends a request to:
+     POST /api/v1/test/analyze-batch
+
+     In the request: the traceback from each failing test, the test code,
+     and optionally the Playwright logs.
+
+  2. The server registers the batch.
+     Confirms all artifact paths are safe to access.
+     Creates a record for each test case in the database.
+
+  3. For all three tests simultaneously (in parallel):
+
+     ─────────────────────────────────────────────────────────────────
+     Test 1 — "test_login":
+     ─────────────────────────────────────────────────────────────────
+       Traceback shows: TimeoutError on page.click('#login-btn')
+       Rule-based classifier: this looks like a selector issue.
+       LLM reads the log and the test code.
+       LLM says: "#login-btn" timed out, probably because the element
+       no longer exists with that ID.
+       If heal_selectors=true and you also provide current page HTML:
+         The 3-agent pipeline runs and returns "#loginButton" with 95% confidence.
+       Recommendation: "Add data-testid for stable selectors."
+
+     ─────────────────────────────────────────────────────────────────
+     Test 2 — "test_api_response":
+     ─────────────────────────────────────────────────────────────────
+       Traceback shows: AssertionError: expected 200 got 500
+       Network log shows: POST /api/login returned 500 Internal Server Error
+       LLM says: The backend API is returning a server error.
+       This is NOT a test bug. This is a backend bug.
+       Fix: No code change needed. Report to backend team.
+       Recommendation: "Check backend logs for /api/login error."
+
+     ─────────────────────────────────────────────────────────────────
+     Test 3 — "test_dashboard_load":
+     ─────────────────────────────────────────────────────────────────
+       Traceback shows: AssertionError: "Dashboard" not in page.title()
+       Console log shows: No errors.
+       LLM says: The page title changed from "Dashboard" to "Home".
+       This is an assertion failure.
+       Fix: Change assertion to: assert "Home" in page.title()
+       Diff provided, ready to apply.
+
+  4. After 5-15 seconds, you receive one response with all three analyses.
+     Each has: failure type, root cause explanation, suggested fix, recommendations.
+
+  5. You can now:
+     - Apply the diff for Test 3 immediately.
+     - Use Test 1's healing result to update the selector.
+     - Report Test 2's error to the backend team with the specific API response.
+
+  What used to take 3 hours now takes 15 seconds.
+
+
+--------------------------------------------------------------------------------
+5.12  HOW LOGS AND ARTIFACTS ARE ANALYZED
+--------------------------------------------------------------------------------
+
+[PROPOSED]
+
+Each artifact type is parsed by the ArtifactParser service.
+Here is exactly what is extracted from each type:
+
+  ┌───────────────────┬────────────────────────────────────────────────────────┐
+  │ Artifact          │ What is extracted                                      │
+  ├───────────────────┼────────────────────────────────────────────────────────┤
+  │ traceback         │ Exception type, exception message, file name,          │
+  │                   │ line number, full stack frames                          │
+  ├───────────────────┼────────────────────────────────────────────────────────┤
+  │ test_code         │ Imports, framework-specific calls (page.click, etc.),  │
+  │                   │ assertions, function name, line numbers                 │
+  ├───────────────────┼────────────────────────────────────────────────────────┤
+  │ playwright_log    │ Timeout events, "waiting for selector" entries,        │
+  │                   │ navigation failures, browser launch errors             │
+  ├───────────────────┼────────────────────────────────────────────────────────┤
+  │ network_log       │ Failed requests (4xx/5xx status codes), slow requests, │
+  │                   │ CORS errors, missing endpoints                          │
+  ├───────────────────┼────────────────────────────────────────────────────────┤
+  │ console_log       │ JavaScript exceptions, null reference errors,          │
+  │                   │ resource load failures, custom error messages           │
+  ├───────────────────┼────────────────────────────────────────────────────────┤
+  │ trace ZIP         │ Action timeline (what the test did step by step),      │
+  │                   │ network requests with timing, console messages,         │
+  │                   │ error events                                            │
+  ├───────────────────┼────────────────────────────────────────────────────────┤
+  │ screenshot        │ Phase 1: OCR to extract visible error text             │
+  │                   │ Phase 2: Full visual analysis with Vision AI           │
+  └───────────────────┴────────────────────────────────────────────────────────┘
+
+Security note: Before any artifact text is sent to the AI model, the
+ArtifactParser scans for and redacts common secret patterns:
+  - API keys (patterns like "api_key=abc123")
+  - Passwords (patterns like "password=xyz")
+  - Auth tokens (patterns like "Bearer eyJh...")
+These are replaced with [REDACTED] to prevent credentials from reaching
+cloud AI services.
+
+
+--------------------------------------------------------------------------------
+5.13  HOW ROOT CAUSE IS FOUND
+--------------------------------------------------------------------------------
+
+[PROPOSED]
+
+Root cause analysis uses a two-stage approach:
+
+STAGE 1: Rule-Based Pattern Matching (runs first, always)
+
+  The system looks for known patterns in the parsed artifacts.
+  If a pattern is found with high confidence, it is used directly.
+  No AI needed.
+
+  ┌──────────────────────────────────┬────────────────────────────────────────┐
+  │ Pattern                          │ Classification                         │
+  ├──────────────────────────────────┼────────────────────────────────────────┤
+  │ "TimeoutError" + "selector"      │ selector_broken (timeout variant)      │
+  │ "NoSuchElementException"         │ selector_broken                        │
+  │ "AssertionError: assert X == Y"  │ assertion_failure (values visible)     │
+  │ "ImportError: No module named"   │ import_error (module name visible)     │
+  │ "SyntaxError: invalid syntax"    │ syntax_error (line number visible)     │
+  │ Network 500 + assertion failure  │ api_failure                            │
+  │ Random "TimeoutError" history    │ flaky_test (if seen before)            │
+  └──────────────────────────────────┴────────────────────────────────────────┘
+
+STAGE 2: LLM Analysis (runs when rules are uncertain)
+
+  If rule-based confidence is below 0.80, the system builds an AI prompt.
+  The prompt includes:
+    - The structured parsed artifacts (NOT raw text)
+    - The rule-based classification attempt and why it was uncertain
+    - A request for: primary_type, root_cause_summary, root_cause_detail,
+      failed_line_number, failed_code_snippet
+
+  The AI is given a focused, structured prompt (not raw logs).
+  This keeps tokens low and accuracy high.
+
+  The AI responds in structured JSON, which is parsed directly.
+
+  LLM fallback chain:
+    Local Mistral 7B → Google Gemini 2.5 Flash → OpenAI GPT-4
+    (same chain as the existing Compare API)
+
+
+--------------------------------------------------------------------------------
+5.14  HOW FIXES ARE GENERATED
+--------------------------------------------------------------------------------
+
+[PROPOSED]
+
+Fix generation depends on the failure type.
+Here is the strategy for each type:
+
+  ┌──────────────────────┬────────────────────────────────────────────────────┐
+  │ Failure Type         │ Fix Strategy                                       │
+  ├──────────────────────┼────────────────────────────────────────────────────┤
+  │ selector_broken      │ Call compare_service.                              │
+  │                      │ Run InvestigatorAgent → HealerAgent → Validator.  │
+  │                      │ Return healed selector in fix.heal_result.        │
+  │                      │ If HTML not available: heuristic fix from log.    │
+  ├──────────────────────┼────────────────────────────────────────────────────┤
+  │ assertion_failure    │ LLM reads assertion line + actual value from log. │
+  │                      │ Suggests corrected assertion value.                │
+  │                      │ Example: "Login" → "Sign In"                      │
+  ├──────────────────────┼────────────────────────────────────────────────────┤
+  │ api_failure          │ LLM analyzes request payload + response body.     │
+  │                      │ Identifies schema change, missing field, or       │
+  │                      │ status change. Suggests updated payload/assertion. │
+  ├──────────────────────┼────────────────────────────────────────────────────┤
+  │ timeout              │ Suggest increasing timeout value.                  │
+  │                      │ Suggest switching page.click() to                 │
+  │                      │ page.wait_for_selector() + page.click().          │
+  │                      │ If element not found: treat as selector issue.    │
+  ├──────────────────────┼────────────────────────────────────────────────────┤
+  │ flaky_test           │ No deterministic code fix.                        │
+  │                      │ Suggest: retry logic, explicit waits, test        │
+  │                      │ isolation. Generate recommendations only.         │
+  ├──────────────────────┼────────────────────────────────────────────────────┤
+  │ import_error         │ Identify missing module from traceback.           │
+  │                      │ Suggest: pip install <module>                     │
+  │                      │ or corrected import path.                         │
+  │                      │ High confidence — deterministic.                  │
+  ├──────────────────────┼────────────────────────────────────────────────────┤
+  │ syntax_error         │ Identify the bad line from traceback.             │
+  │                      │ LLM suggests corrected code for that line.        │
+  │                      │ High confidence when error is simple.             │
+  ├──────────────────────┼────────────────────────────────────────────────────┤
+  │ environment          │ No code fix.                                       │
+  │                      │ Suggest: check env vars, verify test config,      │
+  │                      │ confirm base_url, check credentials.              │
+  └──────────────────────┴────────────────────────────────────────────────────┘
+
+
+--------------------------------------------------------------------------------
+5.15  DEVELOPER PERSPECTIVE: INTERNAL ARCHITECTURE
+--------------------------------------------------------------------------------
+
+New components needed (all follow existing project patterns):
+
+  1. BatchAnalysisService (src/services/batch_analysis_service.py)
+     Coordinates the batch — registers, dispatches, collects, assembles.
+
+  2. TestCaseAnalyzer (src/services/test_case_analyzer.py)
+     Analyzes one test case. Stateless. Called per test case.
+
+  3. ArtifactParser (src/services/artifact_parser.py)
+     Parses each artifact type. Produces ParsedArtifacts object.
+     Handles: traceback, test_code, console_log, network_log,
+     playwright_log, trace file (ZIP extraction).
+
+  4. FailureClassifier (src/services/failure_classifier.py)
+     Rule-based classification + LLM fallback.
+     Extensible: new failure categories are new rule entries.
+
+  5. RootCauseAnalyzer (src/services/root_cause_analyzer.py)
+     Builds LLM prompt. Calls LLM. Parses structured response.
+
+  6. FixGenerator (src/services/fix_generator.py)
+     Dispatches to the right fix strategy based on failure type.
+     For selector fixes: calls compare_service (reuses existing system).
+     For other fixes: calls LLM.
+
+  7. New Celery task (src/workers/analysis_tasks.py — extend existing)
+     analyze_test_case_batch(batch_id, test_case_ids)
+
+  8. New DB models (src/db/models.py — extend existing):
+     TestAnalysisBatch      — one row per batch
+     TestCaseAnalysisResult — one row per test case result
+
+  9. New API endpoint (src/api/v1/test_analyze.py — extend existing file)
+     POST /test/analyze-batch
+     GET  /test/analyze-batch/{batch_id}
+     GET  /test/analyze-batch/{batch_id}/case/{test_case_id}
+
+Extension points:
+
+  To add a new failure category:
+    → Add a new rule to FailureClassifier.
+    → Add a new fix strategy to FixGenerator.
+    → No changes to API contract (failure_classification.primary_type
+      is a string — new categories are additive).
+
+  To add Playwright trace deep analysis (Phase 2):
+    → Extend ArtifactParser to extract the full action timeline.
+    → Pass timeline to RootCauseAnalyzer as additional context.
+
+  To add screenshot vision analysis (Phase 2):
+    → Add screenshot_analysis to FixGenerator.
+    → Call GPT-4 Vision or Gemini Vision with the screenshot.
+    → Extract visible error messages or UI state from the image.
+
+  To add similar-failure memory (Phase 2):
+    → On each completed analysis, embed root_cause.summary in ChromaDB.
+    → On new requests, query ChromaDB for similar past failures.
+    → Include top 3 similar failures in the LLM prompt as examples.
+    → This improves LLM accuracy significantly over time.
+
+
+--------------------------------------------------------------------------------
+5.16  STORAGE REQUIREMENTS
+--------------------------------------------------------------------------------
+
+[PROPOSED]
+
+Database tables (new):
+
+  Table: test_analysis_batches
+  ────────────────────────────────────────────────────────────────────────────
+  id              UUID PRIMARY KEY
+  batch_id        VARCHAR UNIQUE      — client-provided or generated
+  status          VARCHAR             — pending | processing | completed | failed
+  total_cases     INTEGER
+  completed_cases INTEGER
+  created_at      TIMESTAMP
+  completed_at    TIMESTAMP
+
+  Table: test_analysis_results
+  ────────────────────────────────────────────────────────────────────────────
+  id              UUID PRIMARY KEY
+  batch_id        VARCHAR             — foreign key to test_analysis_batches
+  test_case_id    VARCHAR             — client-provided or generated
+  test_name       VARCHAR
+  status          VARCHAR             — pending | processing | completed | failed
+  failure_type    VARCHAR             — selector_broken | api_failure | ...
+  is_flaky        BOOLEAN
+  root_cause_json JSONB               — full RootCauseAnalysis object
+  fix_json        JSONB               — full Fix object
+  recommendations_json JSONB
+  artifacts_path  VARCHAR             — path to data/test_artifacts/.../
+  llm_provider    VARCHAR             — local_mistral | gemini | openai
+  processing_ms   INTEGER
+  created_at      TIMESTAMP
+  completed_at    TIMESTAMP
+
+File system:
+
+  data/test_artifacts/<batch_id>/<test_case_id>/
+    raw_traceback.txt       — saved for audit
+    parsed_artifacts.json   — structured parsing output
+    classification.json     — classification result
+    root_cause.json         — root cause analysis
+    fix.json                — generated fix
+    llm_prompt.txt          — the exact prompt sent to LLM (for debugging)
+    llm_response.txt        — raw LLM response (for debugging)
+
+
+--------------------------------------------------------------------------------
+5.17  SECURITY REQUIREMENTS
+--------------------------------------------------------------------------------
+
+  SEC-01  Artifact file paths must be validated against ALLOWED_ARTIFACT_DIRS.
+          Add new setting: ALLOWED_ARTIFACT_DIRS=/app/data/test_artifacts
+          Re-use the existing resolve_allowed_html_path() pattern.
+
+  SEC-02  Test code submitted in the request body is NEVER executed.
+          It is read as a text string for analysis only.
+
+  SEC-03  Playwright trace files (ZIP) are extracted to a temporary directory.
+          Extracted paths must be within that temporary directory.
+          Prevents ZIP path traversal attacks (ZIP slip).
+
+  SEC-04  All API endpoints require authentication (X-API-Key).
+          Same pattern as existing endpoints.
+
+  SEC-05  Generated code fixes are returned as text only.
+          They are NEVER auto-applied to files without explicit user action.
+
+  SEC-06  LLM prompts must not include secrets, credentials, or environment
+          variable values found in test code or logs.
+          ArtifactParser must redact common secret patterns before sending
+          to LLM: API keys, passwords, tokens.
+
+
+--------------------------------------------------------------------------------
+5.18  ERROR HANDLING
+--------------------------------------------------------------------------------
+
+  ┌────────────────────────────────┬─────────────────────────────────────────────┐
+  │ Error                          │ Behavior                                    │
+  ├────────────────────────────────┼─────────────────────────────────────────────┤
+  │ Artifact path not allowed      │ Return 422. Reject whole request.           │
+  ├────────────────────────────────┼─────────────────────────────────────────────┤
+  │ Artifact file not found        │ Log warning. Continue without that artifact.│
+  │                                │ Note missing artifacts in artifacts_used.   │
+  ├────────────────────────────────┼─────────────────────────────────────────────┤
+  │ Trace file corrupt or invalid  │ Log warning. Skip trace parsing. Continue. │
+  ├────────────────────────────────┼─────────────────────────────────────────────┤
+  │ LLM call fails                 │ Use rule-based analysis only. Lower         │
+  │                                │ confidence. Note in response.               │
+  │                                │ Never block the response for LLM failure.  │
+  ├────────────────────────────────┼─────────────────────────────────────────────┤
+  │ One test case fails            │ Mark that case status="failed".             │
+  │                                │ Continue all other cases.                   │
+  │                                │ Return all results including the error.     │
+  ├────────────────────────────────┼─────────────────────────────────────────────┤
+  │ All cases fail                 │ Return HTTP 200 with all cases as "failed". │
+  │                                │ HTTP 500 only for server-level failures.    │
+  ├────────────────────────────────┼─────────────────────────────────────────────┤
+  │ Duplicate batch_id             │ Return existing results. Idempotent.        │
+  └────────────────────────────────┴─────────────────────────────────────────────┘
+
+
+--------------------------------------------------------------------------------
+5.19  RETRY STRATEGY
+--------------------------------------------------------------------------------
+
+  LLM calls:
+    3 retries with exponential backoff (1s, 2s, 4s).
+    On all retries exhausted: fall back to rule-based analysis.
+    Log all retry attempts.
+
+  Celery tasks (async path):
+    max_retries=2 per task.
+    Retry on transient errors (network, LLM unavailable).
+    Do NOT retry on user input errors (bad path, invalid test code).
+
+  Database operations:
+    3 retries for transient connection failures.
+    Use SQLAlchemy connection pool with health checks.
+
+
+--------------------------------------------------------------------------------
+5.20  SCALING STRATEGY
+--------------------------------------------------------------------------------
+
+  Current bottleneck: local Mistral 7B inference (one at a time per GPU).
+
+  Scale-up options (single server):
+    - Queue LLM requests. Process one at a time.
+    - Run I/O tasks (parsing, DB writes) in parallel using thread pool.
+    - Add a second GPU and load a second Mistral instance.
+
+  Scale-out options (multiple servers):
+    - Add more Celery worker containers (worker-analysis).
+    - Each worker can run LLM inference if it has GPU access.
+    - Redis distributes work evenly across workers.
+    - Database is shared — all workers read/write the same PostgreSQL.
+
+  Cloud LLM as scale valve:
+    - When LLM queue depth exceeds a threshold, route to Gemini/OpenAI.
+    - This absorbs traffic spikes instantly.
+    - Cost is low (a few cents per analysis).
+
+  [PROPOSED] Add an LLM queue depth metric.
+  If queue_depth > 5: route new requests to cloud LLM automatically.
+  If queue_depth <= 2: route back to local Mistral.
+  This provides automatic scaling without adding hardware.
+
+
+--------------------------------------------------------------------------------
+5.21  FUTURE IMPROVEMENTS (PHASE 2 AND BEYOND)
+--------------------------------------------------------------------------------
+
+  Phase 2 — Better accuracy with past failure memory:
+    - When a new failure arrives, query ChromaDB for similar past failures.
+    - Include top 3 similar failures in the LLM prompt as examples.
+    - The AI learns from experience without any model retraining.
+    - Expected improvement: 10-20% higher confidence in diagnoses.
+
+  Phase 2 — Full Playwright trace analysis:
+    - Extract the complete action-by-action timeline from trace ZIP.
+    - Pass the timeline to the AI for step-by-step failure reconstruction.
+    - Show the QA engineer exactly which browser action triggered the failure.
+
+  Phase 2 — Screenshot vision analysis:
+    - Call GPT-4 Vision or Gemini Vision with the screenshot.
+    - Extract visible error dialogs, error messages, wrong UI states.
+    - Useful for assertion failures where the actual UI state is visible.
+
+  Phase 3 — Auto-apply fixes with approval workflow:
+    - Generate diffs automatically.
+    - Send diffs to a GitHub Pull Request for engineer review.
+    - One-click approve applies the fix to the test file.
+    - Full audit trail of every automated fix.
+
+  Phase 3 — Pattern dashboard:
+    - Track which selectors break most often across all tests.
+    - Identify which frontend components cause the most test failures.
+    - Surface this data to developers so they fix the root causes.
+    - Over time, the system prevents failures rather than just fixing them.
+
+  Phase 3 — CI integration plugin:
+    - A pytest plugin that automatically calls this API on test failure.
+    - Results are included in the CI report without any manual steps.
+    - Teams get AI diagnosis in the same CI notification that reports failures.
+
+
+================================================================================
+SECTION 6 — HOW API 1 AND API 2 WORK TOGETHER
+================================================================================
+
+The two APIs are designed to complement each other.
+
+SCENARIO: Test fails in CI. QA engineer wants full diagnosis and fix.
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │ Step 1: QA calls POST /test/analyze-batch  (API 2)                     │
+  │         Submits traceback + test code + playwright log                  │
+  └───────────────────────────────────────────┬─────────────────────────────┘
+                                              │
+                                              ▼
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │ Step 2: API 2 classifies failure as "selector_broken" with 93% conf.   │
+  └───────────────────────────────────────────┬─────────────────────────────┘
+                                              │
+                                              ▼
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │ Step 3: API 2 automatically calls compare_service (API 1 internals)    │
+  │         heal_selectors=true AND current page HTML is provided           │
+  └───────────────────────────────────────────┬─────────────────────────────┘
+                                              │
+                                              ▼
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │ Step 4: The 3-agent pipeline runs inside API 1:                        │
+  │         InvestigatorAgent → HealerAgent (Mistral) → ValidatorAgent     │
+  │         Returns: "#loginButton" with 0.95 confidence                   │
+  └───────────────────────────────────────────┬─────────────────────────────┘
+                                              │
+                                              ▼
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │ Step 5: API 2 includes the healing result in fix.heal_result           │
+  │                                                                         │
+  │ QA engineer receives ONE response that answers:                        │
+  │   WHAT failed   → selector_broken                                      │
+  │   WHY           → ID renamed from login-btn to loginButton             │
+  │   WHERE         → test_auth.py line 3                                  │
+  │   HOW TO FIX    → use #loginButton                                     │
+  │   CODE DIFF     → ready to apply                                       │
+  └───────────────────────────────────────────┬─────────────────────────────┘
+                                              │
+                                              ▼
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │ Step 6: QA engineer applies the diff. Test passes. CI is green.        │
+  │         Total time: 10-20 seconds vs. 30-60 minutes manually.          │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+
+API COMPARISON TABLE:
+
+  ┌────────────────────────┬──────────────────────────────┬───────────────────────────────────┐
+  │ Feature                │ API 1 (Compare & Heal)       │ API 2 (Test Case Analysis)        │
+  ├────────────────────────┼──────────────────────────────┼───────────────────────────────────┤
+  │ Input                  │ Old HTML + New HTML          │ Traceback + test code + artifacts │
+  │ What it detects        │ Broken selectors             │ All failure types                 │
+  │ AI model used          │ Mistral 7B (local)           │ Mistral 7B (local) + rules        │
+  │ Response time          │ 2-20 seconds                 │ 5-30 seconds per test case        │
+  │ Batch support          │ Multiple selectors           │ Multiple test cases               │
+  │ Output                 │ Healed selectors + code      │ Root cause + fix + diff + recs    │
+  │ Calls the other API?   │ No                           │ Yes (for selector failures)       │
+  │ Status                 │ CONFIRMED — already built    │ PROPOSED — not yet built          │
+  └────────────────────────┴──────────────────────────────┴───────────────────────────────────┘
+
+
+================================================================================
+SECTION 7 — APPENDIX: KEY TERMS REFERENCE
+================================================================================
+
+  ┌──────────────────┬────────────────────────────────────────────────────────┐
+  │ Term             │ Definition                                             │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ Selector         │ A short string that tells a test where to find an     │
+  │                  │ element on a web page. Example: #login-btn means      │
+  │                  │ "find the element with ID login-btn".                 │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ DOM              │ Document Object Model. The structured representation   │
+  │                  │ of a web page's HTML. What you see in Chrome DevTools.│
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ Traceback        │ The error message Python produces when code crashes.  │
+  │                  │ Shows which function called which, and where it broke.│
+  │                  │ Also called "stack trace".                            │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ Confidence score │ A number from 0.0 to 1.0 indicating certainty.       │
+  │                  │ 1.0 = completely certain. 0.0 = no idea.             │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ LLM              │ Large Language Model. An AI that understands and      │
+  │                  │ generates text. Examples: Mistral, GPT-4, Gemini.    │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ Celery           │ A Python library for running tasks in the background. │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ Redis            │ A fast in-memory database. Used here as a message     │
+  │                  │ broker — holds pending tasks for Celery workers.      │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ FastAPI          │ A Python framework for building web APIs.             │
+  │                  │ Handles HTTP requests, validates data, returns JSON.  │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ PostgreSQL       │ A reliable, powerful database. Stores all permanent   │
+  │                  │ data in this project.                                 │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ ChromaDB         │ A vector database. Stores text as mathematical        │
+  │                  │ patterns to enable similarity search.                 │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ Playwright       │ A tool for controlling a browser with code.           │
+  │                  │ Used here to crawl live pages and capture HTML.       │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ Atomic           │ A database operation that either fully succeeds or    │
+  │                  │ fully fails. No partial saves.                        │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ Singleton        │ A software pattern where only one instance exists.    │
+  │                  │ The ModelManager is a singleton — one Mistral copy.  │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ Quantization     │ A technique to make AI models smaller and faster by   │
+  │                  │ reducing number precision. 4-bit quantization reduces │
+  │                  │ Mistral 7B from ~14GB to ~4GB.                       │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ data-testid      │ An HTML attribute added specifically for testing.     │
+  │                  │ Example: <button data-testid="login-btn">            │
+  │                  │ The most stable selector — does not change during     │
+  │                  │ visual refactoring.                                   │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ Unified diff     │ A standard text format for showing code changes.      │
+  │                  │ Lines starting with - are removed.                    │
+  │                  │ Lines starting with + are added.                      │
+  │                  │ Ready to apply with the "patch" command.              │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ Idempotent       │ An operation that gives the same result no matter how │
+  │                  │ many times you repeat it. Safe to retry.             │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ ZIP slip         │ A security attack where a ZIP file contains file      │
+  │                  │ paths like ../../etc/passwd to escape the target dir. │
+  │                  │ Prevented by validating extracted paths.              │
+  ├──────────────────┼────────────────────────────────────────────────────────┤
+  │ Flaky test       │ A test that passes sometimes and fails sometimes for  │
+  │                  │ no predictable reason. Often caused by race conditions│
+  │                  │ or slow network responses.                            │
+  └──────────────────┴────────────────────────────────────────────────────────┘
+
+
+================================================================================
+  END OF DOCUMENT
+  AI-Healer — Architecture and Workflow
+  Version 2.0
+================================================================================

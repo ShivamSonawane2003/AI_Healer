@@ -1,0 +1,118 @@
+services:
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ai_healer
+      POSTGRES_PASSWORD: ai_healer_pass
+      POSTGRES_DB: ai_healer
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ai_healer -d ai_healer"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@aihealer.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      db:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Model Server ────────────────────────────────────────────────────────────
+  # Owns the HuggingFace Mistral model. Loads it once at startup and keeps
+  # it in RAM for the lifetime of this container. The `api` container never
+  # loads the model — it calls this service via HTTP instead.
+  #
+  # Restart `api` all you want — the model stays loaded here.
+  # Only restart `model-server` if you need to load a different model.
+  model-server:
+    profiles:
+      - local-llm
+    build:
+      context: .
+      dockerfile: model_server/Dockerfile
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./models:/app/models    # HF model files (already downloaded)
+      - ai_healer_data:/app/data
+    environment:
+      - ML_MODELS_DIR=/app/models
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      # Returns 200 only after the model is fully loaded into RAM.
+      # The `api` service will not start until this passes.
+      test: ["CMD", "curl", "-sf", "http://localhost:8001/health"]
+      interval: 20s
+      timeout: 10s
+      retries: 20
+      start_period: 300s        # allow up to 5 min for model to load
+
+  # ── API ─────────────────────────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: uvicorn src.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - ai_healer_data:/app/data
+      - playwright_browsers:/root/.cache/ms-playwright
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://ai_healer:ai_healer_pass@db:5432/ai_healer
+      - REDIS_URL=redis://redis:6379/0
+      # OLD LOCAL MODEL IMPLEMENTATION
+      # Both API 1 (HealerAgent) and API 2 (LLMAgent) used to call the
+      # model-server via call_model() in src/agents/base.py.
+      # - MODEL_SERVER_URL=http://model-server:8001
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      # OLD LOCAL MODEL IMPLEMENTATION
+      # model-server:
+      #   condition: service_healthy   # API starts only after model is loaded
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health/"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  postgres_data:
+  pgadmin_data:
+  redis_data:
+  ai_healer_data:
+  playwright_browsers:
